@@ -1,7 +1,7 @@
 # Phase 06 — Status, edge cases, docs
 
 ## F009 — status screen
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F006
 
 ### Acceptance criteria

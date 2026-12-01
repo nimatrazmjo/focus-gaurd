@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 8 / 11 COMPLETE (73%)
+**Progress**: 9 / 11 COMPLETE (82%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -48,8 +48,8 @@ these tags + `LANES.md`.
 - [x] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `COMPLETE`
 
 ## Phase 06 — Status, edge cases, docs
-- [ ] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `IN REVIEW`
-- [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields) — `deps: F006, F009` · `par: solo` — `NOT STARTED`
+- [x] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `COMPLETE`
+- [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields; status must match live shields) — `deps: F006, F009` · `par: solo` — `NOT STARTED`
 - [ ] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `NOT STARTED`
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)

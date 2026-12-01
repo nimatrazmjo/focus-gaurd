@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F009 — status screen: auth state, active block, next window
+**Feature**: F010 — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules
 **Phase**: 06 — Status, edge cases, docs
-**Depends on**: F006
-**Status**: IN REVIEW
+**Depends on**: F006, F009
+**Status**: NOT STARTED
 
 ## Exact next step
-Evaluator review of F009 PR; fix; mark COMPLETE; then F010 edge cases.
+Branch feat/F010 off feat/F009; write F010 acceptance + sprint-F010 contract BEFORE code. Known inputs: Block now OFF inside window clears schedule shields; picks made mid-window not applied; status must reflect live shields; auth revoked mid-schedule.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

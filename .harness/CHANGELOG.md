@@ -192,7 +192,7 @@ skipped), check-architecture clean; Evaluator PASS 4.5.
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 125 tests 0 failures (7
 skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evaluator PASS 4.5.
 
-## 2026-12-01 — F009 status screen — IN REVIEW
+## 2026-12-01 — F009 status screen — COMPLETE
 - Built: pure BlockStatus (off / Block now / scheduled until end / window on but nothing
   selected; next window Today/Tomorrow from the SAVED schedule), dumb StatusSection first on Home
   inside TimelineView(.everyMinute); ScheduleViewModel.timeText made nonisolated (pure); 12 tests.
@@ -209,4 +209,12 @@ skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evalua
 - Real-layout evidence: `.harness/evidence/F009/06-home-sim-ios26.2.png`, `07-home-sim-ios17.2.png`
   — app run in the simulator from a scratch copy with an uncommitted patch (RootView forced to
   `.approved`, a saved window seeded around "now"), `xcrun simctl io screenshot`.
-- Pending: Evaluator round 2; device checklist.
+- Evaluator round 2 (separate agent): PASS — acceptance=5, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.7. Re-checked layout on iOS 26.2 + 17.2 sims
+  and saw status flip at window start (minute refresh works).
+- Deferred: status derived from saved state, not live shields (empty-at-start window, Block now
+  OFF inside window) → F010; device checks (text field / date picker survive minute tick) → BLOCKERS.
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/9
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8
+skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluator PASS 4.7.

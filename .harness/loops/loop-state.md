@@ -18,9 +18,9 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - Round: 2
 - consecutivePasses: 0
 - Last Maker change: TimelineView around List, HStack access row, BlockPlan targets, sim screenshots
-- Last Checker verdict: REVISE 3.7 (round 1)
+- Last Checker verdict: PASS 4.7 (round 2)
 - Standing defects: none
-- Next action: Evaluator round 2
+- Next action: F009 COMPLETE; plan F010
 
 ## History
 ```
@@ -33,6 +33,7 @@ F005 | 1 | PASS 4.2 | 2026-12-01
 F006 | 2 | PASS 4.7 | 2026-12-01
 F007 | 1 | PASS 4.5 | 2026-12-01
 F008 | 1 | PASS 4.5 | 2026-12-01
+F009 | 2 | PASS 4.7 | 2026-12-01
 ```
 
 ## Escalations

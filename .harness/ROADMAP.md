@@ -37,7 +37,7 @@ these tags + `LANES.md`.
 
 ## Phase 03 — Selection + Block now
 - [x] **F003** — FamilyActivityPicker, persist selection in App Group, show app/category counts — `deps: F002` · `par: B` — `COMPLETE`
-- [ ] **F004** — web domains: defaults + add/remove UI, persisted — `deps: F002` · `par: B` — `IN PROGRESS`
+- [ ] **F004** — web domains: defaults + add/remove UI, persisted — `deps: F002` · `par: B` — `IN REVIEW`
 - [ ] **F005** — Block-now toggle: BlockManager applies/clears apps + web filter on `.focus` store — `deps: F003, F004` · `par: solo` — `NOT STARTED`
 
 ## Phase 04 — Schedule

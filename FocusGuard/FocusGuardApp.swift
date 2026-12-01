@@ -8,6 +8,7 @@ struct FocusGuardApp: App {
         store: .shared
     )
     @StateObject private var selection = SelectionViewModel(store: .shared)
+    @StateObject private var webDomains = WebDomainsViewModel(store: .shared)
 
     init() {
         Log.app.info("launch")
@@ -15,7 +16,7 @@ struct FocusGuardApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(auth: auth, selection: selection)
+            RootView(auth: auth, selection: selection, webDomains: webDomains)
         }
     }
 }

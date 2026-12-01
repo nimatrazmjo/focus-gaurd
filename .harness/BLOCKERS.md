@@ -8,6 +8,7 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";
   relaunch keeps selection; Clear resets; home list renders (no host-less screenshot possible).
+  F004: add site via keyboard (Return + Add), swipe-delete, Restore Defaults; TextField looks right.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

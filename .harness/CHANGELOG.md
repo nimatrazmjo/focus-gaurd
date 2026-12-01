@@ -96,3 +96,11 @@ showed was replaced by a list); Evaluator PASS 4.0.
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 42 tests 0 failures (3
 skipped), check-architecture clean; screens `.harness/evidence/F003/01..03.png`
 (`./scripts/render-evidence.sh`); Evaluator PASS 4.2.
+
+## 2026-12-01 — F004 web domains — IN REVIEW
+- Built: Shared/WebDomainList (defaults, normalize, validate, 50 cap, load/save), WebDomainsViewModel
+  (add/remove/reset, errors), WebDomainsSection on home, composition-root wiring; 18 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 60 tests 0 failures (4 skipped:
+  26.4 runtime + 3 opt-in renders), check-architecture clean. Screens `.harness/evidence/F004/01..04.png`
+  (`./scripts/render-evidence.sh`); the TextField renders as an ImageRenderer placeholder — field on device.
+- Pending: Evaluator; device checklist.

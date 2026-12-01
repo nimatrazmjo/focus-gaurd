@@ -90,9 +90,20 @@ final class WebDomainsViewModelTests: XCTestCase {
         XCTAssertTrue(vm.canAdd)
     }
 
-    func testEveryErrorHasMessage() {
-        for e in [WebDomainList.ValidationError.empty, .invalid, .duplicate, .limitReached] {
-            XCTAssertFalse(WebDomainsViewModel.message(for: e).isEmpty)
-        }
+    func testEveryErrorHasADistinctMessage() {
+        let messages = [WebDomainList.ValidationError.empty, .invalid, .duplicate, .limitReached]
+            .map(WebDomainsViewModel.message(for:))
+        XCTAssertFalse(messages.contains(where: \.isEmpty))
+        XCTAssertEqual(Set(messages).count, 4)
+        XCTAssertEqual(WebDomainsViewModel.message(for: .duplicate), "That website is already in the list.")
+    }
+
+    func testNewlineOnlyDraftCannotAddAndShowsNoError() {
+        let vm = WebDomainsViewModel(store: store)
+        vm.draft = "\n  \n"
+        XCTAssertFalse(vm.canAdd)
+        vm.add()                                     // Return pressed on an empty field
+        XCTAssertNil(vm.errorMessage)
+        XCTAssertEqual(vm.domains, WebDomainList.defaults)
     }
 }

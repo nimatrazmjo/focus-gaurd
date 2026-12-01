@@ -14,10 +14,11 @@ final class WebDomainsViewModel: ObservableObject {
         self.domains = WebDomainList.load(from: store)
     }
 
-    var canAdd: Bool { !draft.trimmingCharacters(in: .whitespaces).isEmpty }
+    var canAdd: Bool { !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     var isDefaultList: Bool { domains == WebDomainList.defaults }
 
     func add() {
+        guard canAdd else { return }   // Return on an empty field: no error, like the disabled button
         switch WebDomainList.adding(draft, to: domains) {
         case .success(let updated):
             commit(updated)

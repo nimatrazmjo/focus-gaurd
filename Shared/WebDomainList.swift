@@ -15,9 +15,14 @@ enum WebDomainList {
         case limitReached
     }
 
-    /// Stored list, or the defaults when the user has never edited it. An edited empty list stays empty.
+    /// Stored list, or the defaults when the user has never edited it. An edited empty list stays
+    /// empty. Re-applies the invariant (normalized, deduped, ≤ maxCount) so a tampered or
+    /// older-format store can't break the UI or the filter.
     static func load(from store: AppGroupStore) -> [String] {
-        store.read([String].self, for: .webDomains) ?? defaults
+        guard let stored = store.read([String].self, for: .webDomains) else { return defaults }
+        var seen = Set<String>()
+        let clean = stored.compactMap { try? normalize($0).get() }.filter { seen.insert($0).inserted }
+        return Array(clean.prefix(maxCount))
     }
 
     static func save(_ domains: [String], to store: AppGroupStore) {

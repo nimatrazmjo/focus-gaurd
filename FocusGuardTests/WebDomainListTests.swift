@@ -15,6 +15,7 @@ final class WebDomainListTests: XCTestCase {
         XCTAssertEqual(host("http://x.com:8080/path"), "x.com")
         XCTAssertEqual(host("user:pw@news.ycombinator.com"), "news.ycombinator.com")
         XCTAssertEqual(host("youtube.com."), "youtube.com")
+        XCTAssertEqual(host("youtube.com.."), "youtube.com", "all trailing dots stripped")
         XCTAssertEqual(host("sub-domain.example.co.uk"), "sub-domain.example.co.uk")
     }
 
@@ -24,6 +25,32 @@ final class WebDomainListTests: XCTestCase {
                     "example.c", "example.123", "exämple.com", "https://", String(repeating: "a", count: 64) + ".com"] {
             XCTAssertEqual(WebDomainList.normalize(bad), .failure(.invalid), bad)
         }
+    }
+
+    func testHostLengthLimitIs253() {
+        let label = String(repeating: "a", count: 63)
+        let host253 = [label, label, label, String(repeating: "b", count: 57), "com"].joined(separator: ".")
+        XCTAssertEqual(host253.count, 253)
+        XCTAssertEqual(host(host253), host253)
+        let host254 = [label, label, label, String(repeating: "b", count: 58), "com"].joined(separator: ".")
+        XCTAssertEqual(host254.count, 254)                  // every label ≤ 63: only the total is too long
+        XCTAssertEqual(WebDomainList.normalize(host254), .failure(.invalid))
+    }
+
+    func testUnderscoreNotAllowedInLabels() {
+        XCTAssertEqual(WebDomainList.normalize("a_b.com"), .failure(.invalid))
+    }
+
+    func testLoadReappliesInvariantToTamperedStore() {
+        let suite = "test.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = AppGroupStore(defaults: defaults)
+        store.write(["FB.com", "fb.com", "not a site", "x.com"] + (1...60).map { "s\($0).com" }, for: .webDomains)
+        let loaded = WebDomainList.load(from: store)
+        XCTAssertEqual(Array(loaded.prefix(2)), ["fb.com", "x.com"])
+        XCTAssertEqual(loaded.count, WebDomainList.maxCount)
+        XCTAssertEqual(Set(loaded).count, loaded.count)
     }
 
     func testAddingRejectsDuplicateAfterNormalization() {

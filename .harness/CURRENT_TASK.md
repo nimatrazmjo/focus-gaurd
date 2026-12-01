@@ -7,10 +7,10 @@
 **Feature**: F010 — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules
 **Phase**: 06 — Status, edge cases, docs
 **Depends on**: F006, F009
-**Status**: IN PROGRESS
+**Status**: IN REVIEW
 
 ## Exact next step
-Branch feat/F010 off feat/F009; write F010 acceptance + sprint-F010 contract BEFORE code. Known inputs: Block now OFF inside window clears schedule shields; picks made mid-window not applied; status must reflect live shields; auth revoked mid-schedule.
+Evaluator review of F010 PR; fix; mark COMPLETE; then F011 README.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

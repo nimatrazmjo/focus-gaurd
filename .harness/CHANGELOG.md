@@ -218,3 +218,17 @@ skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evalua
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8
 skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluator PASS 4.7.
+
+## 2026-12-01 — F010 edge cases — IN REVIEW
+- Built: one shield rule `ScheduledBlockHandler.reconcile` (Block now ON or saved window active,
+  AND non-empty plan → apply; else clear; skipped with a fault log when Screen Time isn't
+  approved). Used by monitor start/end, Block now, target edits, schedule save, and new
+  `ScheduleViewModel.resume()` (re-register + reconcile on every approval / approved launch).
+  `BlockNowViewModel.accessLost()` on revoke (Block now OFF, store cleared, schedule kept).
+  RootView drives both via `.task(id: auth.state)`.
+- Fixes F009/F006 follow-ups: Block now OFF inside a window keeps schedule shields; picks made
+  mid-window apply immediately; status (F009) now matches the shields the app applies.
+- Contract + acceptance written before code (6fc6c81). DECISIONS: 3 entries.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 153 tests 0 failures (8 skipped),
+  check-architecture clean. No UI change → no screenshots.
+- Pending: Evaluator; device checklist (BLOCKERS F010).

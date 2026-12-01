@@ -26,6 +26,11 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   F009: Home Status shows "Allowed"; Block now ON → "Blocking now (Block now is on)"; with app
   open, status flips to "Blocking now until <end>" within a minute of a window starting; typing a
   domain / an open time picker survives a minute tick.
+  F010: inside a window, Block now ON then OFF → FB/IG stay shielded until window end; pick an
+  app mid-window → shielded at once; revoke Screen Time in Settings mid-window → app shows the
+  revoked screen, Block now OFF; re-grant → schedule fires next window (Console category block
+  shows "reconcile" lines; monitor logs "not approved" fault if a boundary hits while revoked);
+  relaunch inside a window → no visible shield flicker from resume's stop→start.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

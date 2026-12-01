@@ -49,7 +49,7 @@ these tags + `LANES.md`.
 
 ## Phase 06 — Status, edge cases, docs
 - [x] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `COMPLETE`
-- [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields; status must match live shields) — `deps: F006, F009` · `par: solo` — `IN PROGRESS`
+- [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields; status must match live shields) — `deps: F006, F009` · `par: solo` — `IN REVIEW`
 - [ ] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `NOT STARTED`
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)

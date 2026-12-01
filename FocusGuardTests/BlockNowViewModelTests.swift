@@ -26,7 +26,17 @@ final class BlockNowViewModelTests: XCTestCase {
         defaults.removePersistentDomain(forName: suiteName)
     }
 
-    private func makeVM() -> BlockNowViewModel { BlockNowViewModel(blocker: blocker, store: store) }
+    private var clock = ScheduleTests.at(12, 0)
+
+    private func makeVM() -> BlockNowViewModel {
+        BlockNowViewModel(shields: ScheduledBlockHandler(store: store, blocker: blocker, isAuthorized: { true }),
+                          store: store, calendar: { ScheduleTests.utc }, now: { [unowned self] in self.clock })
+    }
+
+    /// Saves an enabled 11:00–13:00 window; the clock (12:00) is inside it.
+    private func insideWindow() {
+        store.write(Schedule(startMinutes: 11 * 60, endMinutes: 13 * 60, isEnabled: true), for: .schedule)
+    }
 
     func testStartsOffOnFreshInstall() {
         XCTAssertFalse(makeVM().isBlocking)
@@ -113,5 +123,60 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertFalse(vm.isBlocking)
         XCTAssertEqual(blocker.calls.last, .clear)
         XCTAssertEqual(store.read(Bool.self, for: .manualBlockActive), false)
+    }
+
+    func testTurningOffInsideWindowKeepsScheduleShields() throws {
+        insideWindow()
+        let selection = try SelectionFixtures.selection(apps: 2)
+        let vm = makeVM()
+        vm.setBlocking(true, selection: selection, webDomains: [])
+        vm.setBlocking(false, selection: selection, webDomains: [])
+        XCTAssertFalse(vm.isBlocking)
+        XCTAssertEqual(blocker.calls.last, .apply(BlockPlan(selection: selection, webDomains: [])))
+        XCTAssertFalse(blocker.calls.contains(.clear))
+    }
+
+    func testPickingAppsMidWindowAppliesThemWithoutTurningOnBlockNow() throws {
+        insideWindow()
+        let vm = makeVM()
+        let picked = try SelectionFixtures.selection(apps: 2)
+        vm.targetsChanged(selection: picked, webDomains: [])
+        XCTAssertEqual(blocker.calls, [.apply(BlockPlan(selection: picked, webDomains: []))])
+        XCTAssertFalse(vm.isBlocking)
+    }
+
+    func testEmptyingTargetsMidWindowClears() {
+        insideWindow()
+        let vm = makeVM()
+        vm.targetsChanged(selection: FamilyActivitySelection(), webDomains: [])
+        XCTAssertEqual(blocker.calls, [.clear])
+    }
+
+    func testEditOutsideWindowWhileOffDoesNothing() throws {
+        insideWindow()
+        clock = ScheduleTests.at(14, 0)
+        makeVM().targetsChanged(selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        XCTAssertTrue(blocker.calls.isEmpty)
+    }
+
+    func testAccessLostTurnsBlockNowOffAndClears() throws {
+        let vm = makeVM()
+        vm.setBlocking(true, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        vm.accessLost()
+        XCTAssertFalse(vm.isBlocking)
+        XCTAssertEqual(store.read(Bool.self, for: .manualBlockActive), false)
+        XCTAssertEqual(blocker.calls.last, .clear)
+        XCTAssertFalse(makeVM().isBlocking, "stays off after relaunch")
+    }
+
+    func testAccessLostWhenOffDoesNothing() {
+        makeVM().accessLost()
+        XCTAssertTrue(blocker.calls.isEmpty)
+    }
+
+    func testAccessLostKeepsSavedSchedule() {
+        insideWindow()
+        makeVM().accessLost()
+        XCTAssertEqual(store.read(Schedule.self, for: .schedule)?.isEnabled, true)
     }
 }

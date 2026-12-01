@@ -33,6 +33,8 @@ struct RootView: View {
                 )
             }
         }
+        // Runs on appear and on every change, so a revoke found at launch is handled too.
+        .task(id: auth.state) { authorizationChanged(auth.state) }
         .onChange(of: scenePhase) { phase in
             switch phase {
             case .background:
@@ -43,6 +45,14 @@ struct RootView: View {
             default:
                 break
             }
+        }
+    }
+
+    private func authorizationChanged(_ state: AuthorizationViewModel.State) {
+        if state == .approved {
+            schedule.resume()
+        } else if auth.isRevoked {
+            blockNow.accessLost()
         }
     }
 }

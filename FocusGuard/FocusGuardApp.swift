@@ -9,10 +9,13 @@ struct FocusGuardApp: App {
     )
     @StateObject private var selection = SelectionViewModel(store: .shared)
     @StateObject private var webDomains = WebDomainsViewModel(store: .shared)
-    @StateObject private var blockNow = BlockNowViewModel(blocker: BlockManager(), store: .shared)
+    @StateObject private var blockNow = BlockNowViewModel(
+        shields: ScheduledBlockHandler(store: .shared, blocker: BlockManager()),
+        store: .shared
+    )
     @StateObject private var schedule = ScheduleViewModel(
         scheduler: SystemActivityScheduler(),
-        blocker: BlockManager(),
+        shields: ScheduledBlockHandler(store: .shared, blocker: BlockManager()),
         store: .shared
     )
 

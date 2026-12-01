@@ -24,3 +24,6 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 - 2026-12-01 — Schedule draft is stored as wall-clock minutes; Dates for DatePicker are derived on demand from an autoupdating calendar (no launch-time snapshot: survives time-zone/DST changes).
 - 2026-12-01 — PRs stacked (feat/F00N based on feat/F00N-1) until user authorizes merging.
 - 2026-11-30 — Bundle ids: root, .monitor, .shieldconfig, .shieldaction (from BUNDLE_ID_ROOT in project.yml).
+- 2026-12-01 — F010: one shield rule `ScheduledBlockHandler.reconcile` (block iff (Block now ON or saved window active) AND plan non-empty, else clear), used by monitor, Block now, target edits, schedule save, resume. Rule of three: 4+ callers had diverging logic (Block now OFF in a window cleared schedule shields). Gated on Screen Time approval (fault log when not approved).
+- 2026-12-01 — F010: exactly one schedule (`DeviceActivityName.dailyFocus`; save = stop → start), so schedules can't overlap; "overlap" = Block now × schedule, handled by reconcile.
+- 2026-12-01 — F010: on revoke, Block now resets to OFF (shields are gone) and the saved schedule is kept; every approved launch / re-approval re-registers the saved schedule (`ScheduleViewModel.resume`). Block now is not re-enabled automatically.

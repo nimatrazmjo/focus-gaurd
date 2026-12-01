@@ -2,8 +2,8 @@ import DeviceActivity
 import Foundation
 
 /// Edits and saves the daily schedule. Saving registers it with DeviceActivity (the monitor
-/// extension then applies/clears at the boundaries) and fixes up the current state if "now" is
-/// inside the old or new window, since the boundary callbacks won't fire for the moment we're in.
+/// extension then applies/clears at the boundaries) and reconciles shields for "now", since the
+/// boundary callbacks won't fire for the moment we're in.
 @MainActor
 final class ScheduleViewModel: ObservableObject {
     @Published var isEnabled: Bool
@@ -15,16 +15,16 @@ final class ScheduleViewModel: ObservableObject {
     @Published private(set) var errorMessage: String?
 
     private let scheduler: ActivityScheduling
-    private let handler: ScheduledBlockHandler
+    private let shields: ScheduledBlockHandler
     private let store: AppGroupStore
     private let currentCalendar: () -> Calendar
     private let now: () -> Date
 
     /// `calendar` is read on every use (default: autoupdating, follows time-zone changes).
-    init(scheduler: ActivityScheduling, blocker: Blocking, store: AppGroupStore,
+    init(scheduler: ActivityScheduling, shields: ScheduledBlockHandler, store: AppGroupStore,
          calendar: @escaping () -> Calendar = { .autoupdatingCurrent }, now: @escaping () -> Date = Date.init) {
         self.scheduler = scheduler
-        self.handler = ScheduledBlockHandler(store: store, blocker: blocker)
+        self.shields = shields
         self.store = store
         self.currentCalendar = calendar
         self.now = now
@@ -95,18 +95,26 @@ final class ScheduleViewModel: ObservableObject {
         } else {
             scheduler.stopMonitoring([.dailyFocus])
         }
-        let date = now()
-        let wasInside = old.isEnabled && old.contains(date, calendar: calendar)
-        let isInside = new.isEnabled && new.contains(date, calendar: calendar)
-        if isInside {
-            handler.intervalDidStart(.dailyFocus)
-        } else if wasInside {
-            handler.intervalDidEnd(.dailyFocus)
-        }
         saved = new
         store.write(new, for: .schedule)
+        shields.reconcile(now: now(), calendar: calendar)
         errorMessage = nil
         Log.app.info("schedule saved enabled=\(new.isEnabled) start=\(new.startMinutes) end=\(new.endMinutes)")
+    }
+
+    /// Called whenever access is (re)approved, including every approved launch: re-registers the
+    /// saved schedule (a revoke may have dropped the monitor) and reconciles shields for "now".
+    func resume() {
+        guard saved.isEnabled else { return }
+        scheduler.stopMonitoring([.dailyFocus])
+        do {
+            try scheduler.startMonitoring(.dailyFocus, during: saved.deviceActivitySchedule)
+            Log.app.info("schedule re-registered")
+        } catch {
+            Log.app.error("re-registering schedule failed: \(String(describing: error), privacy: .public)")
+            errorMessage = Self.message(for: error)
+        }
+        shields.reconcile(now: now(), calendar: calendar)
     }
 
     /// Re-register the previous schedule after a failed save so monitoring isn't silently lost.

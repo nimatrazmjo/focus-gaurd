@@ -1,4 +1,5 @@
 import DeviceActivity
+import FamilyControls
 import XCTest
 
 final class FakeScheduler: ActivityScheduling {
@@ -42,7 +43,8 @@ final class ScheduleViewModelTests: XCTestCase {
     }
 
     private func makeVM() -> ScheduleViewModel {
-        ScheduleViewModel(scheduler: scheduler, blocker: blocker, store: store,
+        ScheduleViewModel(scheduler: scheduler,
+                          shields: ScheduledBlockHandler(store: store, blocker: blocker, isAuthorized: { true }), store: store,
                           calendar: { [unowned self] in self.cal }, now: { [unowned self] in self.clock })
     }
 
@@ -72,7 +74,7 @@ final class ScheduleViewModelTests: XCTestCase {
         XCTAssertNil(vm.errorMessage)
         XCTAssertEqual(store.read(Schedule.self, for: .schedule), expected)
         XCTAssertEqual(makeVM().saved, expected, "survives relaunch")
-        XCTAssertTrue(blocker.calls.isEmpty, "noon is outside 22–07")
+        XCTAssertEqual(blocker.calls, [.clear], "noon is outside 22–07: nothing to shield")
     }
 
     func testInvalidScheduleShowsErrorAndChangesNothing() {
@@ -115,13 +117,13 @@ final class ScheduleViewModelTests: XCTestCase {
         XCTAssertFalse(vm.saved.isEnabled)
     }
 
-    func testDisablingOutsideWindowDoesNotTouchShields() {
+    func testDisablingOutsideWindowNeverApplies() {
         let vm = makeVM()
         set(vm, (20, 0), (21, 0))
         vm.save()
         vm.isEnabled = false
         vm.save()
-        XCTAssertTrue(blocker.calls.isEmpty)
+        XCTAssertEqual(blocker.calls, [.clear, .clear])
         XCTAssertEqual(scheduler.calls.last, .stop([.dailyFocus]))
     }
 
@@ -231,6 +233,31 @@ final class ScheduleViewModelTests: XCTestCase {
         vm.save()
         XCTAssertNil(vm.errorMessage)
         XCTAssertFalse(vm.saved.isEnabled)
+    }
+
+    func testResumeWithDisabledScheduleDoesNothing() {
+        makeVM().resume()
+        XCTAssertTrue(scheduler.calls.isEmpty)
+        XCTAssertTrue(blocker.calls.isEmpty)
+    }
+
+    func testResumeReRegistersSavedScheduleAndReconciles() {
+        let saved = Schedule(startMinutes: 11 * 60, endMinutes: 13 * 60, isEnabled: true)
+        store.write(saved, for: .schedule)
+        let vm = makeVM()                                  // now = 12:00, inside
+        vm.resume()
+        XCTAssertEqual(scheduler.calls, [.stop([.dailyFocus]), .start(.dailyFocus, saved.deviceActivitySchedule)])
+        XCTAssertEqual(blocker.calls, [.apply(BlockPlan(selection: FamilyActivitySelection(), webDomains: WebDomainList.defaults))])
+        XCTAssertNil(vm.errorMessage)
+    }
+
+    func testResumeFailureShowsErrorButStillReconciles() {
+        store.write(Schedule(startMinutes: 20 * 60, endMinutes: 21 * 60, isEnabled: true), for: .schedule)
+        let vm = makeVM()
+        scheduler.failNextStart = DeviceActivityCenter.MonitoringError.unauthorized
+        vm.resume()
+        XCTAssertEqual(vm.errorMessage, ScheduleViewModel.message(for: DeviceActivityCenter.MonitoringError.unauthorized))
+        XCTAssertEqual(blocker.calls, [.clear])
     }
 
     func testSpecificMonitoringMessages() {

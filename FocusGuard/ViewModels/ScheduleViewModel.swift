@@ -63,7 +63,7 @@ final class ScheduleViewModel: ObservableObject {
         return text
     }
 
-    static func timeText(_ minutes: Int, calendar: Calendar) -> String {
+    nonisolated static func timeText(_ minutes: Int, calendar: Calendar) -> String {
         let formatter = DateFormatter()
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone

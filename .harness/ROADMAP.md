@@ -48,7 +48,7 @@ these tags + `LANES.md`.
 - [x] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `COMPLETE`
 
 ## Phase 06 — Status, edge cases, docs
-- [ ] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `NOT STARTED`
+- [ ] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `IN REVIEW`
 - [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields) — `deps: F006, F009` · `par: solo` — `NOT STARTED`
 - [ ] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `NOT STARTED`
 

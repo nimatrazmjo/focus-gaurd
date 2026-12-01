@@ -88,6 +88,23 @@ final class EvidenceRenderTests: XCTestCase {
             error: ScheduleViewModel.message(for: Schedule.ValidationError.tooShort)), feature: "F006")
     }
 
+    func testRenderStatusSection() throws {
+        let nineToFive = Schedule(startMinutes: 9 * 60, endMinutes: 17 * 60, isEnabled: true)
+        func section(manual: Bool = false, targets: Bool = true, _ schedule: Schedule, at hour: Int) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                StatusSection(status: BlockStatus(manualBlock: manual, hasTargets: targets, schedule: schedule,
+                                                  now: ScheduleTests.at(hour, 0), calendar: ScheduleTests.utc))
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-idle-no-schedule", section(.default, at: 12), feature: "F009")
+        try render("02-before-window", section(nineToFive, at: 8), feature: "F009")
+        try render("03-scheduled-block", section(nineToFive, at: 12), feature: "F009")
+        try render("04-block-now", section(manual: true, nineToFive, at: 20), feature: "F009")
+        try render("05-window-nothing-selected", section(targets: false, nineToFive, at: 12), feature: "F009")
+    }
+
     func testRenderOnboardingStates() throws {
         // `.checking` (ProgressView) is not rendered: ImageRenderer draws ProgressView as an
         // "unsupported view" placeholder. Its behaviour is covered by AuthorizationViewModelTests.

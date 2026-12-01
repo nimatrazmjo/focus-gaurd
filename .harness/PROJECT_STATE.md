@@ -4,22 +4,22 @@
 
 ## Where we are
 - **Phase**: Phase 06 — Status, edge cases, docs (Phase 05 COMPLETE)
-- **Active feature(s)**: F009 — status screen (NOT STARTED)
+- **Active feature(s)**: F009 — status screen (IN REVIEW)
 - **Overall progress**: 8 / 11 features COMPLETE (73%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)
 | Lane | Feature | Status | Owned modules | Runtime | Queue |
 |---|---|---|---|---|---|
-| single | F009 | NOT STARTED | FocusGuard (Views/ViewModels), Shared, FocusGuardTests | claude | — |
+| single | F009 | IN REVIEW | FocusGuard (Views/ViewModels), Shared, FocusGuardTests | claude | — |
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified
 - **Date**: 2026-12-01
 - **init**: n/a (scripts/init.sh not yet implemented; verify.sh covers build + boundaries)
-- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 125 sim tests (7 skipped: 2 × iOS 26.4-only, 5 opt-in renders), entitlements ok, check-architecture clean
+- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 138 sim tests (8 skipped: 2 × iOS 26.4-only, 6 opt-in renders), entitlements ok, check-architecture clean
 - **E2E**: F002 device E2E pending — BLOCKED on DEVELOPMENT_TEAM; simulator-rendered screens in `.harness/evidence/F002/`
-- **Git**: branch `feat/F008` (stacked F001→…→F008; PRs #1–#8 unmerged)
+- **Git**: branch `feat/F009` (stacked F001→…→F009; PRs #1–#9 unmerged)
 
 ## Next step
 See CURRENT_TASK.md.

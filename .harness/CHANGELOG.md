@@ -191,3 +191,13 @@ skipped), check-architecture clean; Evaluator PASS 4.5.
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 125 tests 0 failures (7
 skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F009 status screen — IN REVIEW
+- Built: pure BlockStatus (off / Block now / scheduled until end / window on but nothing
+  selected; next window Today/Tomorrow from the SAVED schedule), dumb StatusSection first on Home
+  inside TimelineView(.everyMinute); ScheduleViewModel.timeText made nonisolated (pure); 12 tests.
+- Contract + phase file written before code (3a7e291).
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8 skipped:
+  2 iOS 26.4-only + 6 opt-in renders), check-architecture clean.
+- Evidence: `.harness/evidence/F009/01..05.png` (idle, before window, scheduled, Block now, nothing selected).
+- Pending: Evaluator; device checklist.

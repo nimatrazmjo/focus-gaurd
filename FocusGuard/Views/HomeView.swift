@@ -1,7 +1,7 @@
 import FamilyControls
 import SwiftUI
 
-/// Authorized home: Block now, schedule, app selection, web domains.
+/// Authorized home: status, Block now, schedule, app selection, web domains.
 struct HomeView: View {
     @ObservedObject var selection: SelectionViewModel
     @ObservedObject var webDomains: WebDomainsViewModel
@@ -11,6 +11,9 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             List {
+                TimelineView(.everyMinute) { context in
+                    StatusSection(status: status(at: context.date))
+                }
                 BlockNowSection(
                     isBlocking: blockNow.isBlocking,
                     errorMessage: blockNow.errorMessage,
@@ -49,6 +52,13 @@ struct HomeView: View {
             .familyActivityPicker(isPresented: $selection.isPickerPresented,
                                   selection: $selection.selection)
         }
+    }
+
+    /// Uses the SAVED schedule: an unsaved draft doesn't change what the system does.
+    private func status(at date: Date) -> BlockStatus {
+        BlockStatus(manualBlock: blockNow.isBlocking,
+                    hasTargets: !selection.counts.isEmpty || !webDomains.domains.isEmpty,
+                    schedule: schedule.saved, now: date, calendar: .autoupdatingCurrent)
     }
 
     private func retarget() {

@@ -15,12 +15,12 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 0
+- Round: 1
 - consecutivePasses: 0
-- Last Maker change: sprint contract
+- Last Maker change: BlockStatus + StatusSection + HomeView wiring + 12 tests + 5 renders
 - Last Checker verdict: none
 - Standing defects: none
-- Next action: implement F009
+- Next action: Evaluator review of F009
 
 ## History
 ```

@@ -23,6 +23,8 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   F008: tap Close on FB/IG shield → back to Home Screen; reopen → still shielded; Close on a
   picker-selected website shield in Safari; Console.app subsystem com.nimat.focusguard category
   shield shows one line per tap; on iOS ≥26.4 run ShieldActionPolicyTests (submenu → .none).
+  F009: Home Status shows "Allowed"; Block now ON → "Blocking now (Block now is on)"; with app
+  open, status flips to "Blocking now until <end>" within a minute of a window starting.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

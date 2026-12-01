@@ -1,16 +1,18 @@
 # Phase 06 — Status, edge cases, docs
 
 ## F009 — status screen
-**Status**: IN PROGRESS
+**Status**: IN REVIEW
 **Depends on**: F006
 
 ### Acceptance criteria
-- [ ] Home shows a Status section first: Screen Time access state, whether blocking is active now and why (Block now / schedule until <end>), and the next scheduled window (Today/Tomorrow <start> – <end>, or "No schedule").
-- [ ] Access state: "Allowed" on Home; not-determined / denied / revoked keep their F002 screens (status is never shown with access missing).
-- [ ] Schedule window on but nothing selected → status says nothing is being blocked (honest, matches ScheduledBlockHandler skipping an empty plan).
-- [ ] Status reflects the SAVED schedule (not an unsaved draft), refreshes each minute while visible and immediately after Block now / Save.
-- [ ] Logic in a pure `BlockStatus` (unit-tested: off, manual, inside/outside window, overnight before/after midnight, start boundary inclusive / end exclusive, disabled, empty targets, manual + window overlap); view is dumb.
-- [ ] Simulator evidence PNGs in `.harness/evidence/F009/`; check-architecture clean; full verify green.
+- [x] Home shows a Status section first: Screen Time access state, whether blocking is active now and why (Block now / schedule until <end>), and the next scheduled window (Today/Tomorrow <start> – <end>, or "No schedule").
+- [x] Access state: "Allowed" on Home; not-determined / denied / revoked keep their F002 screens (status is never shown with access missing).
+- [x] Schedule window on but nothing selected → status says nothing is being blocked (honest, matches ScheduledBlockHandler skipping an empty plan).
+- [x] Status reflects the SAVED schedule (not an unsaved draft), refreshes each minute while visible and immediately after Block now / Save.
+- [x] Logic in a pure `BlockStatus` (unit-tested: off, manual, inside/outside window, overnight before/after midnight, start boundary inclusive / end exclusive, disabled, empty targets, manual + window overlap); view is dumb.
+- [x] Simulator evidence PNGs in `.harness/evidence/F009/`; check-architecture clean; full verify green.
+
+- [ ] Device: status flips to "Blocking now until …" when a window starts with the app open. (BLOCKERS)
 
 ### Evidence expected
 `./scripts/verify.sh`; BlockStatusTests; `./scripts/render-evidence.sh` → `.harness/evidence/F009/*.png`.

@@ -26,7 +26,8 @@ final class EvidenceRenderTests: XCTestCase {
     }
 
     func testRenderOnboardingStates() throws {
-        try render("00-checking", ProgressView())
+        // `.checking` (ProgressView) is not rendered: ImageRenderer draws ProgressView as an
+        // "unsupported view" placeholder. Its behaviour is covered by AuthorizationViewModelTests.
         try render("01-onboarding", OnboardingView(isRevoked: false, isRequesting: false, errorMessage: nil, onContinue: {}))
         try render("02-onboarding-error", OnboardingView(isRevoked: false, isRequesting: false,
             errorMessage: AuthorizationViewModel.message(for: FamilyControlsError.authenticationMethodUnavailable), onContinue: {}))

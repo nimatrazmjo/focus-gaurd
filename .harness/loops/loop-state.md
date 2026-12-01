@@ -10,22 +10,23 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F002 — authorization + onboarding
+- Feature: F003 — FamilyActivityPicker + selection
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 3
+- Round: 0
 - consecutivePasses: 0
-- Last Maker change: F002 round-3 fixes (3 defects)
-- Last Checker verdict: round 2 REVISE 4.0
+- Last Maker change: none
+- Last Checker verdict: none
 - Standing defects: none
-- Next action: Evaluator round 3
+- Next action: sprint contract for F003
 
 ## History
 ```
 (feature id | rounds used | final verdict | date)
 F001 | 2 | PASS 4.5 | 2026-11-30
+F002 | 3 | PASS 4.0 | 2026-12-01
 ```
 
 ## Escalations

@@ -1,7 +1,7 @@
 # Phase 02 — Authorization + onboarding
 
 ## F002 — onboarding + `.individual` authorization
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — see BLOCKERS device checklist)
 **Depends on**: F001
 
 ### Acceptance criteria

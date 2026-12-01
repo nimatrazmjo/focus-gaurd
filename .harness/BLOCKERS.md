@@ -4,6 +4,9 @@ Open blockers first. Close a blocker by moving it to Resolved with the fix + dat
 out-of-scope temptation (scope-guard) also lands here until it becomes a real ROADMAP feature.
 
 ## Open
+- 2026-12-01 — DEVICE CHECKLIST (blocked on DEVELOPMENT_TEAM): F002 fresh install → Allow →
+  home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
+  flash; iOS 26.4+ approvedWithDataAccess routes to home.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

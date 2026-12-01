@@ -41,7 +41,7 @@ Notes: <anything the next agent should know>
 Evidence: `./scripts/verify.sh` exit 0 — entitlements ok, BUILD SUCCEEDED (0 warnings), 9/9
 simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator PASS 4.5.
 
-## 2026-12-01 — F002 onboarding + authorization — IN REVIEW
+## 2026-12-01 — F002 onboarding + authorization — COMPLETE
 - Built: AuthorizationClient seam, AuthorizationViewModel (approved/denied/notDetermined,
   revoked via App Group flag, error mapping, double-tap guard, scenePhase refresh),
   OnboardingView, AccessDeniedView, HomeView placeholder, StatusBanner; 12 VM tests.
@@ -60,6 +60,15 @@ simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator P
 - Round 3: error cleared only on background→active (`refresh(returningFromBackground:)`,
   RootView tracks `.background`); tests for activation-keeps-error, checking guard vs initial
   emission + launch refresh, off-main publish delivered on main. Mutants (no guard / no hop)
-  → 2 / 1 failures. Rendered 00-checking. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
+  → 2 / 1 failures. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
   30 tests 0 failures (2 skipped), check-architecture clean.
-- Pending: Evaluator round 3, device E2E (BLOCKED: DEVELOPMENT_TEAM).
+- Evaluator round 3 (separate agent): PASS — acceptance=4, correctness=3 (capped: no device
+  E2E), boundaries=5, modularity=4, evidence=4, simplicity=4 => avg 4.0. Mutants all killed;
+  AuthorizationViewModelTests x25 iterations: 475 passes, 0 failures. Follow-up fixed:
+  00-checking.png was an ImageRenderer "unsupported view" placeholder → removed, not evidence.
+- Deferred (DECISIONS 2026-12-01): device E2E + approvedWithDataAccess runtime check → device
+  checklist (BLOCKERS), run once DEVELOPMENT_TEAM is set.
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/2
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 30 tests 0 failures (2
+skipped), check-architecture clean; screens `.harness/evidence/F002/01..06.png`; Evaluator PASS 4.0.

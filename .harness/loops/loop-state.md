@@ -18,9 +18,9 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - Round: 1
 - consecutivePasses: 0
 - Last Maker change: F008 ShieldActionPolicy + extension + 4 tests
-- Last Checker verdict: none
+- Last Checker verdict: PASS 4.5 (round 1)
 - Standing defects: none
-- Next action: Evaluator review of F008
+- Next action: F008 COMPLETE; start F009
 
 ## History
 ```
@@ -32,6 +32,7 @@ F004 | 1 | PASS 4.3 | 2026-12-01
 F005 | 1 | PASS 4.2 | 2026-12-01
 F006 | 2 | PASS 4.7 | 2026-12-01
 F007 | 1 | PASS 4.5 | 2026-12-01
+F008 | 1 | PASS 4.5 | 2026-12-01
 ```
 
 ## Escalations

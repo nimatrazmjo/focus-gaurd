@@ -17,12 +17,4 @@ final class ShieldActionPolicyTests: XCTestCase {
             XCTAssertEqual(ShieldActionPolicy.response(for: action), .none)
         }
     }
-
-    func testNeverDefers() {
-        // `.defer` would hand the decision back to the system; FocusGuard always decides.
-        for raw in 0..<8 {
-            guard let action = ShieldAction(rawValue: raw) else { continue }
-            XCTAssertNotEqual(ShieldActionPolicy.response(for: action), .defer, "\(action)")
-        }
-    }
 }

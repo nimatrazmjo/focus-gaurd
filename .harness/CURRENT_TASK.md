@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F008 — ShieldActionExtension: primary → `.close`
-**Phase**: 05 — Shield extensions
-**Depends on**: F005
-**Status**: IN REVIEW
+**Feature**: F009 — status screen: auth state, active block, next window
+**Phase**: 06 — Status, edge cases, docs
+**Depends on**: F006
+**Status**: NOT STARTED
 
 ## Exact next step
-Evaluator review of F008 PR; fix; mark COMPLETE (closes Phase 05); then F009 status screen.
+Branch feat/F009 off feat/F008; write PHASE-06 phase file + sprint-F009 contract BEFORE code; then implement.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

@@ -10,6 +10,7 @@ SIM_DEST="${SIM_DEST:-platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2}"
 noise='DVTPlugIn|Referenced from|Expected in|IDESchemeActionsInvocationRecord|^\s*$'
 
 xcodegen generate --quiet
+./scripts/check-entitlements.sh
 echo "== build (device, unsigned)"
 log=build/verify-build.log; mkdir -p build
 if ! xcodebuild -project FocusGuard.xcodeproj -scheme FocusGuard \

@@ -19,14 +19,16 @@ Notes: <anything the next agent should know>
 <!-- entries go below, newest first -->
 
 ## 2026-11-30 — F001 project foundation — IN REVIEW
-- Built: XcodeGen project.yml (app + 3 extensions embedded), 4 entitlements files
-  (family-controls + App Group), Shared skeleton (AppGroupStore, BlockManager, Schedule, Names, Log),
-  extension principal-class stubs, scripts/verify.sh, scripts/check-architecture.sh,
-  host-less FocusGuardTests target (10 simulator tests: AppGroupStore round-trip/missing/corrupt/
-  type-mismatch/remove/overwrite, empty FamilyActivitySelection, Schedule codable, shared names).
-- Evidence: `./scripts/verify.sh` → `** BUILD SUCCEEDED **` (0 warnings), `Executed 10 tests, with 0
-  failures` (iPhone 17 Pro sim, iOS 26.2), `check-architecture: clean`. Broken assertion → verify exit 1.
-  App bundle PlugIns/ has 3 .appex; ShieldAction Info.plist point id verified via plutil.
-  Negative test: injected SwiftUI-in-Shared, ManagedSettings-in-Views, extra singleton → 3
-  violations, exit 1; reverted → clean.
-- Pending: separate Evaluator pass (PR review).
+- Built: XcodeGen project.yml (app + 3 extensions embedded + host-less FocusGuardTests),
+  entitlements declared in project.yml (family-controls + App Group) and generated to 4 files,
+  Shared skeleton (AppGroupStore, BlockManager, Schedule, Names, Log), extension principal-class
+  stubs, scripts/verify.sh, scripts/check-architecture.sh, scripts/check-entitlements.sh.
+- Round 1 (Evaluator REVISE 3.0): entitlements were emptied by xcodegen (no `properties:`);
+  check-architecture could exit 0 on violations (SIGPIPE under pipefail) and missed
+  attributed/scoped imports, block-style sources, `static var shared`. Correction: the earlier
+  claim "4 entitlements files (family-controls + App Group)" was false at that commit.
+- Round 2 evidence: `./scripts/verify.sh` → `entitlements: ok (group.com.nimat.focusguard)`,
+  `** BUILD SUCCEEDED **` (0 warnings), `Executed 9 tests, with 0 failures` (iPhone 17 Pro sim,
+  iOS 26.2), `check-architecture: clean`. Probe copy with 11 planted violations (attributed +
+  scoped imports, 6 view files, block-style sources incl. FocusGuard, `static  var shared`,
+  group literal in extension) → all 11 reported, exit 1.

@@ -16,8 +16,4 @@ final class SharedModelTests: XCTestCase {
         XCTAssertEqual(ManagedSettingsStore.Name.focus.rawValue, "focus")
         XCTAssertEqual(DeviceActivityName.dailyFocus.rawValue, "dailyFocus")
     }
-
-    func testAppGroupIDMatchesEntitlements() throws {
-        XCTAssertEqual(AppGroupStore.groupID, "group.com.nimat.focusguard")
-    }
 }

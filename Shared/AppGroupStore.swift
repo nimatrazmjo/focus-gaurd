@@ -14,13 +14,17 @@ final class AppGroupStore {
 
     private let defaults: UserDefaults
 
-    init(defaults: UserDefaults? = UserDefaults(suiteName: AppGroupStore.groupID)) {
+    /// `UserDefaults(suiteName:)` succeeds even without the App Group entitlement (each process
+    /// then gets a private store), so check the container to surface a misconfigured build.
+    init(defaults: UserDefaults? = nil) {
         if let defaults {
             self.defaults = defaults
-        } else {
-            Log.store.error("App Group suite unavailable; falling back to standard defaults")
-            self.defaults = .standard
+            return
         }
+        if FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: Self.groupID) == nil {
+            Log.store.fault("App Group \(Self.groupID, privacy: .public) not entitled; state will not be shared")
+        }
+        self.defaults = UserDefaults(suiteName: Self.groupID) ?? .standard
     }
 
     func read<T: Decodable>(_ type: T.Type, for key: Key) -> T? {

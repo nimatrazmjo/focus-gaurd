@@ -15,10 +15,10 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 1
+- Round: 2
 - consecutivePasses: 0
 - Last Maker change: F001 project.yml + 4 targets + Shared skeleton + scripts
-- Last Checker verdict: pending (separate Evaluator not yet run)
+- Last Checker verdict: round 1 REVISE (3.0) — 9 defects, fixed in round 2; re-evaluating
 - Standing defects: none
 - Next action: human diff review, then Evaluator pass
 

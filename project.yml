@@ -22,6 +22,9 @@ targets:
     sources: [FocusGuard, Shared]
     entitlements:
       path: FocusGuard/FocusGuard.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.nimat.focusguard]
     info:
       path: FocusGuard/Info.plist
       properties:
@@ -47,6 +50,9 @@ targets:
     sources: [DeviceActivityMonitorExtension, Shared]
     entitlements:
       path: DeviceActivityMonitorExtension/DeviceActivityMonitorExtension.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.nimat.focusguard]
     info:
       path: DeviceActivityMonitorExtension/Info.plist
       properties:
@@ -68,6 +74,9 @@ targets:
     sources: [ShieldConfigurationExtension, Shared]
     entitlements:
       path: ShieldConfigurationExtension/ShieldConfigurationExtension.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.nimat.focusguard]
     info:
       path: ShieldConfigurationExtension/Info.plist
       properties:
@@ -90,6 +99,9 @@ targets:
     sources: [ShieldActionExtension, Shared]
     entitlements:
       path: ShieldActionExtension/ShieldActionExtension.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.nimat.focusguard]
     info:
       path: ShieldActionExtension/Info.plist
       properties:

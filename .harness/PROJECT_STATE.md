@@ -17,7 +17,7 @@
 ## Last verified
 - **Date**: 2026-11-30
 - **init**: n/a (scripts/init.sh not yet implemented; verify.sh covers build + boundaries)
-- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 10/10 sim tests, check-architecture clean
+- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 9/9 sim tests, entitlements ok, check-architecture clean
 - **E2E**: N/A — not user-facing yet; device-only
 - **Git**: branch `feat/F001` (see git log)
 

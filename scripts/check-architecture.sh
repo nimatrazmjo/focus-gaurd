@@ -1,35 +1,65 @@
 #!/usr/bin/env bash
-# Enforces .harness/rules/layer-boundaries.md. Exit 0 = clean, 1 = violations listed.
-set -uo pipefail
+# Enforces .harness/rules/layer-boundaries.md. Exit 0 = clean, 1 = violations (on stderr).
+set -euo pipefail
 cd "$(dirname "$0")/.."
-fail=0
-v() { echo "VIOLATION rule $1: $2" >&2; fail=1; }
+command -v xcodegen >/dev/null || { echo "xcodegen missing: brew install xcodegen" >&2; exit 1; }
+spec=$(xcodegen dump --type json)
+python3 -I - "$spec" <<'PY'
+import json, os, re, sys
+
+IMPORT = re.compile(r'^\s*(?:@\w+(?:\([^)]*\))?\s+)*import\s+(?:(?:struct|class|enum|protocol|func|var|let|typealias)\s+)?([A-Za-z_]\w*)', re.M)
+SINGLETON = re.compile(r'\bstatic\s+(?:let|var)\s+shared\b')
+GROUP_ID = 'group.com.nimat.focusguard'
+EXTENSIONS = ['DeviceActivityMonitorExtension', 'ShieldConfigurationExtension', 'ShieldActionExtension']
+SWIFT_DIRS = ['FocusGuard', 'Shared', 'FocusGuardTests'] + EXTENSIONS
+
+violations = []
+def v(rule, msg): violations.append(f'VIOLATION rule {rule}: {msg}')
+
+def swift_files(d):
+    for root, _, files in os.walk(d):
+        for f in files:
+            if f.endswith('.swift'):
+                p = os.path.join(root, f)
+                yield p, open(p, encoding='utf-8').read()
+
+def imports(text): return set(IMPORT.findall(text))
 
 # 1. Shared imports only allowed frameworks
-while IFS=: read -r f _ line; do
-  mod=$(echo "$line" | sed -E 's/^[[:space:]]*(@[a-zA-Z_]+[[:space:]]+)*import[[:space:]]+([A-Za-z_]+).*/\2/')
-  case "$mod" in Foundation|FamilyControls|ManagedSettings|DeviceActivity|os) ;; *) v 1 "$f imports $mod";; esac
-done < <(grep -rnE '^[[:space:]]*(@[a-zA-Z_]+[[:space:]]+)*import[[:space:]]' Shared --include='*.swift')
+allowed = {'Foundation', 'FamilyControls', 'ManagedSettings', 'DeviceActivity', 'os'}
+for p, t in swift_files('Shared'):
+    for m in sorted(imports(t) - allowed): v(1, f'{p} imports {m}')
 
 # 2. Extensions: no SwiftUI; UIKit/ManagedSettingsUI only in ShieldConfigurationExtension
-for d in DeviceActivityMonitorExtension ShieldConfigurationExtension ShieldActionExtension; do
-  grep -rlE '^[[:space:]]*import[[:space:]]+SwiftUI' "$d" --include='*.swift' 2>/dev/null | while read -r f; do echo "VIOLATION rule 2: $f imports SwiftUI" >&2; echo x; done | grep -q x && fail=1
-  if [ "$d" != ShieldConfigurationExtension ]; then
-    grep -rlE '^[[:space:]]*import[[:space:]]+(UIKit|ManagedSettingsUI)' "$d" --include='*.swift' 2>/dev/null | grep -q . && v 2 "$d imports UIKit/ManagedSettingsUI"
-  fi
-done
+for d in EXTENSIONS:
+    banned = {'SwiftUI'} | (set() if d == 'ShieldConfigurationExtension' else {'UIKit', 'ManagedSettingsUI'})
+    for p, t in swift_files(d):
+        for m in sorted(imports(t) & banned): v(2, f'{p} imports {m}')
 
-# 3. Extension targets never compile FocusGuard/ sources
-awk '/^  [A-Za-z]+:$/{t=$1} /sources:/{print t, $0}' project.yml | grep -v '^FocusGuard:' | grep -E '\bFocusGuard\b' && v 3 "extension target sources include FocusGuard/"
+# 3. Extension targets compile only their own dir + Shared
+targets = json.loads(sys.argv[1]).get('targets', {})
+for name in EXTENSIONS:
+    if name not in targets: v(3, f'target {name} missing from project.yml'); continue
+    srcs = targets[name].get('sources', [])
+    paths = {(s['path'] if isinstance(s, dict) else s).rstrip('/') for s in srcs}
+    if paths != {name, 'Shared'}: v(3, f'{name} sources {sorted(paths)} != [{name}, Shared]')
 
 # 4. Views never import ManagedSettings / DeviceActivity
-[ -d FocusGuard/Views ] && grep -rlE '^[[:space:]]*import[[:space:]]+(ManagedSettings|DeviceActivity)\b' FocusGuard/Views --include='*.swift' | while read -r f; do echo "VIOLATION rule 4: $f" >&2; echo x; done | grep -q x && fail=1
+for p, t in swift_files('FocusGuard/Views'):
+    for m in sorted(imports(t) & {'ManagedSettings', 'DeviceActivity'}): v(4, f'{p} imports {m}')
 
-# 5. Only AppGroupStore declares `static let shared`
-grep -rln 'static let shared' --include='*.swift' FocusGuard Shared DeviceActivityMonitorExtension ShieldConfigurationExtension ShieldActionExtension | grep -v '^Shared/AppGroupStore.swift$' | while read -r f; do echo "VIOLATION rule 5: $f" >&2; echo x; done | grep -q x && fail=1
+# 5. Only AppGroupStore declares a `shared` singleton
+for d in SWIFT_DIRS:
+    for p, t in swift_files(d):
+        if SINGLETON.search(t) and p != 'Shared/AppGroupStore.swift': v(5, f'{p} declares static shared')
 
-# 6. App Group id only in AppGroupStore.swift (Swift; tests may assert it)
-grep -rln 'group.com.nimat.focusguard' --include='*.swift' . | grep -vE '^./(Shared/AppGroupStore.swift|FocusGuardTests/)' | while read -r f; do echo "VIOLATION rule 6: $f" >&2; echo x; done | grep -q x && fail=1
+# 6. App Group id literal only in AppGroupStore.swift (non-test Swift)
+for d in SWIFT_DIRS:
+    if d == 'FocusGuardTests': continue
+    for p, t in swift_files(d):
+        if GROUP_ID in t and p != 'Shared/AppGroupStore.swift': v(6, f'{p} contains {GROUP_ID}')
 
-[ $fail -eq 0 ] && echo "check-architecture: clean"
-exit $fail
+if violations:
+    print('\n'.join(violations), file=sys.stderr); sys.exit(1)
+print('check-architecture: clean')
+PY

@@ -27,8 +27,8 @@ real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-io
 - [x] Overlap: Block now OFF inside a schedule window keeps the schedule's shields (re-applies); window end while Block now ON keeps shields.
 - [x] Empty selection: Block now refuses (F005, kept); a window with nothing selected clears/keeps nothing; picking apps mid-window applies them immediately; emptying targets mid-window clears.
 - [x] Only one schedule exists (`.dailyFocus`, save = stop → start), so schedules can't overlap each other — recorded in DECISIONS.
-- [x] Auth revoked: app resets Block now to OFF (shields are gone; UI must not claim otherwise) and clears its store; the saved schedule is kept. On (re)approval and every approved launch, the saved schedule is re-registered with DeviceActivity and shields reconciled.
-- [x] Monitor extension skips applying (and logs a fault) when Screen Time access isn't approved at a boundary.
+- [x] Auth revoked: app shows the revoked screen and keeps Block now + the saved schedule untouched (a launch-time `.notDetermined` can be stale, so a revoke never destroys state). On (re)approval and every approved launch, the saved schedule (if enabled) is re-registered with DeviceActivity and shields are always reconciled, so Block now / the window resume. (Revised after Evaluator round 1.)
+- [x] Monitor extension never gates on AuthorizationCenter (stale in a fresh extension process; applying without access is harmless) and logs the status at each boundary. (Revised after Evaluator round 1.)
 - [x] Status (F009) now matches the shields the app applies in all cases above.
 - [x] Unit tests for every item above; check-architecture clean; full verify green.
 - [ ] Device: revoke access in Settings mid-window → app shows the revoked screen; re-grant → schedule works again. (BLOCKERS)

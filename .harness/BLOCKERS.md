@@ -28,8 +28,9 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   domain / an open time picker survives a minute tick.
   F010: inside a window, Block now ON then OFF → FB/IG stay shielded until window end; pick an
   app mid-window → shielded at once; revoke Screen Time in Settings mid-window → app shows the
-  revoked screen, Block now OFF; re-grant → schedule fires next window (Console category block
-  shows "reconcile" lines; monitor logs "not approved" fault if a boundary hits while revoked);
+  revoked screen; re-grant → Block now/window shields return at once and the schedule fires next
+  window (Console: category block "reconcile" lines, monitor logs auth=… at each boundary); revoke
+  + re-grant while the app is backgrounded (no state change seen) → shields after next launch?;
   relaunch inside a window → no visible shield flicker from resume's stop→start.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```

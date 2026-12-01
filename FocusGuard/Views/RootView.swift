@@ -33,8 +33,9 @@ struct RootView: View {
                 )
             }
         }
-        // Runs on appear and on every change, so a revoke found at launch is handled too.
-        .task(id: auth.state) { authorizationChanged(auth.state) }
+        // Runs on appear and on every change: each (re)approval resumes the schedule and re-applies
+        // shields a revoke may have dropped. A revoke itself changes nothing (it may be a stale read).
+        .task(id: auth.state) { if auth.state == .approved { schedule.resume() } }
         .onChange(of: scenePhase) { phase in
             switch phase {
             case .background:
@@ -45,14 +46,6 @@ struct RootView: View {
             default:
                 break
             }
-        }
-    }
-
-    private func authorizationChanged(_ state: AuthorizationViewModel.State) {
-        if state == .approved {
-            schedule.resume()
-        } else if auth.isRevoked {
-            blockNow.accessLost()
         }
     }
 }

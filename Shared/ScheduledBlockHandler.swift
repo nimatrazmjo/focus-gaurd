@@ -5,12 +5,12 @@ import Foundation
 /// The one rule that decides shields, used by the monitor extension (at schedule boundaries) and
 /// by the app (Block now, target edits, schedule save): block iff (Block now is ON or the
 /// schedule window is active) AND there is something to block; otherwise clear.
+/// Never gated on AuthorizationCenter: its status can be stale in a freshly launched extension,
+/// and applying without access is harmless (DECISIONS F010).
 /// Kept tiny: extensions run under tight memory limits.
 struct ScheduledBlockHandler {
     let store: AppGroupStore
     let blocker: Blocking
-    /// Whether Screen Time access is approved right now. Shields can't be applied without it.
-    var isAuthorized: () -> Bool = { ScheduledBlockHandler.systemIsAuthorized }
 
     func intervalDidStart(_ activity: DeviceActivityName) {
         guard activity == .dailyFocus else { return }
@@ -34,10 +34,6 @@ struct ScheduledBlockHandler {
     }
 
     func reconcile(scheduleActive: Bool, plan: BlockPlan? = nil) {
-        guard isAuthorized() else {
-            Log.block.fault("reconcile skipped: Screen Time access not approved")
-            return
-        }
         let manual = store.read(Bool.self, for: .manualBlockActive) ?? false
         guard manual || scheduleActive else {
             Log.block.info("reconcile: no block active, clearing")
@@ -59,11 +55,4 @@ struct ScheduledBlockHandler {
         return BlockPlan(selection: selection, webDomains: WebDomainList.load(from: store))
     }
 
-    static var systemIsAuthorized: Bool {
-        switch AuthorizationCenter.shared.authorizationStatus {
-        case .approved, .approvedWithDataAccess: return true
-        case .notDetermined, .denied: return false
-        @unknown default: return false
-        }
-    }
 }

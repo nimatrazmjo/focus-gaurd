@@ -29,7 +29,7 @@ final class BlockNowViewModelTests: XCTestCase {
     private var clock = ScheduleTests.at(12, 0)
 
     private func makeVM() -> BlockNowViewModel {
-        BlockNowViewModel(shields: ScheduledBlockHandler(store: store, blocker: blocker, isAuthorized: { true }),
+        BlockNowViewModel(shields: ScheduledBlockHandler(store: store, blocker: blocker),
                           store: store, calendar: { ScheduleTests.utc }, now: { [unowned self] in self.clock })
     }
 
@@ -159,24 +159,12 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertTrue(blocker.calls.isEmpty)
     }
 
-    func testAccessLostTurnsBlockNowOffAndClears() throws {
-        let vm = makeVM()
-        vm.setBlocking(true, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
-        vm.accessLost()
-        XCTAssertFalse(vm.isBlocking)
-        XCTAssertEqual(store.read(Bool.self, for: .manualBlockActive), false)
-        XCTAssertEqual(blocker.calls.last, .clear)
-        XCTAssertFalse(makeVM().isBlocking, "stays off after relaunch")
-    }
-
-    func testAccessLostWhenOffDoesNothing() {
-        makeVM().accessLost()
-        XCTAssertTrue(blocker.calls.isEmpty)
-    }
-
-    func testAccessLostKeepsSavedSchedule() {
+    func testEmptyingTargetsWhileOffOutsideWindowDoesNothing() {
         insideWindow()
-        makeVM().accessLost()
-        XCTAssertEqual(store.read(Schedule.self, for: .schedule)?.isEnabled, true)
+        clock = ScheduleTests.at(14, 0)
+        let vm = makeVM()
+        vm.targetsChanged(selection: FamilyActivitySelection(), webDomains: [])
+        XCTAssertTrue(blocker.calls.isEmpty)
+        XCTAssertNil(store.read(Bool.self, for: .manualBlockActive), "no spurious OFF write")
     }
 }

@@ -15,12 +15,12 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 1
+- Round: 2
 - consecutivePasses: 0
-- Last Maker change: reconcile rule + Block now/targets/save/resume/accessLost + 15 tests
-- Last Checker verdict: none
+- Last Maker change: removed auth gate + accessLost; resume always reconciles; survivor test
+- Last Checker verdict: REVISE 3.8 (round 1)
 - Standing defects: none
-- Next action: Evaluator review of F010
+- Next action: Evaluator round 2
 
 ## History
 ```

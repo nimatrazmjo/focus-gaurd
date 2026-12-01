@@ -231,4 +231,12 @@ skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluat
 - Contract + acceptance written before code (6fc6c81). DECISIONS: 3 entries.
 - Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 153 tests 0 failures (8 skipped),
   check-architecture clean. No UI change → no screenshots.
-- Pending: Evaluator; device checklist (BLOCKERS F010).
+- Evaluator round 1 (separate agent): REVISE — acceptance=3, correctness=3, boundaries=5,
+  modularity=4, evidence=4, simplicity=4 => avg 3.8. Mutants 14, killed 13. Defects: (1) auth
+  gate could silently skip a scheduled block on a stale extension read; (2) a launch-time stale
+  `.notDetermined` → accessLost wiped Block now; (3) resume skipped reconcile with schedule off.
+- Fixed: gate removed (extension logs auth status instead); accessLost removed — revoke changes
+  no state, re-approval `resume()` re-applies; resume always reconciles and clears a stale error;
+  test for the targetsChanged survivor; acceptance + DECISIONS revised.
+- Verify: 151 tests 0 failures (8 skipped), 0 warnings, check-architecture clean.
+- Pending: Evaluator round 2.

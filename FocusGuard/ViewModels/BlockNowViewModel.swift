@@ -50,14 +50,4 @@ final class BlockNowViewModel: ObservableObject {
             shields.reconcile(now: now(), calendar: calendar(), plan: plan)
         }
     }
-
-    /// Screen Time access was revoked: iOS drops the app's shields, so Block now must not claim
-    /// to be on. The saved schedule is kept and resumes on re-approval.
-    func accessLost() {
-        guard isBlocking else { return }
-        Log.app.info("access lost: turning Block now off")
-        isBlocking = false
-        store.write(false, for: .manualBlockActive)
-        shields.blocker.clear()
-    }
 }

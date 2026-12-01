@@ -8,15 +8,13 @@ final class ScheduledBlockHandlerTests: XCTestCase {
     private var store: AppGroupStore!
     private var blocker: FakeBlocker!
     private var handler: ScheduledBlockHandler!
-    private var authorized = true
 
     override func setUp() {
         suiteName = "test.\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suiteName)
         store = AppGroupStore(defaults: defaults)
         blocker = FakeBlocker()
-        authorized = true
-        handler = ScheduledBlockHandler(store: store, blocker: blocker, isAuthorized: { [unowned self] in self.authorized })
+        handler = ScheduledBlockHandler(store: store, blocker: blocker)
     }
 
     override func tearDown() {
@@ -63,15 +61,6 @@ final class ScheduledBlockHandlerTests: XCTestCase {
         store.write(false, for: .manualBlockActive)
         handler.intervalDidEnd(.dailyFocus)
         XCTAssertEqual(blocker.calls, [.clear])
-    }
-
-    func testUnauthorizedTouchesNothing() {
-        authorized = false
-        store.write(true, for: .manualBlockActive)
-        handler.intervalDidStart(.dailyFocus)
-        handler.intervalDidEnd(.dailyFocus)
-        handler.reconcile(scheduleActive: false)
-        XCTAssertTrue(blocker.calls.isEmpty)
     }
 
     func testManualWithNothingSelectedClears() {

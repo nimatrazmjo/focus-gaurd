@@ -44,7 +44,7 @@ final class ScheduleViewModelTests: XCTestCase {
 
     private func makeVM() -> ScheduleViewModel {
         ScheduleViewModel(scheduler: scheduler,
-                          shields: ScheduledBlockHandler(store: store, blocker: blocker, isAuthorized: { true }), store: store,
+                          shields: ScheduledBlockHandler(store: store, blocker: blocker), store: store,
                           calendar: { [unowned self] in self.cal }, now: { [unowned self] in self.clock })
     }
 
@@ -235,10 +235,21 @@ final class ScheduleViewModelTests: XCTestCase {
         XCTAssertFalse(vm.saved.isEnabled)
     }
 
-    func testResumeWithDisabledScheduleDoesNothing() {
+    func testResumeWithDisabledScheduleRegistersNothingButReappliesBlockNow() {
+        store.write(true, for: .manualBlockActive)          // revoked + re-granted while killed
         makeVM().resume()
         XCTAssertTrue(scheduler.calls.isEmpty)
-        XCTAssertTrue(blocker.calls.isEmpty)
+        XCTAssertEqual(blocker.calls, [.apply(BlockPlan(selection: FamilyActivitySelection(), webDomains: WebDomainList.defaults))])
+    }
+
+    func testResumeSuccessClearsOldError() {
+        store.write(Schedule(startMinutes: 20 * 60, endMinutes: 21 * 60, isEnabled: true), for: .schedule)
+        let vm = makeVM()
+        scheduler.failNextStart = DeviceActivityCenter.MonitoringError.unauthorized
+        vm.resume()
+        XCTAssertNotNil(vm.errorMessage)
+        vm.resume()
+        XCTAssertNil(vm.errorMessage)
     }
 
     func testResumeReRegistersSavedScheduleAndReconciles() {

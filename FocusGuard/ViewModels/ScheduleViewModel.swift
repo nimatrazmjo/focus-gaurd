@@ -103,16 +103,19 @@ final class ScheduleViewModel: ObservableObject {
     }
 
     /// Called whenever access is (re)approved, including every approved launch: re-registers the
-    /// saved schedule (a revoke may have dropped the monitor) and reconciles shields for "now".
+    /// saved schedule (a revoke may have dropped the monitor) and reconciles shields for "now"
+    /// (a revoke may have dropped them; Block now and the schedule are kept across a revoke).
     func resume() {
-        guard saved.isEnabled else { return }
-        scheduler.stopMonitoring([.dailyFocus])
-        do {
-            try scheduler.startMonitoring(.dailyFocus, during: saved.deviceActivitySchedule)
-            Log.app.info("schedule re-registered")
-        } catch {
-            Log.app.error("re-registering schedule failed: \(String(describing: error), privacy: .public)")
-            errorMessage = Self.message(for: error)
+        if saved.isEnabled {
+            scheduler.stopMonitoring([.dailyFocus])
+            do {
+                try scheduler.startMonitoring(.dailyFocus, during: saved.deviceActivitySchedule)
+                Log.app.info("schedule re-registered")
+                errorMessage = nil
+            } catch {
+                Log.app.error("re-registering schedule failed: \(String(describing: error), privacy: .public)")
+                errorMessage = Self.message(for: error)
+            }
         }
         shields.reconcile(now: now(), calendar: calendar)
     }

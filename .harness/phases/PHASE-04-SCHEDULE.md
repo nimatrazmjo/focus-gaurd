@@ -1,7 +1,7 @@
 # Phase 04 — Schedule
 
 ## F006 — daily schedule + monitor extension
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F005
 
 ### Acceptance criteria
@@ -20,4 +20,4 @@
 (Toggle + DatePickers draw as ImageRenderer placeholders; summary/error/footer text is real).
 
 ## Phase completion criteria
-F006 COMPLETE with evidence; device schedule check recorded when a device is available.
+F006 COMPLETE with evidence; device schedule check recorded when a device is available. — MET 2026-12-01 (simulator evidence; device pending).

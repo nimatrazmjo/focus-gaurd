@@ -134,7 +134,7 @@ skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 79 tests 0 failures (5
 skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`; Evaluator PASS 4.2.
 
-## 2026-12-01 — F006 daily schedule + monitor extension — IN REVIEW
+## 2026-12-01 — F006 daily schedule + monitor extension — COMPLETE
 - Built: Shared Schedule (minutes, overnight, validation, DeviceActivitySchedule, contains),
   Shared ScheduledBlockHandler (start → BlockPlan apply; end → clear unless manual block),
   monitor extension adapter, ActivityScheduling seam, ScheduleViewModel (save/stop/start,
@@ -149,4 +149,13 @@ skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`;
   autoupdating calendar; +7 tests (TZ change after launch, DST at launch, the 4 mutants, literal
   messages). `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
   skipped), check-architecture clean.
-- Pending: Evaluator round 2; device checklist (schedule fires with app closed).
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=5, simplicity=5 => avg 4.7. TZ (NY→Tokyo) + DST probes pass; round-1
+  survivors V4/V5/V7/V10/V12 and 3 new mutants killed.
+- Known (display only): on spring-forward day a saved 02:30 shows as 03:00 in the picker; stored
+  value unchanged. Deferred to F010: Block now OFF inside a window; selection edits mid-window.
+- Deferred: schedule fires with the app closed — device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/6
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
+skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`; Evaluator PASS 4.7.

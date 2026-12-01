@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F006 — daily schedule + DeviceActivityMonitor extension apply/clear
-**Phase**: 04 — Schedule
+**Feature**: F007 — ShieldConfigurationExtension: custom title/subtitle/icon/button
+**Phase**: 05 — Shield extensions
 **Depends on**: F005
 **Status**: IN PROGRESS
 
 ## Exact next step
-Sprint contract F006 → Schedule → DeviceActivitySchedule mapping (Shared), ScheduleViewModel + DeviceActivityCenter seam, monitor ext intervalDidStart/End using BlockPlan, tests.
+Sprint contract F007 → ShieldContent (Shared, pure strings) + ShieldConfigurationExtension overrides (app, app+category, web, web+category) + tests.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

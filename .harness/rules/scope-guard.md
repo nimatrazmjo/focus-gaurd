@@ -5,13 +5,13 @@ the leash. The active phase is whatever `PROJECT_STATE.md` says. Building ahead 
 defect, not initiative. Phases are gated (ROADMAP.md order); a phase's features may not start
 until the previous phase's completion criteria pass.
 
-## Current phase: Phase 04 — Schedule
+## Current phase: Phase 05 — Shield extensions
 
 ### In scope (current phase only)
-- F006 — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd.
+- F007 — ShieldConfigurationExtension: custom title/subtitle/icon/button.
+- F008 — ShieldActionExtension: primary → `.close`.
 
 ### Off-limits until their phase (do NOT build now)
-- Phase 05: shield configuration/action logic (Phase 01 ships empty stubs only).
 - Phase 06: status screen, edge cases, README.
 - Never (MVP): usage thresholds, Live Activities, widgets, iCloud, analytics, paywall, unlock button, third-party deps.
 

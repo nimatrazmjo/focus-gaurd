@@ -4,6 +4,7 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var auth: AuthorizationViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @State private var wasBackgrounded = false
 
     var body: some View {
         Group {
@@ -29,7 +30,15 @@ struct RootView: View {
             }
         }
         .onChange(of: scenePhase) { phase in
-            if phase == .active { auth.refresh() }
+            switch phase {
+            case .background:
+                wasBackgrounded = true
+            case .active:
+                auth.refresh(returningFromBackground: wasBackgrounded)
+                wasBackgrounded = false
+            default:
+                break
+            }
         }
     }
 }

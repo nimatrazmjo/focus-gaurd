@@ -69,10 +69,12 @@ final class AuthorizationViewModel: ObservableObject {
         settle()
     }
 
-    /// Re-read status, e.g. when returning to the foreground after changing Settings.
-    /// Clears a stale error: the user may have fixed its cause (e.g. set a passcode) meanwhile.
-    func refresh() {
-        if !isRequesting { errorMessage = nil }
+    /// Re-read status on scene activation. Only a return from the background clears a stale
+    /// error (the user may have fixed its cause in Settings, e.g. set a passcode). Plain
+    /// inactive→active — e.g. the Screen Time sheet or Face ID closing — must keep the error
+    /// the request just produced.
+    func refresh(returningFromBackground: Bool = false) {
+        if returningFromBackground && !isRequesting { errorMessage = nil }
         apply(client.status)
     }
 

@@ -135,14 +135,51 @@ final class AuthorizationViewModelTests: XCTestCase {
         XCTAssertFalse(vm.isRevoked)
     }
 
-    func testRefreshClearsStaleError() async {
+    func testReturnFromBackgroundClearsStaleError() async {
         let client = FakeAuthorizationClient(.notDetermined)
         client.result = .failure(FamilyControlsError.authenticationMethodUnavailable)
         let vm = makeVM(client)
         await vm.requestAuthorization()
         XCTAssertNotNil(vm.errorMessage)
-        vm.refresh()                                       // user set a passcode, came back
+        vm.refresh(returningFromBackground: true)          // user set a passcode, came back
         XCTAssertNil(vm.errorMessage)
+    }
+
+    func testActivationWithoutBackgroundKeepsFreshError() async {
+        // The system sheet closing yields inactive→active AFTER the request threw.
+        let client = FakeAuthorizationClient(.notDetermined)
+        client.result = .failure(FamilyControlsError.networkError)
+        let vm = makeVM(client)
+        await vm.requestAuthorization()
+        vm.refresh(returningFromBackground: false)
+        XCTAssertNotNil(vm.errorMessage)
+    }
+
+    func testCheckingIgnoresUnsettledNotDeterminedFromPublisherAndRefresh() async {
+        store.write(true, for: .hadAuthorization)
+        let client = FakeAuthorizationClient(.notDetermined)
+        let vm = makeVM(client)
+        await drainMain()                                  // initial @Published emission delivered
+        vm.refresh()                                       // launch-time .active
+        XCTAssertEqual(vm.state, .checking)
+        XCTAssertFalse(vm.isRevoked)
+    }
+
+    func testOffMainPublishIsDeliveredOnMainThread() async {
+        let client = FakeAuthorizationClient(.approved)
+        let vm = makeVM(client)
+        await drainMain()
+        let delivered = expectation(description: "state change")
+        var onMain: Bool?
+        let observer = vm.$state.dropFirst().sink { _ in
+            onMain = Thread.isMainThread
+            delivered.fulfill()
+        }
+        let subject = client.subject
+        DispatchQueue.global().async { subject.send(.denied) }   // system thread is undocumented
+        await fulfillment(of: [delivered], timeout: 2)
+        XCTAssertEqual(onMain, true)
+        withExtendedLifetime(observer) {}
     }
 
     func testRelaunchWithPriorApprovalWaitsInsteadOfFlashingRevoked() async {

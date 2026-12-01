@@ -14,10 +14,10 @@
 - [x] Every `FamilyControlsError` (incl. iOS 26.4 `.unauthorized`) → user-facing message (cancel excepted); `@unknown default` so new SDK cases are flagged.
 - [x] Revoked (approved earlier, flag persisted in App Group `hadAuthorization`) → distinct "turned off" copy, detected live (status publisher, hopped to main) and on foreground/relaunch (`refresh()` on scenePhase active).
 - [x] Relaunch doesn't flash "turned off": `.checking` state while status is `.notDetermined` with prior approval, settles after a real publish or 1.5 s.
-- [x] Stale error banner cleared on foreground refresh.
+- [x] Stale error banner cleared on return from background only (a fresh error survives the system sheet closing).
 - [x] Views dumb (values + closures); logic in `AuthorizationViewModel` (ObservableObject).
 - [x] Edge cases covered by simulator tests (FakeAuthorizationClient).
-- [ ] E2E: manual on device — fresh install → Allow → home; Settings revoke → "Access Turned Off". (needs DEVELOPMENT_TEAM)
+- [ ] E2E: manual on device — fresh install → Allow → home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off" flash (1.5 s settle heuristic). (needs DEVELOPMENT_TEAM)
 - [x] check-architecture clean; full verify green.
 
 ### Evidence expected

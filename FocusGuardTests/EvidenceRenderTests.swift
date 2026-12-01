@@ -1,3 +1,4 @@
+import FamilyControls
 import SwiftUI
 import XCTest
 
@@ -25,9 +26,10 @@ final class EvidenceRenderTests: XCTestCase {
     }
 
     func testRenderOnboardingStates() throws {
+        try render("00-checking", ProgressView())
         try render("01-onboarding", OnboardingView(isRevoked: false, isRequesting: false, errorMessage: nil, onContinue: {}))
         try render("02-onboarding-error", OnboardingView(isRevoked: false, isRequesting: false,
-            errorMessage: AuthorizationViewModel.message(for: FamilyControlsErrorSample.passcode), onContinue: {}))
+            errorMessage: AuthorizationViewModel.message(for: FamilyControlsError.authenticationMethodUnavailable), onContinue: {}))
         try render("03-onboarding-revoked", OnboardingView(isRevoked: true, isRequesting: false, errorMessage: nil, onContinue: {}))
         try render("04-denied", AccessDeniedView(isRevoked: false, isRequesting: false, errorMessage: nil, onRetry: {}))
         try render("05-denied-revoked", AccessDeniedView(isRevoked: true, isRequesting: false, errorMessage: nil, onRetry: {}))
@@ -35,7 +37,3 @@ final class EvidenceRenderTests: XCTestCase {
     }
 }
 
-import FamilyControls
-private enum FamilyControlsErrorSample {
-    static let passcode: Error = FamilyControlsError.authenticationMethodUnavailable
-}

@@ -53,6 +53,13 @@ simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator P
   exhaustive switches with `@unknown default` (+ `.approvedWithDataAccess`, `.unauthorized`);
   composition root in FocusGuardApp; fake `silentStatus` → refresh-only tests; screenshots
   `.harness/evidence/F002/01..06.png`. Mutation: emptied refresh() → 5 failures.
-  `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 26 tests 0 failures (1 skipped,
-  runtime-pending), check-architecture clean.
-- Pending: Evaluator round 2, device E2E (BLOCKED: DEVELOPMENT_TEAM).
+  `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 27 tests 0 failures (2 skipped: 26.4
+  runtime-pending + opt-in evidence render), check-architecture clean. [corrected in round 3]
+- Evaluator round 2: REVISE 4.0 — refresh() cleared errors on every activation (swallowed a
+  fresh error when the system sheet closed); `.checking` guard + `.receive(on: main)` untested.
+- Round 3: error cleared only on background→active (`refresh(returningFromBackground:)`,
+  RootView tracks `.background`); tests for activation-keeps-error, checking guard vs initial
+  emission + launch refresh, off-main publish delivered on main. Mutants (no guard / no hop)
+  → 2 / 1 failures. Rendered 00-checking. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
+  30 tests 0 failures (2 skipped), check-architecture clean.
+- Pending: Evaluator round 3, device E2E (BLOCKED: DEVELOPMENT_TEAM).

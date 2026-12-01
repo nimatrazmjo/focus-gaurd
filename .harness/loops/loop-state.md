@@ -10,17 +10,17 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F008 — shield action
+- Feature: F009 — status screen
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 1
+- Round: 0
 - consecutivePasses: 0
-- Last Maker change: F008 ShieldActionPolicy + extension + 4 tests
-- Last Checker verdict: PASS 4.5 (round 1)
+- Last Maker change: sprint contract
+- Last Checker verdict: none
 - Standing defects: none
-- Next action: F008 COMPLETE; start F009
+- Next action: implement F009
 
 ## History
 ```

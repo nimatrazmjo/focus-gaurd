@@ -7,10 +7,10 @@
 **Feature**: F009 — status screen: auth state, active block, next window
 **Phase**: 06 — Status, edge cases, docs
 **Depends on**: F006
-**Status**: NOT STARTED
+**Status**: IN PROGRESS
 
 ## Exact next step
-Branch feat/F009 off feat/F008; write PHASE-06 phase file + sprint-F009 contract BEFORE code; then implement.
+Contract written (sprint-F009). Implement BlockStatus → StatusSection → HomeView; tests; render evidence; verify; PR; evaluator.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

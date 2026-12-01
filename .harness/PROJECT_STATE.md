@@ -4,7 +4,7 @@
 
 ## Where we are
 - **Phase**: Phase 01 — Foundation
-- **Active feature(s)**: F001 — project foundation (IN REVIEW — awaiting human diff review)
+- **Active feature(s)**: F001 — project foundation (IN REVIEW — PR + evaluator review)
 - **Overall progress**: 0 / 11 features COMPLETE (0%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
@@ -17,15 +17,15 @@
 ## Last verified
 - **Date**: 2026-11-30
 - **init**: n/a (scripts/init.sh not yet implemented; verify.sh covers build + boundaries)
-- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, check-architecture clean
+- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 9/9 sim tests, entitlements ok, check-architecture clean
 - **E2E**: N/A — not user-facing yet; device-only
-- **Git**: branch `main` (unborn, no commits). Working tree: DIRTY — awaiting review before first commit
+- **Git**: branch `feat/F001` (see git log)
 
 ## Next step
 See CURRENT_TASK.md.
 
 ## Open blockers
-See `BLOCKERS.md`: DEVELOPMENT_TEAM unset; no git remote (PR loop inert).
+See `BLOCKERS.md`: DEVELOPMENT_TEAM unset.
 
 ## Notes for the next agent
 Xcode 27.2 needed `xcodebuild -runFirstLaunch` once. `.xcodeproj` is generated — run `xcodegen generate`. Spec source: `/requirement.md`.

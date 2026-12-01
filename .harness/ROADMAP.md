@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 0 / 11 COMPLETE (0%)
+**Progress**: 1 / 11 COMPLETE (9%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -30,7 +30,7 @@ completion criteria pass. `lane ready` (scripts/SCRIPTS.md) computes the live re
 these tags + `LANES.md`.
 
 ## Phase 01 — Foundation (project + targets)
-- [ ] **F001** — XcodeGen `project.yml`, 4 targets, entitlements, App Group, `Shared/` skeleton, verify + check-architecture scripts — `deps: none` · `par: solo` — `IN REVIEW`
+- [x] **F001** — XcodeGen `project.yml`, 4 targets, entitlements, App Group, `Shared/` skeleton, verify + check-architecture scripts — `deps: none` · `par: solo` — `COMPLETE`
 
 ## Phase 02 — Authorization + onboarding
 - [ ] **F002** — onboarding UI, `.individual` auth request, denied/revoked handling — `deps: F001` · `par: solo` — `NOT STARTED`

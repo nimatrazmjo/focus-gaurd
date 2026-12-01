@@ -10,7 +10,7 @@
 **Status**: IN REVIEW
 
 ## Exact next step
-Human reviews the F001 diff (user working method). Then: commit on `feat/F001`, run separate Evaluator pass, mark COMPLETE, start F002 (onboarding + auth).
+Evaluator (separate agent) reviews PR for feat/F001; fix findings; mark COMPLETE; start F002 (onboarding + auth). Workflow per user: always PR, sim tests, verify, separate-agent review, continue.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

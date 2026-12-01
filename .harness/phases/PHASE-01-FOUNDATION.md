@@ -4,7 +4,7 @@ Acceptance criteria for Phase 01 features. Later phases: `PHASE-0N-*.md`, create
 phase starts.
 
 ## F001 — project foundation
-**Status**: IN REVIEW
+**Status**: COMPLETE
 **Depends on**: none
 
 ### Acceptance criteria

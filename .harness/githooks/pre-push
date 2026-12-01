@@ -1,0 +1,17 @@
+#!/bin/sh
+# Harness gate (rules/conventions.md → Git): never force push. Rejects any push that would
+# move a remote branch to a commit that doesn't contain its current tip (a history rewrite),
+# however the push was typed. Enable once per clone:
+#   git config core.hooksPath .harness/githooks
+# Branch deletes and new branches pass. An unfetched remote tip is unknown here: fetch, merge,
+# push again.
+status=0
+while read -r _ local_sha remote_ref remote_sha; do
+  case "$local_sha" in *[!0]*) ;; *) continue ;; esac   # delete
+  case "$remote_sha" in *[!0]*) ;; *) continue ;; esac  # new branch
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    echo "harness: push to $remote_ref blocked — it is not a fast-forward (force pushes are never allowed, rules/conventions.md → Git). Fetch and merge, then push." >&2
+    status=1
+  fi
+done
+exit "$status"

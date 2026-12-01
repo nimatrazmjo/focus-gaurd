@@ -1,0 +1,27 @@
+#!/bin/sh
+# Harness gate (rules/conventions.md → Git): commit only when the FULL suite is green.
+# Runs the "Test (full suite)" command from SESSION-CHECKLIST.md → Commands; a red suite aborts
+# the commit. Git runs it for every `git commit`, however it was typed — not for a clean
+# `git merge` / `git pull` or `cherry-pick` (the integration loop re-runs the full suite on the
+# merged result instead). The suite sees the working tree, not just the staged index.
+# Enable once per clone: git config core.hooksPath .harness/githooks
+# Skipped while the row is a <placeholder>, `n/a` (any case), or has no backticked command. Emergency bypass: git commit --no-verify
+# (record why in CHANGELOG.md).
+root=$(git rev-parse --show-toplevel) || exit 0
+cd "$root" || exit 0
+# shellcheck disable=SC2016  # backticks are literal markdown
+cmd=$(grep -F '| Test (full suite) |' .harness/SESSION-CHECKLIST.md 2>/dev/null | head -n 1 \
+  | sed -n -E 's/^[^`]*`([^`]*)`.*/\1/p')
+case "$cmd" in
+  '' | '<'* | [Nn]/[Aa]*) echo "harness: 'Test (full suite)' not set in SESSION-CHECKLIST.md — commit gate skipped" >&2
+             exit 0 ;;
+esac
+# Git exports GIT_INDEX_FILE etc. to hooks; a suite that runs git in its own scratch repos
+# would otherwise write into this repo's index.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY
+if out=$(sh -c "$cmd" 2>&1); then  # POSIX sh (rule 8); a row that needs bash says `bash …`
+  exit 0
+fi
+printf '%s\n' "$out" | tail -n 20 >&2
+echo "harness: commit blocked — the full suite is red ($cmd). Fix it, then commit." >&2
+exit 1

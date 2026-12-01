@@ -15,4 +15,6 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 - 2026-11-30 — "Full suite" = scripts/verify.sh: unsigned generic-iOS build + host-less `FocusGuardTests` unit tests on simulator (Shared logic only; iPhone 17 Pro / iOS 26.2, override via SIM_DEST) + check-architecture. Screen Time runtime behaviour is device-only (manual checklist). Test target is a 5th target beyond the spec's 4 — user asked for simulated tests.
 - 2026-11-30 — layer-boundaries rule 6 exempts `FocusGuardTests/` (tests may assert the literal). check-architecture parses imports incl. attributes/scoped imports and reads targets via `xcodegen dump`.
 - 2026-11-30 — Entitlements declared as `properties:` in project.yml (XcodeGen rewrites the files on generate); `scripts/check-entitlements.sh` asserts them in verify.
+- 2026-12-01 — `AuthorizationStatus.approvedWithDataAccess` (iOS 26.4 SDK) maps to approved. `AuthorizationClient` protocol = test seam (simulator cannot drive AuthorizationCenter). Revoked = `hadAuthorization` App Group flag + not approved now.
+- 2026-12-01 — PRs stacked (feat/F00N based on feat/F00N-1) until user authorizes merging.
 - 2026-11-30 — Bundle ids: root, .monitor, .shieldconfig, .shieldaction (from BUNDLE_ID_ROOT in project.yml).

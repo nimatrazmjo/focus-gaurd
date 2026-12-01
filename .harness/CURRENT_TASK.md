@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F001 — project foundation (project.yml, 4 targets, entitlements, App Group, Shared skeleton)
-**Phase**: 01 — Foundation
-**Depends on**: none
+**Feature**: F002 — onboarding + `.individual` authorization (denied/revoked)
+**Phase**: 02 — Authorization + onboarding
+**Depends on**: F001
 **Status**: IN REVIEW
 
 ## Exact next step
-Evaluator (separate agent) reviews PR for feat/F001; fix findings; mark COMPLETE; start F002 (onboarding + auth). Workflow per user: always PR, sim tests, verify, separate-agent review, continue.
+Open PR for feat/F002 (base feat/F001), run Evaluator, fix, mark COMPLETE, then F003/F004 (Phase 03).
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

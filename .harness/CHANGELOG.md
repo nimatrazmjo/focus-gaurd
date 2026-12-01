@@ -40,3 +40,11 @@ Notes: <anything the next agent should know>
 
 Evidence: `./scripts/verify.sh` exit 0 — entitlements ok, BUILD SUCCEEDED (0 warnings), 9/9
 simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F002 onboarding + authorization — IN REVIEW
+- Built: AuthorizationClient seam, AuthorizationViewModel (approved/denied/notDetermined,
+  revoked via App Group flag, error mapping, double-tap guard, scenePhase refresh),
+  OnboardingView, AccessDeniedView, HomeView placeholder, StatusBanner; 12 VM tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 21 tests 0 failures
+  (1 skipped: approvedWithDataAccess needs iOS 26.4 sim runtime), check-architecture clean.
+- Pending: Evaluator, device E2E.

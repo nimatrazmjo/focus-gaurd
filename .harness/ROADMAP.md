@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 7 / 11 COMPLETE (64%)
+**Progress**: 8 / 11 COMPLETE (73%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -45,7 +45,7 @@ these tags + `LANES.md`.
 
 ## Phase 05 — Shield extensions
 - [x] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `COMPLETE`
-- [ ] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `NOT STARTED`
+- [x] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `COMPLETE`
 
 ## Phase 06 — Status, edge cases, docs
 - [ ] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `NOT STARTED`

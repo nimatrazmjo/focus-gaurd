@@ -5,14 +5,15 @@ the leash. The active phase is whatever `PROJECT_STATE.md` says. Building ahead 
 defect, not initiative. Phases are gated (ROADMAP.md order); a phase's features may not start
 until the previous phase's completion criteria pass.
 
-## Current phase: Phase 05 — Shield extensions
+## Current phase: Phase 06 — Status, edge cases, docs
 
 ### In scope (current phase only)
-- F007 — ShieldConfigurationExtension: custom title/subtitle/icon/button.
-- F008 — ShieldActionExtension: primary → `.close`.
+- F009 — status screen: auth state, active block, next window.
+- F010 — edge cases: empty selection, auth revoked mid-schedule, Block now OFF inside a window.
+- F011 — README: developer portal steps, distribution entitlement request, device test script.
 
 ### Off-limits until their phase (do NOT build now)
-- Phase 06: status screen, edge cases, README.
+- (none — Phase 06 is the last MVP phase)
 - Never (MVP): usage thresholds, Live Activities, widgets, iCloud, analytics, paywall, unlock button, third-party deps.
 
 ## Rules of the guard

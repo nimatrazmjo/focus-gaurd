@@ -20,6 +20,9 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   F007: shield shows "<App> is blocked", red shield icon, dark background, single Close button
   on FB/IG and on a website SELECTED IN THE PICKER; no unlock button. Typed-list domains
   (facebook.com etc.) show Safari's "Restricted" page instead — expected.
+  F008: tap Close on FB/IG shield → back to Home Screen; reopen → still shielded; Close on a
+  picker-selected website shield in Safari; Console.app subsystem com.nimat.focusguard category
+  shield shows one line per tap; on iOS ≥26.4 run ShieldActionPolicyTests (submenu → .none).
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

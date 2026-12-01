@@ -176,3 +176,18 @@ skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`;
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 122 tests 0 failures (6
 skipped), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F008 shield action (Close) — COMPLETE
+- Built: Shared ShieldActionPolicy (primary → .close; secondary + iOS 26.4 submenu → .none;
+  never .defer), ShieldActionExtension (3 overrides, completionHandler once, logs via Log.shield); 3 tests.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.5. Mutants 7, killed 4 (3 survivors untestable
+  on ≤26.2: submenu + @unknown default). Suite also green on iOS 17.2 sim; 26.4 symbols weak-linked.
+- Follow-ups fixed: submenu acceptance split + deferred to device checklist; Console `shield`
+  check added to BLOCKERS; sprint §1 test map, §2 N/A, §6 neighbors; magic-range test removed.
+- Process: F008 coded before F007 review closed (sprint §0) — ruled harmless, not to repeat.
+- Phase 05 COMPLETE (simulator evidence; device checks in BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/8
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 125 tests 0 failures (7
+skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evaluator PASS 4.5.

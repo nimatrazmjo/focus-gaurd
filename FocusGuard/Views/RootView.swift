@@ -1,9 +1,45 @@
 import SwiftUI
 
-/// Placeholder shell. Onboarding arrives in Phase 02 (F002).
+/// Routes by authorization state. Re-checks on foreground so a revoke in Settings is caught.
 struct RootView: View {
+    @ObservedObject var auth: AuthorizationViewModel
+    @ObservedObject var selection: SelectionViewModel
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var wasBackgrounded = false
+
     var body: some View {
-        Text("FocusGuard")
-            .font(.largeTitle.bold())
+        Group {
+            switch auth.state {
+            case .checking:
+                ProgressView()
+            case .approved:
+                HomeView(selection: selection)
+            case .notDetermined:
+                OnboardingView(
+                    isRevoked: auth.isRevoked,
+                    isRequesting: auth.isRequesting,
+                    errorMessage: auth.errorMessage,
+                    onContinue: { Task { await auth.requestAuthorization() } }
+                )
+            case .denied:
+                AccessDeniedView(
+                    isRevoked: auth.isRevoked,
+                    isRequesting: auth.isRequesting,
+                    errorMessage: auth.errorMessage,
+                    onRetry: { Task { await auth.requestAuthorization() } }
+                )
+            }
+        }
+        .onChange(of: scenePhase) { phase in
+            switch phase {
+            case .background:
+                wasBackgrounded = true
+            case .active:
+                auth.refresh(returningFromBackground: wasBackgrounded)
+                wasBackgrounded = false
+            default:
+                break
+            }
+        }
     }
 }

@@ -10,6 +10,7 @@ final class AppGroupStore {
         case webDomains
         case schedule
         case manualBlockActive
+        case hadAuthorization
     }
 
     private let defaults: UserDefaults

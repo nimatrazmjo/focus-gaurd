@@ -40,3 +40,59 @@ Notes: <anything the next agent should know>
 
 Evidence: `./scripts/verify.sh` exit 0 — entitlements ok, BUILD SUCCEEDED (0 warnings), 9/9
 simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F002 onboarding + authorization — COMPLETE
+- Built: AuthorizationClient seam, AuthorizationViewModel (approved/denied/notDetermined,
+  revoked via App Group flag, error mapping, double-tap guard, scenePhase refresh),
+  OnboardingView, AccessDeniedView, HomeView placeholder, StatusBanner; 12 VM tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 21 tests 0 failures
+  (1 skipped: approvedWithDataAccess needs iOS 26.4 sim runtime), check-architecture clean.
+- Evaluator round 1: REVISE 3.5 — refresh() untested (mutation survived), publisher not hopped
+  to main, relaunch could flash "turned off", `.unauthorized` (iOS 26.4) unmapped, evidence gaps.
+- Round 2: `.receive(on: main)`; `.checking` settle state; refresh clears stale error;
+  exhaustive switches with `@unknown default` (+ `.approvedWithDataAccess`, `.unauthorized`);
+  composition root in FocusGuardApp; fake `silentStatus` → refresh-only tests; screenshots
+  `.harness/evidence/F002/01..06.png`. Mutation: emptied refresh() → 5 failures.
+  `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 27 tests 0 failures (2 skipped: 26.4
+  runtime-pending + opt-in evidence render), check-architecture clean. [corrected in round 3]
+- Evaluator round 2: REVISE 4.0 — refresh() cleared errors on every activation (swallowed a
+  fresh error when the system sheet closed); `.checking` guard + `.receive(on: main)` untested.
+- Round 3: error cleared only on background→active (`refresh(returningFromBackground:)`,
+  RootView tracks `.background`); tests for activation-keeps-error, checking guard vs initial
+  emission + launch refresh, off-main publish delivered on main. Mutants (no guard / no hop)
+  → 2 / 1 failures. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
+  30 tests 0 failures (2 skipped), check-architecture clean.
+- Evaluator round 3 (separate agent): PASS — acceptance=4, correctness=3 (capped: no device
+  E2E), boundaries=5, modularity=4, evidence=4, simplicity=4 => avg 4.0. Mutants all killed;
+  AuthorizationViewModelTests x25 iterations: 475 passes, 0 failures. Follow-up fixed:
+  00-checking.png was an ImageRenderer "unsupported view" placeholder → removed, not evidence.
+- Deferred (DECISIONS 2026-12-01): device E2E + approvedWithDataAccess runtime check → device
+  checklist (BLOCKERS), run once DEVELOPMENT_TEAM is set.
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/2
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 30 tests 0 failures (2
+skipped), check-architecture clean; screens `.harness/evidence/F002/01..05.png` (06-home removed in F003: the old HomeView it
+showed was replaced by a list); Evaluator PASS 4.0.
+
+## 2026-12-01 — F003 picker + persisted selection — COMPLETE
+- Built: SelectionViewModel (persist on change, skip unchanged, corrupt → empty, clear, counts),
+  HomeView with AppSelectionSection + `familyActivityPicker`, wired in FocusGuardApp; 8 tests
+  (11 after round 2).
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 38 tests 0 failures (2 skipped)
+  [corrected from 39], check-architecture clean.
+- Evaluator round 1: REVISE 3.5 — counts unproven (swap mutants survived); false claim that
+  tokens can't be minted; section was renderable; wrong test count; stale F002 evidence line.
+- Round 2: SelectionFixtures (crafted tokens) → counts 2/1/3, non-empty persist+relaunch, clear
+  after non-empty; swap mutant → 2 failures; static counts(for:) inlined; section renders
+  `.harness/evidence/F003/01..03.png`. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
+  42 tests 0 failures (3 skipped: 26.4 runtime + 2 opt-in renders), check-architecture clean.
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=3 (capped: no device
+  E2E), boundaries=5, modularity=5, evidence=4, simplicity=4 => avg 4.2. All mutants killed.
+  Follow-up fixed: render tests write only to their own `.harness/evidence/<FID>/` (script no
+  longer mixes F002/F003); regenerate with `./scripts/render-evidence.sh`.
+- Deferred: real picker + List wrapper on device (BLOCKERS device checklist).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/3
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 42 tests 0 failures (3
+skipped), check-architecture clean; screens `.harness/evidence/F003/01..03.png`
+(`./scripts/render-evidence.sh`); Evaluator PASS 4.2.

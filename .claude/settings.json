@@ -18,8 +18,7 @@
       "Bash(git checkout -- *)",
       "Bash(git branch -D *)",
       "Bash(git rebase *)",
-      "Bash(git worktree remove *)",
-      "Bash(rm -rf *)"
+      "Bash(git worktree remove *)"
     ],
     "allow": [
       "Bash(git status *)",
@@ -38,7 +37,8 @@
       "Bash(gh pr view *)",
       "Bash(gh pr create *)",
       "Bash(gh pr checks *)",
-      "Bash(./scripts/*)"
+      "Bash(./scripts/*)",
+      "Bash(rm -rf *)"
     ]
   },
   "hooks": {

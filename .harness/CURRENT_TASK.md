@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F001 — project foundation (project.yml, 4 targets, entitlements, App Group, Shared skeleton)
-**Phase**: 01 — Foundation
-**Depends on**: none
-**Status**: IN REVIEW
+**Feature**: F004 — web domains: defaults + add/remove, persisted
+**Phase**: 03 — Selection + Block now
+**Depends on**: F002
+**Status**: IN PROGRESS
 
 ## Exact next step
-Evaluator (separate agent) reviews PR for feat/F001; fix findings; mark COMPLETE; start F002 (onboarding + auth). Workflow per user: always PR, sim tests, verify, separate-agent review, continue.
+Sprint contract F004 → Shared/WebDomains (normalize/validate/defaults) + WebDomainsViewModel + section UI + tests.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

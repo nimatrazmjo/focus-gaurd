@@ -10,6 +10,11 @@ struct FocusGuardApp: App {
     @StateObject private var selection = SelectionViewModel(store: .shared)
     @StateObject private var webDomains = WebDomainsViewModel(store: .shared)
     @StateObject private var blockNow = BlockNowViewModel(blocker: BlockManager(), store: .shared)
+    @StateObject private var schedule = ScheduleViewModel(
+        scheduler: SystemActivityScheduler(),
+        blocker: BlockManager(),
+        store: .shared
+    )
 
     init() {
         Log.app.info("launch")
@@ -17,7 +22,7 @@ struct FocusGuardApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(auth: auth, selection: selection, webDomains: webDomains, blockNow: blockNow)
+            RootView(auth: auth, selection: selection, webDomains: webDomains, blockNow: blockNow, schedule: schedule)
         }
     }
 }

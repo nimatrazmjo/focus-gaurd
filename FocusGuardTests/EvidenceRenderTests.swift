@@ -72,6 +72,22 @@ final class EvidenceRenderTests: XCTestCase {
         try render("03-nothing-to-block", section(false, error: BlockNowViewModel.nothingToBlockMessage), feature: "F005")
     }
 
+    func testRenderScheduleSection() throws {
+        func section(enabled: Bool, summary: String, changes: Bool, error: String? = nil) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                ScheduleSection(isEnabled: .constant(enabled), start: .constant(Date()), end: .constant(Date()),
+                                summary: summary, hasChanges: changes, errorMessage: error, onSave: {})
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-off", section(enabled: false, summary: "No schedule is active.", changes: false), feature: "F006")
+        try render("02-saved-overnight", section(enabled: true,
+            summary: "Blocks every day 10:00 PM – 7:00 AM (overnight).", changes: false), feature: "F006")
+        try render("03-too-short", section(enabled: true, summary: "No schedule is active. Unsaved changes.", changes: true,
+            error: ScheduleViewModel.message(for: Schedule.ValidationError.tooShort)), feature: "F006")
+    }
+
     func testRenderOnboardingStates() throws {
         // `.checking` (ProgressView) is not rendered: ImageRenderer draws ProgressView as an
         // "unsupported view" placeholder. Its behaviour is covered by AuthorizationViewModelTests.

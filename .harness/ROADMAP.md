@@ -41,7 +41,7 @@ these tags + `LANES.md`.
 - [x] **F005** — Block-now toggle: BlockManager applies/clears apps + web filter on `.focus` store — `deps: F003, F004` · `par: solo` — `COMPLETE`
 
 ## Phase 04 — Schedule
-- [ ] **F006** — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd — `deps: F005` · `par: solo` — `IN PROGRESS`
+- [ ] **F006** — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd — `deps: F005` · `par: solo` — `IN REVIEW`
 
 ## Phase 05 — Shield extensions
 - [ ] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `NOT STARTED`
@@ -49,7 +49,7 @@ these tags + `LANES.md`.
 
 ## Phase 06 — Status, edge cases, docs
 - [ ] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `NOT STARTED`
-- [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules — `deps: F006, F009` · `par: solo` — `NOT STARTED`
+- [ ] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields) — `deps: F006, F009` · `par: solo` — `NOT STARTED`
 - [ ] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `NOT STARTED`
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)

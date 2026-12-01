@@ -133,3 +133,13 @@ skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 79 tests 0 failures (5
 skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`; Evaluator PASS 4.2.
+
+## 2026-12-01 — F006 daily schedule + monitor extension — IN REVIEW
+- Built: Shared Schedule (minutes, overnight, validation, DeviceActivitySchedule, contains),
+  Shared ScheduledBlockHandler (start → BlockPlan apply; end → clear unless manual block),
+  monitor extension adapter, ActivityScheduling seam, ScheduleViewModel (save/stop/start,
+  apply-or-clear for "now", failure restore, summary), ScheduleSection on Home; 26 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 105 tests 0 failures (5 skipped:
+  26.4 runtime + 4 opt-in renders), check-architecture clean. Screens `.harness/evidence/F006/01..03.png`
+  (`./scripts/render-evidence.sh`); Toggle/DatePickers are ImageRenderer placeholders.
+- Pending: Evaluator; device checklist (schedule fires with app closed).

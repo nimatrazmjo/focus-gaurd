@@ -1,11 +1,12 @@
 import FamilyControls
 import SwiftUI
 
-/// Authorized home: Block now, app selection, web domains.
+/// Authorized home: Block now, schedule, app selection, web domains.
 struct HomeView: View {
     @ObservedObject var selection: SelectionViewModel
     @ObservedObject var webDomains: WebDomainsViewModel
     @ObservedObject var blockNow: BlockNowViewModel
+    @ObservedObject var schedule: ScheduleViewModel
 
     var body: some View {
         NavigationStack {
@@ -16,6 +17,15 @@ struct HomeView: View {
                     onToggle: { on in
                         blockNow.setBlocking(on, selection: selection.selection, webDomains: webDomains.domains)
                     }
+                )
+                ScheduleSection(
+                    isEnabled: $schedule.isEnabled,
+                    start: $schedule.start,
+                    end: $schedule.end,
+                    summary: schedule.summary,
+                    hasChanges: schedule.hasChanges,
+                    errorMessage: schedule.errorMessage,
+                    onSave: schedule.save
                 )
                 AppSelectionSection(
                     counts: selection.counts,

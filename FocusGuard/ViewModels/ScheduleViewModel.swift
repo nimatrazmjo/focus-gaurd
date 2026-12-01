@@ -1,0 +1,138 @@
+import DeviceActivity
+import Foundation
+
+/// Edits and saves the daily schedule. Saving registers it with DeviceActivity (the monitor
+/// extension then applies/clears at the boundaries) and fixes up the current state if "now" is
+/// inside the old or new window, since the boundary callbacks won't fire for the moment we're in.
+@MainActor
+final class ScheduleViewModel: ObservableObject {
+    @Published var isEnabled: Bool
+    @Published var start: Date
+    @Published var end: Date
+    @Published private(set) var saved: Schedule
+    @Published private(set) var errorMessage: String?
+
+    private let scheduler: ActivityScheduling
+    private let handler: ScheduledBlockHandler
+    private let store: AppGroupStore
+    private let calendar: Calendar
+    private let now: () -> Date
+
+    init(scheduler: ActivityScheduling, blocker: Blocking, store: AppGroupStore,
+         calendar: Calendar = .current, now: @escaping () -> Date = Date.init) {
+        self.scheduler = scheduler
+        self.handler = ScheduledBlockHandler(store: store, blocker: blocker)
+        self.store = store
+        self.calendar = calendar
+        self.now = now
+        let saved = store.read(Schedule.self, for: .schedule) ?? .default
+        self.saved = saved
+        self.isEnabled = saved.isEnabled
+        self.start = Self.date(minutes: saved.startMinutes, calendar: calendar, now: now())
+        self.end = Self.date(minutes: saved.endMinutes, calendar: calendar, now: now())
+    }
+
+    var draft: Schedule {
+        Schedule(startMinutes: Self.minutes(of: start, calendar: calendar),
+                 endMinutes: Self.minutes(of: end, calendar: calendar),
+                 isEnabled: isEnabled)
+    }
+
+    var hasChanges: Bool { draft != saved }
+
+    /// Describes the SAVED schedule (what the system will actually do), plus a pending-edit hint.
+    var summary: String {
+        var text = saved.isEnabled
+            ? "Blocks every day \(Self.timeText(saved.startMinutes, calendar: calendar)) – \(Self.timeText(saved.endMinutes, calendar: calendar))\(saved.crossesMidnight ? " (overnight)" : "")."
+            : "No schedule is active."
+        if hasChanges { text += " Unsaved changes." }
+        return text
+    }
+
+    static func timeText(_ minutes: Int, calendar: Calendar) -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = calendar
+        formatter.timeZone = calendar.timeZone
+        formatter.locale = calendar.locale ?? .current
+        formatter.timeStyle = .short
+        formatter.dateStyle = .none
+        let reference = calendar.date(from: DateComponents(year: 2001, month: 1, day: 1,
+                                                           hour: minutes / 60, minute: minutes % 60)) ?? Date()
+        return formatter.string(from: reference)
+    }
+
+    func save() {
+        let new = draft
+        let old = saved
+        if new.isEnabled {
+            if let error = new.validate() {
+                errorMessage = Self.message(for: error)
+                return
+            }
+            scheduler.stopMonitoring([.dailyFocus])
+            do {
+                try scheduler.startMonitoring(.dailyFocus, during: new.deviceActivitySchedule)
+            } catch {
+                Log.app.error("startMonitoring failed: \(String(describing: error), privacy: .public)")
+                errorMessage = Self.message(for: error)
+                restore(old)
+                return
+            }
+        } else {
+            scheduler.stopMonitoring([.dailyFocus])
+        }
+        let date = now()
+        let wasInside = old.isEnabled && old.contains(date, calendar: calendar)
+        let isInside = new.isEnabled && new.contains(date, calendar: calendar)
+        if isInside {
+            handler.intervalDidStart(.dailyFocus)
+        } else if wasInside {
+            handler.intervalDidEnd(.dailyFocus)
+        }
+        saved = new
+        store.write(new, for: .schedule)
+        errorMessage = nil
+        Log.app.info("schedule saved enabled=\(new.isEnabled) start=\(new.startMinutes) end=\(new.endMinutes)")
+    }
+
+    /// Re-register the previous schedule after a failed save so monitoring isn't silently lost.
+    private func restore(_ old: Schedule) {
+        guard old.isEnabled else { return }
+        do {
+            try scheduler.startMonitoring(.dailyFocus, during: old.deviceActivitySchedule)
+        } catch {
+            Log.app.error("restoring previous schedule failed: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    static func minutes(of date: Date, calendar: Calendar) -> Int {
+        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        return (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+    }
+
+    static func date(minutes: Int, calendar: Calendar, now: Date) -> Date {
+        calendar.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: now) ?? now
+    }
+
+    static func message(for error: Schedule.ValidationError) -> String {
+        switch error {
+        case .outOfRange: return "Pick a valid start and end time."
+        case .sameStartAndEnd: return "Start and end can't be the same time."
+        case .tooShort: return "The window must be at least \(Schedule.minimumDurationMinutes) minutes."
+        }
+    }
+
+    static func message(for error: Error) -> String {
+        guard let error = error as? DeviceActivityCenter.MonitoringError else {
+            return "The schedule couldn't be saved. Please try again."
+        }
+        switch error {
+        case .unauthorized: return "Screen Time access is needed to schedule blocking."
+        case .intervalTooShort: return "The window must be at least \(Schedule.minimumDurationMinutes) minutes."
+        case .intervalTooLong: return "The window is too long."
+        case .invalidDateComponents: return "Pick a valid start and end time."
+        case .excessiveActivities: return "Too many schedules are registered on this device."
+        @unknown default: return "The schedule couldn't be saved. Please try again."
+        }
+    }
+}

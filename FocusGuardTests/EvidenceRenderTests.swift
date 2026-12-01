@@ -59,6 +59,19 @@ final class EvidenceRenderTests: XCTestCase {
         try render("04-empty", section([]), feature: "F004")
     }
 
+    func testRenderBlockNowSection() throws {
+        func section(_ on: Bool, error: String? = nil) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                BlockNowSection(isBlocking: on, errorMessage: error, onToggle: { _ in })
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-off", section(false), feature: "F005")
+        try render("02-on", section(true), feature: "F005")
+        try render("03-nothing-to-block", section(false, error: BlockNowViewModel.nothingToBlockMessage), feature: "F005")
+    }
+
     func testRenderOnboardingStates() throws {
         // `.checking` (ProgressView) is not rendered: ImageRenderer draws ProgressView as an
         // "unsupported view" placeholder. Its behaviour is covered by AuthorizationViewModelTests.

@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 4 / 11 COMPLETE (36%)
+**Progress**: 5 / 11 COMPLETE (45%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -38,10 +38,10 @@ these tags + `LANES.md`.
 ## Phase 03 — Selection + Block now
 - [x] **F003** — FamilyActivityPicker, persist selection in App Group, show app/category counts — `deps: F002` · `par: B` — `COMPLETE`
 - [x] **F004** — web domains: defaults + add/remove UI, persisted — `deps: F002` · `par: B` — `COMPLETE`
-- [ ] **F005** — Block-now toggle: BlockManager applies/clears apps + web filter on `.focus` store — `deps: F003, F004` · `par: solo` — `IN PROGRESS`
+- [x] **F005** — Block-now toggle: BlockManager applies/clears apps + web filter on `.focus` store — `deps: F003, F004` · `par: solo` — `COMPLETE`
 
 ## Phase 04 — Schedule
-- [ ] **F006** — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd — `deps: F005` · `par: solo` — `NOT STARTED`
+- [ ] **F006** — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd — `deps: F005` · `par: solo` — `IN PROGRESS`
 
 ## Phase 05 — Shield extensions
 - [ ] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `NOT STARTED`

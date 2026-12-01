@@ -35,8 +35,23 @@
 (section in a VStack; TextField shows as ImageRenderer placeholder — not evidence for the field).
 
 ## F005 — Block now (apps + web)
-**Status**: IN PROGRESS
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F003, F004
 
+### Acceptance criteria
+- [x] `BlockPlan` maps selection apps → `shield.applications`, categories → `shield.applicationCategories` + `webDomainCategories` (`.specific`), picker web tokens → `shield.webDomains`, web list → `webContent.blockedByFilter = .specific(Set<WebDomain>)`; empty parts set to nil.
+- [x] Named store `ManagedSettingsStore(named: .focus)`; clear = `clearAllSettings()` on that store only.
+- [x] "Block now" toggle applies immediately and persists `manualBlockActive`; off clears.
+- [x] Nothing selected and no websites → refuses with a message, stays off, store untouched.
+- [x] Web-only and apps-only blocks allowed.
+- [x] Editing selection/web list while blocking re-applies; an edit that empties targets turns blocking off; edits while off do nothing.
+- [x] Launch never touches the system store (shields persist themselves).
+- [ ] Device: FB/IG apps show the shield; facebook.com + instagram.com blocked in Safari (+ Chrome manual); off removes both. (BLOCKERS)
+- [x] check-architecture clean; full verify green.
+
+### Evidence expected
+`./scripts/verify.sh`; BlockPlanTests + BlockNowViewModelTests; `.harness/evidence/F005/01..03.png`
+(Toggle switch draws as an ImageRenderer placeholder; labels/footer/error show the state).
+
 ## Phase completion criteria
-F003–F005 COMPLETE with evidence; device checklist items recorded.
+F003–F005 COMPLETE with evidence; device checklist items recorded. — MET 2026-12-01 (simulator evidence; device checklist pending in BLOCKERS).

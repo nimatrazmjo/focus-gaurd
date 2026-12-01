@@ -9,6 +9,11 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";
   relaunch keeps selection; Clear resets; home list renders (no host-less screenshot possible).
   F004: add site via keyboard (Return + Add), swipe-delete, Restore Defaults; TextField looks right.
+  F005 (core "done when"): pick FB+IG, Block now ON → both apps shielded; facebook.com,
+  instagram.com, m.facebook.com blocked in Safari (+ Chrome manual); www.facebook.com subdomain?;
+  OFF → all unblocked; relaunch while ON keeps shields + toggle on; category pick shields its sites;
+  edit selection while ON re-shields; >50 apps picked (token cap?); picker web token + filter on
+  same domain (shield vs restricted page?); Safari Private Browsing with filter on.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

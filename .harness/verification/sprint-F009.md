@@ -31,7 +31,7 @@ Reading ManagedSettingsStore to verify shields (F010), auth revoked mid-schedule
 Block now OFF inside window semantics (F010), widgets.
 
 ## 6. Budget & fit
-~5 files, ~200 lines (≈50% tests). New surface: BlockStatus (app-only, ViewModels).
+~5 files, ~200 lines (≈50% tests). Actual ~225 lines / 6 files: +1 evidence render test, view fix. New surface: BlockStatus (app-only, ViewModels).
 Neighbors matched: AppSelectionSection / BlockNowSection dumb-section pattern; ScheduleViewModel.timeText.
 
 ## 7. Risks

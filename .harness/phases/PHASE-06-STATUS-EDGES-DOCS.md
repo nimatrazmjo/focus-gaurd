@@ -15,7 +15,8 @@
 - [ ] Device: status flips to "Blocking now until …" when a window starts with the app open. (BLOCKERS)
 
 ### Evidence expected
-`./scripts/verify.sh`; BlockStatusTests; `./scripts/render-evidence.sh` → `.harness/evidence/F009/*.png`.
+`./scripts/verify.sh`; BlockStatusTests; `./scripts/render-evidence.sh` → `.harness/evidence/F009/01..05.png` (section only);
+real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-ios17.2.png`.
 
 ## F010 — edge cases
 **Status**: NOT STARTED

@@ -200,4 +200,13 @@ skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evalua
 - Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8 skipped:
   2 iOS 26.4-only + 6 opt-in renders), check-architecture clean.
 - Evidence: `.harness/evidence/F009/01..05.png` (idle, before window, scheduled, Block now, nothing selected).
-- Pending: Evaluator; device checklist.
+- Evaluator round 1 (separate agent): REVISE — acceptance=3, correctness=2, boundaries=5,
+  modularity=5, evidence=3, simplicity=4 => avg 3.7. TimelineView around one Section broke the
+  List layout (header inside card, gap, crowded rows) on iOS 26.2 + 17.2; VStack renders hid it.
+  BlockStatus logic: 11/11 mutants killed.
+- Fixed: TimelineView now wraps the whole List; "Allowed" row is a plain HStack (Label inside
+  LabeledContent left an oversized row); hasTargets uses BlockPlan.isEmpty (same test as monitor).
+- Real-layout evidence: `.harness/evidence/F009/06-home-sim-ios26.2.png`, `07-home-sim-ios17.2.png`
+  — app run in the simulator from a scratch copy with an uncommitted patch (RootView forced to
+  `.approved`, a saved window seeded around "now"), `xcrun simctl io screenshot`.
+- Pending: Evaluator round 2; device checklist.

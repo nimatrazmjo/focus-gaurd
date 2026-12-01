@@ -6,8 +6,13 @@ struct StatusSection: View {
 
     var body: some View {
         Section {
-            LabeledContent("Screen Time access") {
-                Label("Allowed", systemImage: "checkmark.circle.fill")
+            // Plain HStack: a Label inside LabeledContent renders as an oversized row in List.
+            HStack {
+                Text("Screen Time access")
+                Spacer()
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                Text("Allowed")
                     .foregroundStyle(.green)
             }
             Label(status.activeText,

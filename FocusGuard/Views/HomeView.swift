@@ -10,41 +10,9 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                TimelineView(.everyMinute) { context in
-                    StatusSection(status: status(at: context.date))
-                }
-                BlockNowSection(
-                    isBlocking: blockNow.isBlocking,
-                    errorMessage: blockNow.errorMessage,
-                    onToggle: { on in
-                        blockNow.setBlocking(on, selection: selection.selection, webDomains: webDomains.domains)
-                    }
-                )
-                ScheduleSection(
-                    isEnabled: $schedule.isEnabled,
-                    start: $schedule.start,
-                    end: $schedule.end,
-                    summary: schedule.summary,
-                    hasChanges: schedule.hasChanges,
-                    errorMessage: schedule.errorMessage,
-                    onSave: schedule.save
-                )
-                AppSelectionSection(
-                    counts: selection.counts,
-                    onChoose: selection.presentPicker,
-                    onClear: selection.clear
-                )
-                WebDomainsSection(
-                    domains: webDomains.domains,
-                    draft: $webDomains.draft,
-                    errorMessage: webDomains.errorMessage,
-                    canAdd: webDomains.canAdd,
-                    isDefaultList: webDomains.isDefaultList,
-                    onAdd: webDomains.add,
-                    onDelete: webDomains.remove(atOffsets:),
-                    onReset: webDomains.resetToDefaults
-                )
+            // TimelineView wraps the whole List: wrapping one Section stops List splitting it into rows.
+            TimelineView(.everyMinute) { context in
+                list(now: context.date)
             }
             .navigationTitle("FocusGuard")
             .onChange(of: selection.selection) { _ in retarget() }
@@ -54,10 +22,48 @@ struct HomeView: View {
         }
     }
 
+    private func list(now: Date) -> some View {
+        List {
+            StatusSection(status: status(at: now))
+            BlockNowSection(
+                isBlocking: blockNow.isBlocking,
+                errorMessage: blockNow.errorMessage,
+                onToggle: { on in
+                    blockNow.setBlocking(on, selection: selection.selection, webDomains: webDomains.domains)
+                }
+            )
+            ScheduleSection(
+                isEnabled: $schedule.isEnabled,
+                start: $schedule.start,
+                end: $schedule.end,
+                summary: schedule.summary,
+                hasChanges: schedule.hasChanges,
+                errorMessage: schedule.errorMessage,
+                onSave: schedule.save
+            )
+            AppSelectionSection(
+                counts: selection.counts,
+                onChoose: selection.presentPicker,
+                onClear: selection.clear
+            )
+            WebDomainsSection(
+                domains: webDomains.domains,
+                draft: $webDomains.draft,
+                errorMessage: webDomains.errorMessage,
+                canAdd: webDomains.canAdd,
+                isDefaultList: webDomains.isDefaultList,
+                onAdd: webDomains.add,
+                onDelete: webDomains.remove(atOffsets:),
+                onReset: webDomains.resetToDefaults
+            )
+        }
+    }
+
     /// Uses the SAVED schedule: an unsaved draft doesn't change what the system does.
+    /// Targets use BlockPlan, the same test the monitor uses to skip an empty window.
     private func status(at date: Date) -> BlockStatus {
         BlockStatus(manualBlock: blockNow.isBlocking,
-                    hasTargets: !selection.counts.isEmpty || !webDomains.domains.isEmpty,
+                    hasTargets: !BlockPlan(selection: selection.selection, webDomains: webDomains.domains).isEmpty,
                     schedule: schedule.saved, now: date, calendar: .autoupdatingCurrent)
     }
 

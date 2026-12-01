@@ -10,17 +10,17 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F009 — status screen
+- Feature: F010 — edge cases
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 2
+- Round: 0
 - consecutivePasses: 0
-- Last Maker change: TimelineView around List, HStack access row, BlockPlan targets, sim screenshots
-- Last Checker verdict: PASS 4.7 (round 2)
+- Last Maker change: sprint contract
+- Last Checker verdict: none
 - Standing defects: none
-- Next action: F009 COMPLETE; plan F010
+- Next action: implement F010
 
 ## History
 ```

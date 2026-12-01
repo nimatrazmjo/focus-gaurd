@@ -4,14 +4,14 @@
 
 ## Where we are
 - **Phase**: Phase 06 — Status, edge cases, docs (Phase 05 COMPLETE)
-- **Active feature(s)**: F010 — edge cases (NOT STARTED)
+- **Active feature(s)**: F010 — edge cases (IN PROGRESS)
 - **Overall progress**: 9 / 11 features COMPLETE (82%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)
 | Lane | Feature | Status | Owned modules | Runtime | Queue |
 |---|---|---|---|---|---|
-| single | F010 | NOT STARTED | FocusGuard, Shared, DeviceActivityMonitorExtension, FocusGuardTests | claude | — |
+| single | F010 | IN PROGRESS | FocusGuard, Shared, DeviceActivityMonitorExtension, FocusGuardTests | claude | — |
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified

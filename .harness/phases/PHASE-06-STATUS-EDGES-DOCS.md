@@ -19,8 +19,22 @@
 real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-ios17.2.png`.
 
 ## F010 — edge cases
-**Status**: NOT STARTED
+**Status**: IN PROGRESS
 **Depends on**: F006, F009
+
+### Acceptance criteria
+- [ ] One rule decides shields everywhere (Shared `ScheduledBlockHandler.reconcile`): block iff (Block now ON or inside the saved, enabled window) AND the plan is non-empty; otherwise clear. Used by the monitor (start/end), Block now, target edits and schedule save.
+- [ ] Overlap: Block now OFF inside a schedule window keeps the schedule's shields (re-applies); window end while Block now ON keeps shields.
+- [ ] Empty selection: Block now refuses (F005, kept); a window with nothing selected clears/keeps nothing; picking apps mid-window applies them immediately; emptying targets mid-window clears.
+- [ ] Only one schedule exists (`.dailyFocus`, save = stop → start), so schedules can't overlap each other — recorded in DECISIONS.
+- [ ] Auth revoked: app resets Block now to OFF (shields are gone; UI must not claim otherwise) and clears its store; the saved schedule is kept. On (re)approval and every approved launch, the saved schedule is re-registered with DeviceActivity and shields reconciled.
+- [ ] Monitor extension skips applying (and logs a fault) when Screen Time access isn't approved at a boundary.
+- [ ] Status (F009) now matches the shields the app applies in all cases above.
+- [ ] Unit tests for every item above; check-architecture clean; full verify green.
+- [ ] Device: revoke access in Settings mid-window → app shows the revoked screen; re-grant → schedule works again. (BLOCKERS)
+
+### Evidence expected
+`./scripts/verify.sh`; ScheduledBlockHandlerTests, BlockNowViewModelTests, ScheduleViewModelTests.
 
 ## F011 — README
 **Status**: NOT STARTED

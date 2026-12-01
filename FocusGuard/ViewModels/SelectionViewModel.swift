@@ -29,9 +29,7 @@ final class SelectionViewModel: ObservableObject {
         self.selection = store.read(FamilyActivitySelection.self, for: .selection) ?? FamilyActivitySelection()
     }
 
-    var counts: Counts { Self.counts(for: selection) }
-
-    static func counts(for selection: FamilyActivitySelection) -> Counts {
+    var counts: Counts {
         Counts(apps: selection.applicationTokens.count,
                categories: selection.categoryTokens.count,
                webDomains: selection.webDomainTokens.count)

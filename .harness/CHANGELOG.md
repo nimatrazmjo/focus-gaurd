@@ -71,11 +71,18 @@ simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator P
 - PR: https://github.com/nimatrazmjo/focus-gaurd/pull/2
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 30 tests 0 failures (2
-skipped), check-architecture clean; screens `.harness/evidence/F002/01..06.png`; Evaluator PASS 4.0.
+skipped), check-architecture clean; screens `.harness/evidence/F002/01..05.png` (06-home removed in F003: the old HomeView it
+showed was replaced by a list); Evaluator PASS 4.0.
 
 ## 2026-12-01 — F003 picker + persisted selection — IN REVIEW
 - Built: SelectionViewModel (persist on change, skip unchanged, corrupt → empty, clear, counts),
   HomeView with AppSelectionSection + `familyActivityPicker`, wired in FocusGuardApp; 8 tests.
-- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 39 tests 0 failures (2 skipped),
-  check-architecture clean. F002 06-home.png removed (HomeView is now list-based, not renderable).
-- Pending: Evaluator; device checklist (non-empty picks).
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 38 tests 0 failures (2 skipped)
+  [corrected from 39], check-architecture clean.
+- Evaluator round 1: REVISE 3.5 — counts unproven (swap mutants survived); false claim that
+  tokens can't be minted; section was renderable; wrong test count; stale F002 evidence line.
+- Round 2: SelectionFixtures (crafted tokens) → counts 2/1/3, non-empty persist+relaunch, clear
+  after non-empty; swap mutant → 2 failures; static counts(for:) inlined; section renders
+  `.harness/evidence/F003/01..03.png`. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
+  42 tests 0 failures (3 skipped: 26.4 runtime + 2 opt-in renders), check-architecture clean.
+- Pending: Evaluator round 2; device checklist (real picker + List wrapper).

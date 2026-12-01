@@ -9,8 +9,9 @@ single lane — N/A.
 See `phases/PHASE-03-SELECTION-BLOCK.md` → F003; each [x] item maps to a SelectionViewModelTests test.
 
 ## 2. Edge cases
-fresh install, unchanged re-save, relaunch, corrupt data, clear. Non-empty token sets can't be
-minted in tests (opaque tokens; probe: crafted token JSON fails to decode) → device checklist.
+fresh install, unchanged re-save, relaunch, corrupt data, clear, non-empty counts/persist/clear.
+Non-empty selections built with `SelectionFixtures` (tokens decode from `{"data":"<b64 32 bytes>"}`;
+round 1 wrongly claimed they couldn't be minted — the probe used a 3-byte payload).
 
 ## 3. E2E
 Device-only (picker is system UI).

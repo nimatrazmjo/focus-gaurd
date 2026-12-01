@@ -15,7 +15,7 @@
 - [x] check-architecture clean; full verify green.
 
 ### Evidence expected
-`./scripts/verify.sh`; SelectionViewModelTests. No screenshots: List/NavigationStack can't be rendered host-less (DECISIONS).
+`./scripts/verify.sh`; SelectionViewModelTests (non-empty via SelectionFixtures); screens `.harness/evidence/F003/01..03.png` (section rendered in a VStack; List wrapper on device).
 
 ## F004 — web domains (defaults + add/remove)
 **Status**: NOT STARTED

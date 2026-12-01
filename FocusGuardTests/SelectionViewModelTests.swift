@@ -1,8 +1,8 @@
 import FamilyControls
 import XCTest
 
-/// ApplicationToken etc. are opaque and can't be minted in tests, so non-empty selections are
-/// covered on device (BLOCKERS device checklist). These cover load/persist/corruption paths.
+/// Non-empty selections use `SelectionFixtures` (crafted opaque tokens). The real picker UI is
+/// covered on device (BLOCKERS device checklist).
 @MainActor
 final class SelectionViewModelTests: XCTestCase {
     private var suiteName: String!
@@ -65,11 +65,32 @@ final class SelectionViewModelTests: XCTestCase {
         XCTAssertTrue(vm.isPickerPresented)
     }
 
+    func testCountsMapEachTokenKindToItsOwnField() throws {
+        let vm = SelectionViewModel(store: store)
+        vm.selection = try SelectionFixtures.selection(apps: 2, categories: 1, webDomains: 3)
+        XCTAssertEqual(vm.counts, .init(apps: 2, categories: 1, webDomains: 3))
+        XCTAssertFalse(vm.counts.isEmpty)
+    }
+
+    func testNonEmptySelectionPersistsAndSurvivesRelaunch() throws {
+        let picked = try SelectionFixtures.selection(apps: 2, categories: 1)
+        SelectionViewModel(store: store).selection = picked
+        let relaunched = SelectionViewModel(store: store)
+        XCTAssertEqual(relaunched.selection, picked)
+        XCTAssertEqual(relaunched.counts, .init(apps: 2, categories: 1, webDomains: 0))
+    }
+
+    func testClearAfterNonEmptyPersistsEmpty() throws {
+        let vm = SelectionViewModel(store: store)
+        vm.selection = try SelectionFixtures.selection(apps: 2)
+        vm.clear()
+        XCTAssertTrue(SelectionViewModel(store: store).counts.isEmpty)
+    }
+
     func testCountsEmptyLogic() {
         XCTAssertTrue(SelectionViewModel.Counts().isEmpty)
         XCTAssertFalse(SelectionViewModel.Counts(apps: 1).isEmpty)
         XCTAssertFalse(SelectionViewModel.Counts(categories: 1).isEmpty)
         XCTAssertFalse(SelectionViewModel.Counts(webDomains: 1).isEmpty)
-        XCTAssertEqual(SelectionViewModel.counts(for: FamilyActivitySelection()), .init())
     }
 }

@@ -15,12 +15,12 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 1
+- Round: 2
 - consecutivePasses: 0
-- Last Maker change: F003 SelectionViewModel + home section + 8 tests
-- Last Checker verdict: none
+- Last Maker change: F003 round-2 fixes (fixtures, non-empty tests, renders)
+- Last Checker verdict: round 1 REVISE 3.5
 - Standing defects: none
-- Next action: Evaluator review of F003
+- Next action: Evaluator round 2 of F003
 
 ## History
 ```

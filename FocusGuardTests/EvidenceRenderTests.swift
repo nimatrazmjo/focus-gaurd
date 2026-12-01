@@ -2,9 +2,9 @@ import FamilyControls
 import SwiftUI
 import XCTest
 
-/// Renders each onboarding state to PNG. Only plain SwiftUI renders: ImageRenderer draws
-/// UIKit-backed views (List, NavigationStack, ProgressView) as placeholders, and this host-less
-/// bundle has no window scene for snapshots — those screens go on the device checklist.
+/// Renders view states to PNG. ImageRenderer draws UIKit-backed containers (List,
+/// NavigationStack, ProgressView) as placeholders, so list sections are rendered inside a VStack;
+/// the List/NavigationStack wrapper itself is checked on device.
 /// Output goes to `.harness/evidence/`. Opt-in (writes into the repo):
 /// `./scripts/render-evidence.sh`. Skipped during the normal verify.
 @MainActor
@@ -19,13 +19,31 @@ final class EvidenceRenderTests: XCTestCase {
         try FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
     }
 
-    private func render<V: View>(_ name: String, _ view: V) throws {
+    private func render<V: View>(_ name: String, _ view: V, feature: String? = nil) throws {
         let renderer = ImageRenderer(content: view
             .frame(width: 393, height: 852)
             .background(Color(.systemBackground)))
         renderer.scale = 2
         let data = try XCTUnwrap(renderer.uiImage?.pngData(), "render failed: \(name)")
-        try data.write(to: outputDir.appendingPathComponent("\(name).png"))
+        var dir = outputDir!
+        if let feature {
+            dir = dir.deletingLastPathComponent().appendingPathComponent(feature)
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
+        try data.write(to: dir.appendingPathComponent("\(name).png"))
+    }
+
+    func testRenderAppSelectionSection() throws {
+        func section(_ c: SelectionViewModel.Counts) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                AppSelectionSection(counts: c, onChoose: {}, onClear: {})
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-section-empty", section(.init()), feature: "F003")
+        try render("02-section-two-apps", section(.init(apps: 2)), feature: "F003")
+        try render("03-section-with-web", section(.init(apps: 2, categories: 1, webDomains: 3)), feature: "F003")
     }
 
     func testRenderOnboardingStates() throws {

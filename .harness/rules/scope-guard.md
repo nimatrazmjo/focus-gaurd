@@ -5,13 +5,12 @@ the leash. The active phase is whatever `PROJECT_STATE.md` says. Building ahead 
 defect, not initiative. Phases are gated (ROADMAP.md order); a phase's features may not start
 until the previous phase's completion criteria pass.
 
-## Current phase: Phase 01 — Foundation
+## Current phase: Phase 02 — Authorization + onboarding
 
 ### In scope (current phase only)
-- F001 — project.yml (4 targets), entitlements, App Group, `Shared/` skeleton (types only, no logic), `scripts/verify.sh` + `scripts/check-architecture.sh`.
+- F002 — onboarding UI, `.individual` authorization, denied/revoked handling.
 
 ### Off-limits until their phase (do NOT build now)
-- Phase 02: authorization calls, onboarding UI.
 - Phase 03: FamilyActivityPicker, selection persistence, web-domain UI, applying shields.
 - Phase 04: DeviceActivity scheduling, monitor-extension logic.
 - Phase 05: shield configuration/action logic (Phase 01 ships empty stubs only).

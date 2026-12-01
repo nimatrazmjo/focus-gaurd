@@ -33,7 +33,7 @@ these tags + `LANES.md`.
 - [x] **F001** — XcodeGen `project.yml`, 4 targets, entitlements, App Group, `Shared/` skeleton, verify + check-architecture scripts — `deps: none` · `par: solo` — `COMPLETE`
 
 ## Phase 02 — Authorization + onboarding
-- [ ] **F002** — onboarding UI, `.individual` auth request, denied/revoked handling — `deps: F001` · `par: solo` — `NOT STARTED`
+- [ ] **F002** — onboarding UI, `.individual` auth request, denied/revoked handling — `deps: F001` · `par: solo` — `IN REVIEW`
 
 ## Phase 03 — Selection + Block now
 - [ ] **F003** — FamilyActivityPicker, persist selection in App Group, show app/category counts — `deps: F002` · `par: B` — `NOT STARTED`

@@ -42,6 +42,23 @@ final class EvidenceRenderTests: XCTestCase {
         try render("03-section-with-web", section(.init(apps: 2, categories: 1, webDomains: 3)), feature: "F003")
     }
 
+    func testRenderWebDomainsSection() throws {
+        func section(_ domains: [String], draft: String = "", error: String? = nil) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                WebDomainsSection(domains: domains, draft: .constant(draft), errorMessage: error,
+                                  canAdd: !draft.isEmpty, isDefaultList: domains == WebDomainList.defaults,
+                                  onAdd: {}, onDelete: { _ in }, onReset: {})
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-defaults", section(WebDomainList.defaults), feature: "F004")
+        try render("02-invalid-input", section(WebDomainList.defaults, draft: "not a site",
+                   error: WebDomainsViewModel.message(for: .invalid)), feature: "F004")
+        try render("03-edited", section(["instagram.com", "fb.com", "tiktok.com"]), feature: "F004")
+        try render("04-empty", section([]), feature: "F004")
+    }
+
     func testRenderOnboardingStates() throws {
         // `.checking` (ProgressView) is not rendered: ImageRenderer draws ProgressView as an
         // "unsupported view" placeholder. Its behaviour is covered by AuthorizationViewModelTests.

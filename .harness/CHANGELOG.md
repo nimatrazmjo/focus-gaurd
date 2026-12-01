@@ -96,3 +96,21 @@ showed was replaced by a list); Evaluator PASS 4.0.
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 42 tests 0 failures (3
 skipped), check-architecture clean; screens `.harness/evidence/F003/01..03.png`
 (`./scripts/render-evidence.sh`); Evaluator PASS 4.2.
+
+## 2026-12-01 — F004 web domains — COMPLETE
+- Built: Shared/WebDomainList (defaults, normalize, validate, 50 cap, load/save), WebDomainsViewModel
+  (add/remove/reset, errors), WebDomainsSection on home, composition-root wiring; 18 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 60 tests 0 failures (4 skipped:
+  26.4 runtime + 3 opt-in renders), check-architecture clean. Screens `.harness/evidence/F004/01..04.png`
+  (`./scripts/render-evidence.sh`); the TextField renders as an ImageRenderer placeholder — field on device.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=3 (capped: no device
+  E2E), boundaries=5, modularity=5, evidence=4, simplicity=5 => avg 4.3. 23 mutants, 19 killed.
+- Follow-ups fixed: tests for the 4 survivors (trailing "..", 254-char host with valid labels,
+  underscore, distinct/literal messages) → all 4 now killed; canAdd trims newlines and Return on an
+  empty field is a no-op; load re-applies normalize/dedupe/≤50 to the stored list; tracking synced.
+- Deferred: keyboard/swipe/TextField on device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/4
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 64 tests 0 failures (4
+skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
+(`./scripts/render-evidence.sh`); Evaluator PASS 4.3.

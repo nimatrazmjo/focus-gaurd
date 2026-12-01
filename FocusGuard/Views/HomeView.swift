@@ -1,9 +1,10 @@
 import FamilyControls
 import SwiftUI
 
-/// Authorized home. Web domains + Block now arrive in F004/F005.
+/// Authorized home. Block now arrives in F005.
 struct HomeView: View {
     @ObservedObject var selection: SelectionViewModel
+    @ObservedObject var webDomains: WebDomainsViewModel
 
     var body: some View {
         NavigationStack {
@@ -12,6 +13,16 @@ struct HomeView: View {
                     counts: selection.counts,
                     onChoose: selection.presentPicker,
                     onClear: selection.clear
+                )
+                WebDomainsSection(
+                    domains: webDomains.domains,
+                    draft: $webDomains.draft,
+                    errorMessage: webDomains.errorMessage,
+                    canAdd: webDomains.canAdd,
+                    isDefaultList: webDomains.isDefaultList,
+                    onAdd: webDomains.add,
+                    onDelete: webDomains.remove(atOffsets:),
+                    onReset: webDomains.resetToDefaults
                 )
             }
             .navigationTitle("FocusGuard")

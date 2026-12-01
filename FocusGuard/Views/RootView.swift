@@ -4,6 +4,7 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var auth: AuthorizationViewModel
     @ObservedObject var selection: SelectionViewModel
+    @ObservedObject var webDomains: WebDomainsViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var wasBackgrounded = false
 
@@ -13,7 +14,7 @@ struct RootView: View {
             case .checking:
                 ProgressView()
             case .approved:
-                HomeView(selection: selection)
+                HomeView(selection: selection, webDomains: webDomains)
             case .notDetermined:
                 OnboardingView(
                     isRevoked: auth.isRevoked,

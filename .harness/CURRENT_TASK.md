@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F004 — web domains: defaults + add/remove, persisted
+**Feature**: F005 — Block now: BlockManager applies/clears apps + web filter on `.focus` store
 **Phase**: 03 — Selection + Block now
-**Depends on**: F002
+**Depends on**: F003, F004
 **Status**: IN PROGRESS
 
 ## Exact next step
-Sprint contract F004 → Shared/WebDomains (normalize/validate/defaults) + WebDomainsViewModel + section UI + tests.
+Sprint contract F005 → BlockManager.apply(selection:webDomains:) over a settings seam + BlockNowViewModel + toggle UI + tests.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

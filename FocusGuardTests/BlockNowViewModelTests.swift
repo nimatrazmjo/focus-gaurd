@@ -91,6 +91,15 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertTrue(vm.isBlocking)
     }
 
+    func testEditingTargetsClearsRefusalMessage() throws {
+        let vm = makeVM()
+        vm.setBlocking(true, selection: FamilyActivitySelection(), webDomains: [])
+        XCTAssertNotNil(vm.errorMessage)
+        vm.targetsChanged(selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        XCTAssertNil(vm.errorMessage)
+        XCTAssertFalse(vm.isBlocking, "editing never turns blocking on by itself")
+    }
+
     func testEditWhileNotBlockingDoesNothing() throws {
         let vm = makeVM()
         vm.targetsChanged(selection: try SelectionFixtures.selection(apps: 2), webDomains: ["fb.com"])

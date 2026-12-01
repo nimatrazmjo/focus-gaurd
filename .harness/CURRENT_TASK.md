@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F005 — Block now: BlockManager applies/clears apps + web filter on `.focus` store
-**Phase**: 03 — Selection + Block now
-**Depends on**: F003, F004
+**Feature**: F006 — daily schedule + DeviceActivityMonitor extension apply/clear
+**Phase**: 04 — Schedule
+**Depends on**: F005
 **Status**: IN PROGRESS
 
 ## Exact next step
-Sprint contract F005 → BlockManager.apply(selection:webDomains:) over a settings seam + BlockNowViewModel + toggle UI + tests.
+Sprint contract F006 → Schedule → DeviceActivitySchedule mapping (Shared), ScheduleViewModel + DeviceActivityCenter seam, monitor ext intervalDidStart/End using BlockPlan, tests.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

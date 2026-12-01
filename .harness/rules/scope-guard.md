@@ -5,15 +5,12 @@ the leash. The active phase is whatever `PROJECT_STATE.md` says. Building ahead 
 defect, not initiative. Phases are gated (ROADMAP.md order); a phase's features may not start
 until the previous phase's completion criteria pass.
 
-## Current phase: Phase 03 — Selection + Block now
+## Current phase: Phase 04 — Schedule
 
 ### In scope (current phase only)
-- F003 — FamilyActivityPicker, persisted selection, counts.
-- F004 — web domains: defaults + add/remove.
-- F005 — Block now: apply/clear apps + web on `.focus` store.
+- F006 — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd.
 
 ### Off-limits until their phase (do NOT build now)
-- Phase 04: DeviceActivity scheduling, monitor-extension logic.
 - Phase 05: shield configuration/action logic (Phase 01 ships empty stubs only).
 - Phase 06: status screen, edge cases, README.
 - Never (MVP): usage thresholds, Live Activities, widgets, iCloud, analytics, paywall, unlock button, third-party deps.

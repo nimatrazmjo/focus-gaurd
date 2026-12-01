@@ -38,6 +38,7 @@ final class BlockNowViewModel: ObservableObject {
     /// Called when the selection or web list changes, so an active block reflects the edit.
     /// An edit that leaves nothing to block turns the block off rather than leaving stale shields.
     func targetsChanged(selection: FamilyActivitySelection, webDomains: [String]) {
+        errorMessage = nil   // a "nothing to block" hint is stale once targets change
         guard isBlocking else { return }
         let plan = BlockPlan(selection: selection, webDomains: webDomains)
         if plan.isEmpty {

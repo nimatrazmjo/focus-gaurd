@@ -35,7 +35,7 @@
 (section in a VStack; TextField shows as ImageRenderer placeholder — not evidence for the field).
 
 ## F005 — Block now (apps + web)
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F003, F004
 
 ### Acceptance criteria
@@ -54,4 +54,4 @@
 (Toggle switch draws as an ImageRenderer placeholder; labels/footer/error show the state).
 
 ## Phase completion criteria
-F003–F005 COMPLETE with evidence; device checklist items recorded.
+F003–F005 COMPLETE with evidence; device checklist items recorded. — MET 2026-12-01 (simulator evidence; device checklist pending in BLOCKERS).

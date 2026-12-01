@@ -10,17 +10,17 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F005 — Block now
+- Feature: F006 — daily schedule
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 1
+- Round: 0
 - consecutivePasses: 0
-- Last Maker change: F005 BlockPlan/BlockManager + VM + toggle + 14 tests
+- Last Maker change: none
 - Last Checker verdict: none
 - Standing defects: none
-- Next action: Evaluator review of F005
+- Next action: sprint contract for F006
 
 ## History
 ```
@@ -29,6 +29,7 @@ F001 | 2 | PASS 4.5 | 2026-11-30
 F002 | 3 | PASS 4.0 | 2026-12-01
 F003 | 2 | PASS 4.2 | 2026-12-01
 F004 | 1 | PASS 4.3 | 2026-12-01
+F005 | 1 | PASS 4.2 | 2026-12-01
 ```
 
 ## Escalations

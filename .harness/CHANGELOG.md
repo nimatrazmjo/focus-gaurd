@@ -115,11 +115,21 @@ Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 64 test
 skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
 (`./scripts/render-evidence.sh`); Evaluator PASS 4.3.
 
-## 2026-12-01 — F005 Block now — IN REVIEW
+## 2026-12-01 — F005 Block now — COMPLETE
 - Built: Shared BlockPlan + Blocking + BlockManager (shield apps/categories/web tokens, web
   filter `.specific`, named `.focus` store), BlockNowViewModel (apply/clear, persist, refuse
   empty, retarget on edits), BlockNowSection at top of Home; 14 tests.
 - Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 78 tests 0 failures (5 skipped:
   26.4 runtime + 4 opt-in renders), check-architecture clean. Screens `.harness/evidence/F005/01..03.png`
   (`./scripts/render-evidence.sh`); Toggle switch = ImageRenderer placeholder.
-- Pending: Evaluator; device checklist (actual shielding).
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=4, evidence=4, simplicity=4 => avg 4.2. 18/18 valid mutants killed; BlockManager
+  writes checked against the iPhoneOS 27.2 ManagedSettings swiftinterface.
+- Follow-ups fixed: BlockPlan fields `let` (no dead defaults); editing targets clears the
+  refusal message (+1 test); device risks added to BLOCKERS (token cap, filter vs shield,
+  Private Browsing, edit-while-on); tracking synced.
+- Deferred: actual shielding on device (BLOCKERS) — the core "done when".
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/5
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 79 tests 0 failures (5
+skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`; Evaluator PASS 4.2.

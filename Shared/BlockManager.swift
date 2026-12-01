@@ -4,10 +4,10 @@ import ManagedSettings
 /// What to shield, derived from the user's picker selection + web-domain list. Pure, so the
 /// mapping is testable without touching the system store.
 struct BlockPlan: Equatable {
-    var applications: Set<ApplicationToken> = []
-    var categories: Set<ActivityCategoryToken> = []
-    var webDomainTokens: Set<WebDomainToken> = []
-    var filteredDomains: Set<String> = []
+    let applications: Set<ApplicationToken>
+    let categories: Set<ActivityCategoryToken>
+    let webDomainTokens: Set<WebDomainToken>
+    let filteredDomains: Set<String>
 
     var isEmpty: Bool {
         applications.isEmpty && categories.isEmpty && webDomainTokens.isEmpty && filteredDomains.isEmpty

@@ -1,7 +1,7 @@
 # Phase 05 — Shield extensions
 
 ## F007 — custom shield configuration
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F005
 
 ### Acceptance criteria
@@ -9,7 +9,7 @@
 - [x] Custom title naming the app/site ("Instagram is blocked"; fallback "This app/website is blocked"), subtitle, icon (`shield.lefthalf.filled`, red), dark background, primary button "Close".
 - [x] No secondary / unlock button.
 - [x] Text logic in Shared `ShieldContent` (pure, unit-tested); extension is a thin UIKit adapter, no SwiftUI (boundary rule 2).
-- [ ] Device: shield appears with this design on FB/IG and on a blocked site; long names truncate cleanly. (BLOCKERS)
+- [ ] Device: shield appears with this design on FB/IG and on a website **selected in the picker** (typed-list domains are blocked by the web filter and show Safari's own "Restricted" page, not this shield); long names truncate cleanly. (BLOCKERS)
 - [x] check-architecture clean; full verify green.
 
 ### Evidence expected

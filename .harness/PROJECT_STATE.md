@@ -5,7 +5,7 @@
 ## Where we are
 - **Phase**: Phase 05 — Shield extensions
 - **Active feature(s)**: F007 — custom shield configuration (IN REVIEW)
-- **Overall progress**: 6 / 11 features COMPLETE (55%)
+- **Overall progress**: 7 / 11 features COMPLETE (64%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)

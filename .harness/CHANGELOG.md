@@ -18,7 +18,7 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-11-30 — F001 project foundation — IN REVIEW
+## 2026-11-30 — F001 project foundation — COMPLETE
 - Built: XcodeGen project.yml (app + 3 extensions embedded + host-less FocusGuardTests),
   entitlements declared in project.yml (family-controls + App Group) and generated to 4 files,
   Shared skeleton (AppGroupStore, BlockManager, Schedule, Names, Log), extension principal-class
@@ -32,3 +32,11 @@ Notes: <anything the next agent should know>
   iOS 26.2), `check-architecture: clean`. Probe copy with 11 planted violations (attributed +
   scoped imports, 6 view files, block-style sources incl. FocusGuard, `static  var shared`,
   group literal in extension) → all 11 reported, exit 1.
+- Evaluator round 2 (separate agent): PASS — acceptance=5, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=4 => avg 4.5. Follow-ups fixed: multi-import lines
+  (`;`), rules 5/6 now scan every .swift outside build/.git, loop-state refreshed. Remaining:
+  unused skeleton members get callers in F002–F006; device provisioning manual (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/1
+
+Evidence: `./scripts/verify.sh` exit 0 — entitlements ok, BUILD SUCCEEDED (0 warnings), 9/9
+simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator PASS 4.5.

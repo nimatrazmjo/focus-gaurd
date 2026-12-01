@@ -7,20 +7,20 @@ spec=$(xcodegen dump --type json)
 python3 -I - "$spec" <<'PY'
 import json, os, re, sys
 
-IMPORT = re.compile(r'^\s*(?:@\w+(?:\([^)]*\))?\s+)*import\s+(?:(?:struct|class|enum|protocol|func|var|let|typealias)\s+)?([A-Za-z_]\w*)', re.M)
+IMPORT = re.compile(r'(?:^|;)\s*(?:@\w+(?:\([^)]*\))?\s+)*import\s+(?:(?:struct|class|enum|protocol|func|var|let|typealias)\s+)?([A-Za-z_]\w*)', re.M)
 SINGLETON = re.compile(r'\bstatic\s+(?:let|var)\s+shared\b')
 GROUP_ID = 'group.com.nimat.focusguard'
 EXTENSIONS = ['DeviceActivityMonitorExtension', 'ShieldConfigurationExtension', 'ShieldActionExtension']
-SWIFT_DIRS = ['FocusGuard', 'Shared', 'FocusGuardTests'] + EXTENSIONS
 
 violations = []
 def v(rule, msg): violations.append(f'VIOLATION rule {rule}: {msg}')
 
-def swift_files(d):
-    for root, _, files in os.walk(d):
+def swift_files(d='.'):
+    for root, dirs, files in os.walk(d):
+        dirs[:] = [x for x in dirs if x not in ('.git', 'build') and not x.endswith('.xcodeproj')]
         for f in files:
             if f.endswith('.swift'):
-                p = os.path.join(root, f)
+                p = os.path.relpath(os.path.join(root, f))
                 yield p, open(p, encoding='utf-8').read()
 
 def imports(text): return set(IMPORT.findall(text))
@@ -49,14 +49,14 @@ for p, t in swift_files('FocusGuard/Views'):
     for m in sorted(imports(t) & {'ManagedSettings', 'DeviceActivity'}): v(4, f'{p} imports {m}')
 
 # 5. Only AppGroupStore declares a `shared` singleton
-for d in SWIFT_DIRS:
-    for p, t in swift_files(d):
+if True:
+    for p, t in swift_files():
         if SINGLETON.search(t) and p != 'Shared/AppGroupStore.swift': v(5, f'{p} declares static shared')
 
 # 6. App Group id literal only in AppGroupStore.swift (non-test Swift)
-for d in SWIFT_DIRS:
-    if d == 'FocusGuardTests': continue
-    for p, t in swift_files(d):
+if True:
+    for p, t in swift_files():
+        if p.startswith('FocusGuardTests/'): continue
         if GROUP_ID in t and p != 'Shared/AppGroupStore.swift': v(6, f'{p} contains {GROUP_ID}')
 
 if violations:

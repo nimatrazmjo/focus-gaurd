@@ -10,22 +10,22 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F001 — project foundation
+- Feature: F002 — authorization + onboarding
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 2
+- Round: 0
 - consecutivePasses: 0
-- Last Maker change: F001 project.yml + 4 targets + Shared skeleton + scripts
-- Last Checker verdict: round 1 REVISE (3.0) — 9 defects, fixed in round 2; re-evaluating
+- Last Maker change: none
+- Last Checker verdict: none
 - Standing defects: none
-- Next action: human diff review, then Evaluator pass
+- Next action: sprint contract for F002
 
 ## History
 ```
 (feature id | rounds used | final verdict | date)
---- none yet ---
+F001 | 2 | PASS 4.5 | 2026-11-30
 ```
 
 ## Escalations

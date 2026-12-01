@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F007 — ShieldConfigurationExtension: custom title/subtitle/icon/button
+**Feature**: F008 — ShieldActionExtension: primary → `.close`
 **Phase**: 05 — Shield extensions
 **Depends on**: F005
-**Status**: COMPLETE
+**Status**: IN REVIEW
 
 ## Exact next step
-Merge feat/F007 into feat/F008, record F008, open its PR, Evaluator.
+Evaluator review of F008 PR; fix; mark COMPLETE (closes Phase 05); then F009 status screen.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

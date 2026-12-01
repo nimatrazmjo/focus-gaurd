@@ -45,7 +45,7 @@ these tags + `LANES.md`.
 
 ## Phase 05 — Shield extensions
 - [x] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `COMPLETE`
-- [ ] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `NOT STARTED`
+- [ ] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `IN REVIEW`
 
 ## Phase 06 — Status, edge cases, docs
 - [ ] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `NOT STARTED`

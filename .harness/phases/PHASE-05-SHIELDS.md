@@ -16,8 +16,18 @@
 `./scripts/verify.sh`; ShieldContentTests. No screenshot: the shield is system-rendered UI, only visible on device.
 
 ## F008 — shield action (Close)
-**Status**: NOT STARTED
+**Status**: IN REVIEW
 **Depends on**: F005
+
+### Acceptance criteria
+- [x] ShieldActionExtension overrides all 3 `handle(action:for:completionHandler:)` (app, category, web token).
+- [x] Primary ("Close") → `.close`; secondary + iOS 26.4 submenu actions → `.none` (no unlock); never `.defer`.
+- [x] Policy in Shared `ShieldActionPolicy` (unit-tested, exhaustive switch + `@unknown default`); extension calls completionHandler exactly once and logs (category `shield`).
+- [ ] Device: tapping Close on the FB/IG shield returns to the Home Screen; app stays blocked on reopen. (BLOCKERS)
+- [x] check-architecture clean; full verify green.
+
+### Evidence expected
+`./scripts/verify.sh`; ShieldActionPolicyTests. No screenshot (system UI).
 
 ## Phase completion criteria
 F007 + F008 COMPLETE with evidence; device shield check recorded when a device is available.

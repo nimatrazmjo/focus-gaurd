@@ -176,3 +176,10 @@ skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`;
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 122 tests 0 failures (6
 skipped), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F008 shield action (Close) — IN REVIEW
+- Built: Shared ShieldActionPolicy (primary → .close; secondary + iOS 26.4 submenu → .none;
+  never .defer), ShieldActionExtension (3 overrides, logs via Log.shield); 4 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 126 tests 0 failures (7 skipped:
+  2 iOS 26.4-only + 5 opt-in renders), check-architecture clean. No screenshot (system UI).
+- Pending: Evaluator; device checklist.

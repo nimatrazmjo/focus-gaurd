@@ -17,6 +17,9 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   F006 ("done when" #3): save a window starting in ~2 min, force-quit app → shields appear at
   start, clear at end; overnight window; save while inside window applies now; Block now ON
   across window end keeps shields; Console.app subsystem com.nimat.focusguard category monitor.
+  F007: shield shows "<App> is blocked", red shield icon, dark background, single Close button
+  on FB/IG and on a website SELECTED IN THE PICKER; no unlock button. Typed-list domains
+  (facebook.com etc.) show Safari's "Restricted" page instead — expected.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

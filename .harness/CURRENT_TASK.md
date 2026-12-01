@@ -7,10 +7,10 @@
 **Feature**: F007 — ShieldConfigurationExtension: custom title/subtitle/icon/button
 **Phase**: 05 — Shield extensions
 **Depends on**: F005
-**Status**: IN PROGRESS
+**Status**: COMPLETE
 
 ## Exact next step
-Sprint contract F007 → ShieldContent (Shared, pure strings) + ShieldConfigurationExtension overrides (app, app+category, web, web+category) + tests.
+Merge feat/F007 into feat/F008, record F008, open its PR, Evaluator.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

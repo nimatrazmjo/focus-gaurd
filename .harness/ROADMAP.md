@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 6 / 11 COMPLETE (55%)
+**Progress**: 7 / 11 COMPLETE (64%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -44,7 +44,7 @@ these tags + `LANES.md`.
 - [x] **F006** — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd — `deps: F005` · `par: solo` — `COMPLETE`
 
 ## Phase 05 — Shield extensions
-- [ ] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `IN PROGRESS`
+- [x] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `COMPLETE`
 - [ ] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `NOT STARTED`
 
 ## Phase 06 — Status, edge cases, docs

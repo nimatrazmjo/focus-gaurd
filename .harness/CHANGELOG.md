@@ -159,3 +159,20 @@ skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`;
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
 skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`; Evaluator PASS 4.7.
+
+## 2026-12-01 — F007 custom shield configuration — COMPLETE
+- Built: Shared ShieldContent (title naming app/site with fallbacks, trim, 40-char truncation,
+  subtitle, Close, icon), ShieldConfigurationExtension overriding all 4 data-source methods; 6 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 119 tests 0 failures (6 skipped),
+  check-architecture clean. No screenshot: system-rendered shield → device checklist.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.5. 20 mutants, 18 killed.
+- Follow-ups fixed: no space before "…"; domains truncate from the front (site name kept);
+  tests for 41 chars, literal subtitle, space/dot edges (the 2 survivors now covered); unused
+  Equatable removed; device step clarified (picker websites get this shield, typed-list
+  domains get Safari's Restricted page); handoff synced.
+- Deferred: shield appearance on device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/7
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 122 tests 0 failures (6
+skipped), check-architecture clean; Evaluator PASS 4.5.

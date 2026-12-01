@@ -20,7 +20,7 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - Last Maker change: none
 - Last Checker verdict: none
 - Standing defects: none
-- Next action: sprint contract for F007
+- Next action: record + review F008
 
 ## History
 ```
@@ -31,6 +31,7 @@ F003 | 2 | PASS 4.2 | 2026-12-01
 F004 | 1 | PASS 4.3 | 2026-12-01
 F005 | 1 | PASS 4.2 | 2026-12-01
 F006 | 2 | PASS 4.7 | 2026-12-01
+F007 | 1 | PASS 4.5 | 2026-12-01
 ```
 
 ## Escalations

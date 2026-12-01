@@ -25,7 +25,7 @@ final class ScheduleViewModelTests: XCTestCase {
     private var scheduler: FakeScheduler!
     private var blocker: FakeBlocker!
     private var clock = ScheduleTests.at(12, 0)
-    private let cal = ScheduleTests.utc
+    private var cal = ScheduleTests.utc
 
     override func setUp() async throws {
         suiteName = "test.\(UUID().uuidString)"
@@ -34,6 +34,7 @@ final class ScheduleViewModelTests: XCTestCase {
         scheduler = FakeScheduler()
         blocker = FakeBlocker()
         clock = ScheduleTests.at(12, 0)
+        cal = ScheduleTests.utc
     }
 
     override func tearDown() async throws {
@@ -41,7 +42,8 @@ final class ScheduleViewModelTests: XCTestCase {
     }
 
     private func makeVM() -> ScheduleViewModel {
-        ScheduleViewModel(scheduler: scheduler, blocker: blocker, store: store, calendar: cal, now: { [unowned self] in self.clock })
+        ScheduleViewModel(scheduler: scheduler, blocker: blocker, store: store,
+                          calendar: { [unowned self] in self.cal }, now: { [unowned self] in self.clock })
     }
 
     private func set(_ vm: ScheduleViewModel, _ start: (Int, Int), _ end: (Int, Int), enabled: Bool = true) {
@@ -166,6 +168,76 @@ final class ScheduleViewModelTests: XCTestCase {
         XCTAssertEqual(Set(errors.map(ScheduleViewModel.message(for:))).count, errors.count)
         struct Other: Error {}
         XCTAssertFalse(ScheduleViewModel.message(for: Other()).isEmpty)
+    }
+
+    func testTimeZoneChangeAfterLaunchStoresWhatTheUserPicked() {
+        let vm = makeVM()                                  // launched in UTC
+        var tokyo = ScheduleTests.utc
+        tokyo.timeZone = TimeZone(identifier: "Asia/Tokyo")!
+        cal = tokyo                                        // user travels / changes zone
+        vm.isEnabled = true
+        vm.start = tokyo.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 22, minute: 0))!
+        vm.end = tokyo.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 6, minute: 0))!
+        vm.save()
+        XCTAssertEqual(vm.saved, Schedule(startMinutes: 1320, endMinutes: 360, isEnabled: true))
+        XCTAssertEqual(tokyo.component(.hour, from: vm.start), 22, "picker shows the saved wall-clock time in the new zone")
+    }
+
+    func testSavedTimesAreNotShiftedByZoneOrDSTAtLaunch() {
+        store.write(Schedule(startMinutes: 150, endMinutes: 420, isEnabled: true), for: .schedule)
+        var ny = ScheduleTests.utc
+        ny.timeZone = TimeZone(identifier: "America/New_York")!
+        cal = ny
+        clock = ny.date(from: DateComponents(year: 2026, month: 3, day: 8, hour: 12))!   // US spring-forward day
+        let vm = makeVM()
+        XCTAssertEqual(vm.draft, vm.saved, "02:30 must not become 03:00 just by launching")
+        XCTAssertFalse(vm.hasChanges)
+    }
+
+    func testDisablingInsideWindowClears() {
+        let vm = makeVM()
+        set(vm, (11, 0), (13, 0))
+        vm.save()                                          // now = 12:00 → applied
+        vm.isEnabled = false
+        vm.save()
+        XCTAssertEqual(blocker.calls.last, .clear)
+    }
+
+    func testResavingWindowThatStillContainsNowKeepsShields() {
+        let vm = makeVM()
+        set(vm, (11, 0), (13, 0))
+        vm.save()
+        set(vm, (11, 30), (14, 0))
+        vm.save()
+        guard case .apply = blocker.calls.last else { return XCTFail("last call must be apply, got \(String(describing: blocker.calls.last))") }
+        XCTAssertFalse(blocker.calls.contains(.clear))
+    }
+
+    func testFailedFirstEnableRegistersNothing() {
+        let vm = makeVM()                                  // saved = disabled default
+        set(vm, (8, 0), (9, 0))
+        scheduler.failNextStart = DeviceActivityCenter.MonitoringError.unauthorized
+        vm.save()
+        XCTAssertFalse(scheduler.calls.contains { if case .start = $0 { return true } else { return false } },
+                       "a disabled previous schedule must not be re-registered")
+        XCTAssertEqual(vm.saved, .default)
+    }
+
+    func testDisablingWorksEvenWithInvalidDraftTimes() {
+        let vm = makeVM()
+        set(vm, (20, 0), (21, 0))
+        vm.save()
+        set(vm, (10, 0), (10, 5), enabled: false)          // invalid window, but turning off
+        vm.save()
+        XCTAssertNil(vm.errorMessage)
+        XCTAssertFalse(vm.saved.isEnabled)
+    }
+
+    func testSpecificMonitoringMessages() {
+        XCTAssertEqual(ScheduleViewModel.message(for: DeviceActivityCenter.MonitoringError.unauthorized),
+                       "Screen Time access is needed to schedule blocking.")
+        XCTAssertEqual(ScheduleViewModel.message(for: DeviceActivityCenter.MonitoringError.excessiveActivities),
+                       "Too many schedules are registered on this device.")
     }
 
     func testMinutesDateRoundTrip() {

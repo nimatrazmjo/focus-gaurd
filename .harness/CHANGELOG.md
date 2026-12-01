@@ -139,7 +139,14 @@ skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`;
   Shared ScheduledBlockHandler (start → BlockPlan apply; end → clear unless manual block),
   monitor extension adapter, ActivityScheduling seam, ScheduleViewModel (save/stop/start,
   apply-or-clear for "now", failure restore, summary), ScheduleSection on Home; 26 tests.
-- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 105 tests 0 failures (5 skipped:
-  26.4 runtime + 4 opt-in renders), check-architecture clean. Screens `.harness/evidence/F006/01..03.png`
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 106 tests 0 failures (6 skipped:
+  26.4 runtime + 5 opt-in renders) [corrected from 105/5], check-architecture clean. Screens `.harness/evidence/F006/01..03.png`
   (`./scripts/render-evidence.sh`); Toggle/DatePickers are ImageRenderer placeholders.
-- Pending: Evaluator; device checklist (schedule fires with app closed).
+- Evaluator round 1: REVISE 4.2 — time zone snapshotted at launch (TZ change → wrong window
+  saved; DST shifted 02:30→03:00); 4 surviving mutants (disable-inside clears, re-save inside
+  keeps shields, no restore of a disabled schedule, disable with invalid draft); wrong counts.
+- Round 2: draft kept as wall-clock minutes, DatePicker Dates computed on demand with an
+  autoupdating calendar; +7 tests (TZ change after launch, DST at launch, the 4 mutants, literal
+  messages). `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
+  skipped), check-architecture clean.
+- Pending: Evaluator round 2; device checklist (schedule fires with app closed).

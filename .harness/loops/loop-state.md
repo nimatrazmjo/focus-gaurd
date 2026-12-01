@@ -15,12 +15,12 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 1
+- Round: 2
 - consecutivePasses: 0
-- Last Maker change: F006 schedule + handler + ext + VM + 26 tests
-- Last Checker verdict: none
+- Last Maker change: F006 round-2 fixes (minutes draft, +7 tests)
+- Last Checker verdict: round 1 REVISE 4.2
 - Standing defects: none
-- Next action: Evaluator review of F006
+- Next action: Evaluator round 2 of F006
 
 ## History
 ```

@@ -7,35 +7,49 @@ import Foundation
 @MainActor
 final class ScheduleViewModel: ObservableObject {
     @Published var isEnabled: Bool
-    @Published var start: Date
-    @Published var end: Date
+    /// The draft is kept as wall-clock minutes, never as a Date snapshot: a Date taken at launch
+    /// would silently shift if the user's time zone (or DST) changes while the app is alive.
+    @Published var startMinutes: Int
+    @Published var endMinutes: Int
     @Published private(set) var saved: Schedule
     @Published private(set) var errorMessage: String?
 
     private let scheduler: ActivityScheduling
     private let handler: ScheduledBlockHandler
     private let store: AppGroupStore
-    private let calendar: Calendar
+    private let currentCalendar: () -> Calendar
     private let now: () -> Date
 
+    /// `calendar` is read on every use (default: autoupdating, follows time-zone changes).
     init(scheduler: ActivityScheduling, blocker: Blocking, store: AppGroupStore,
-         calendar: Calendar = .current, now: @escaping () -> Date = Date.init) {
+         calendar: @escaping () -> Calendar = { .autoupdatingCurrent }, now: @escaping () -> Date = Date.init) {
         self.scheduler = scheduler
         self.handler = ScheduledBlockHandler(store: store, blocker: blocker)
         self.store = store
-        self.calendar = calendar
+        self.currentCalendar = calendar
         self.now = now
         let saved = store.read(Schedule.self, for: .schedule) ?? .default
         self.saved = saved
         self.isEnabled = saved.isEnabled
-        self.start = Self.date(minutes: saved.startMinutes, calendar: calendar, now: now())
-        self.end = Self.date(minutes: saved.endMinutes, calendar: calendar, now: now())
+        self.startMinutes = saved.startMinutes
+        self.endMinutes = saved.endMinutes
+    }
+
+    private var calendar: Calendar { currentCalendar() }
+
+    /// DatePicker bindings: wall-clock minutes shown as today's time in the CURRENT zone.
+    var start: Date {
+        get { Self.date(minutes: startMinutes, calendar: calendar, now: now()) }
+        set { startMinutes = Self.minutes(of: newValue, calendar: calendar) }
+    }
+
+    var end: Date {
+        get { Self.date(minutes: endMinutes, calendar: calendar, now: now()) }
+        set { endMinutes = Self.minutes(of: newValue, calendar: calendar) }
     }
 
     var draft: Schedule {
-        Schedule(startMinutes: Self.minutes(of: start, calendar: calendar),
-                 endMinutes: Self.minutes(of: end, calendar: calendar),
-                 isEnabled: isEnabled)
+        Schedule(startMinutes: startMinutes, endMinutes: endMinutes, isEnabled: isEnabled)
     }
 
     var hasChanges: Bool { draft != saved }

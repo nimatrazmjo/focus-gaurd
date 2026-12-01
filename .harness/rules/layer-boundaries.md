@@ -27,7 +27,7 @@ import-direction rules — dependencies point one way only.
 4. `FocusGuard/Views/**` never imports ManagedSettings or DeviceActivity (side effects go through
    ViewModels → Shared). FamilyControls allowed (FamilyActivityPicker).
 5. No singletons: `static let shared` appears only in `Shared/AppGroupStore.swift`.
-6. The App Group id string `group.com.nimat.focusguard` appears in Swift only in
+6. The App Group id string `group.com.nimat.focusguard` appears in Swift only in (tests excepted)
    `Shared/AppGroupStore.swift`.
 
 ## Rationale

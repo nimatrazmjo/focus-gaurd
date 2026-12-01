@@ -49,7 +49,7 @@ Toolchain: Xcode 27+, XcodeGen (`brew install xcodegen`). Screen Time APIs need 
 | Dev server | `xcodegen generate && open FocusGuard.xcodeproj` → run on physical iPhone |
 | Typecheck | `./scripts/verify.sh` (compile = typecheck) |
 | Lint | n/a (no third-party linters) |
-| Test (full suite) | `./scripts/verify.sh` |
+| Test (full suite) | `./scripts/verify.sh` (build + simulator unit tests + boundaries) |
 | E2E | n/a — manual device checklist (README, from F011); Screen Time cannot run in simulator/CI |
 | Build | `./scripts/verify.sh` |
 | Verify baseline | `./scripts/init.sh` (install + build + typecheck + lint + full test + check-architecture + e2e smoke) |

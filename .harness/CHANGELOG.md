@@ -21,9 +21,12 @@ Notes: <anything the next agent should know>
 ## 2026-11-30 — F001 project foundation — IN REVIEW
 - Built: XcodeGen project.yml (app + 3 extensions embedded), 4 entitlements files
   (family-controls + App Group), Shared skeleton (AppGroupStore, BlockManager, Schedule, Names, Log),
-  extension principal-class stubs, scripts/verify.sh, scripts/check-architecture.sh.
-- Evidence: `./scripts/verify.sh` → `** BUILD SUCCEEDED **` (0 warnings), `check-architecture: clean`.
+  extension principal-class stubs, scripts/verify.sh, scripts/check-architecture.sh,
+  host-less FocusGuardTests target (10 simulator tests: AppGroupStore round-trip/missing/corrupt/
+  type-mismatch/remove/overwrite, empty FamilyActivitySelection, Schedule codable, shared names).
+- Evidence: `./scripts/verify.sh` → `** BUILD SUCCEEDED **` (0 warnings), `Executed 10 tests, with 0
+  failures` (iPhone 17 Pro sim, iOS 26.2), `check-architecture: clean`. Broken assertion → verify exit 1.
   App bundle PlugIns/ has 3 .appex; ShieldAction Info.plist point id verified via plutil.
   Negative test: injected SwiftUI-in-Shared, ManagedSettings-in-Views, extra singleton → 3
   violations, exit 1; reverted → clean.
-- Pending: human review, separate Evaluator pass, first commit.
+- Pending: separate Evaluator pass (PR review).

@@ -5,13 +5,13 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
 
 ## Open
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
-- 2026-11-30 — No git remote / no commits yet → PR-review + integration loops inert (human).
 ```
 (id | opened | feature | description | what would unblock it)
 --- none ---
 ```
 
 ## Resolved
+- 2026-11-30 — git remote: origin = github.com/nimatrazmjo/focus-gaurd.
 ```
 (id | resolved | how)
 --- none ---

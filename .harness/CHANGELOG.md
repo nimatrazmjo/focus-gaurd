@@ -47,4 +47,12 @@ simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator P
   OnboardingView, AccessDeniedView, HomeView placeholder, StatusBanner; 12 VM tests.
 - Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 21 tests 0 failures
   (1 skipped: approvedWithDataAccess needs iOS 26.4 sim runtime), check-architecture clean.
-- Pending: Evaluator, device E2E.
+- Evaluator round 1: REVISE 3.5 — refresh() untested (mutation survived), publisher not hopped
+  to main, relaunch could flash "turned off", `.unauthorized` (iOS 26.4) unmapped, evidence gaps.
+- Round 2: `.receive(on: main)`; `.checking` settle state; refresh clears stale error;
+  exhaustive switches with `@unknown default` (+ `.approvedWithDataAccess`, `.unauthorized`);
+  composition root in FocusGuardApp; fake `silentStatus` → refresh-only tests; screenshots
+  `.harness/evidence/F002/01..06.png`. Mutation: emptied refresh() → 5 failures.
+  `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 26 tests 0 failures (1 skipped,
+  runtime-pending), check-architecture clean.
+- Pending: Evaluator round 2, device E2E (BLOCKED: DEVELOPMENT_TEAM).

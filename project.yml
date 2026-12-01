@@ -120,7 +120,7 @@ targets:
   FocusGuardTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [FocusGuardTests, Shared, FocusGuard/ViewModels]   # host-less: Shared + view models in the simulator
+    sources: [FocusGuardTests, Shared, FocusGuard/ViewModels, FocusGuard/Views]   # host-less: Shared + VMs + views (evidence renders)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_ROOT).tests

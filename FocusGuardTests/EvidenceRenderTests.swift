@@ -1,0 +1,41 @@
+import SwiftUI
+import XCTest
+
+/// Renders each onboarding state to PNG for `.harness/evidence/`. Opt-in (writes into the repo):
+/// `./scripts/render-evidence.sh`. Skipped during the normal verify.
+@MainActor
+final class EvidenceRenderTests: XCTestCase {
+    private var outputDir: URL!
+
+    override func setUpWithError() throws {
+        guard let dir = ProcessInfo.processInfo.environment["RENDER_EVIDENCE_DIR"] else {
+            throw XCTSkip("set TEST_RUNNER_RENDER_EVIDENCE_DIR to render evidence")
+        }
+        outputDir = URL(fileURLWithPath: dir)
+        try FileManager.default.createDirectory(at: outputDir, withIntermediateDirectories: true)
+    }
+
+    private func render<V: View>(_ name: String, _ view: V) throws {
+        let renderer = ImageRenderer(content: view
+            .frame(width: 393, height: 852)
+            .background(Color(.systemBackground)))
+        renderer.scale = 2
+        let data = try XCTUnwrap(renderer.uiImage?.pngData(), "render failed: \(name)")
+        try data.write(to: outputDir.appendingPathComponent("\(name).png"))
+    }
+
+    func testRenderOnboardingStates() throws {
+        try render("01-onboarding", OnboardingView(isRevoked: false, isRequesting: false, errorMessage: nil, onContinue: {}))
+        try render("02-onboarding-error", OnboardingView(isRevoked: false, isRequesting: false,
+            errorMessage: AuthorizationViewModel.message(for: FamilyControlsErrorSample.passcode), onContinue: {}))
+        try render("03-onboarding-revoked", OnboardingView(isRevoked: true, isRequesting: false, errorMessage: nil, onContinue: {}))
+        try render("04-denied", AccessDeniedView(isRevoked: false, isRequesting: false, errorMessage: nil, onRetry: {}))
+        try render("05-denied-revoked", AccessDeniedView(isRevoked: true, isRequesting: false, errorMessage: nil, onRetry: {}))
+        try render("06-home", HomeView())
+    }
+}
+
+import FamilyControls
+private enum FamilyControlsErrorSample {
+    static let passcode: Error = FamilyControlsError.authenticationMethodUnavailable
+}

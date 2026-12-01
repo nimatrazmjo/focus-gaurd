@@ -16,5 +16,7 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 - 2026-11-30 — layer-boundaries rule 6 exempts `FocusGuardTests/` (tests may assert the literal). check-architecture parses imports incl. attributes/scoped imports and reads targets via `xcodegen dump`.
 - 2026-11-30 — Entitlements declared as `properties:` in project.yml (XcodeGen rewrites the files on generate); `scripts/check-entitlements.sh` asserts them in verify.
 - 2026-12-01 — `AuthorizationStatus.approvedWithDataAccess` (iOS 26.4 SDK) maps to approved. `AuthorizationClient` protocol = test seam (simulator cannot drive AuthorizationCenter). Revoked = `hadAuthorization` App Group flag + not approved now.
+- 2026-12-01 — Auth `.checking` state: AuthorizationCenter may report `.notDetermined` briefly at launch; with prior approval we wait (real publish or 1.5 s) before showing revoked. Composition root moved to FocusGuardApp (views no longer reach Shared).
+- 2026-12-01 — UI evidence: `scripts/render-evidence.sh <FID>` renders views via ImageRenderer in the simulator test bundle (opt-in, skipped in verify). Test target compiles `FocusGuard/Views`. (SESSION-CHECKLIST Commands row to add on next chore/harness branch.)
 - 2026-12-01 — PRs stacked (feat/F00N based on feat/F00N-1) until user authorizes merging.
 - 2026-11-30 — Bundle ids: root, .monitor, .shieldconfig, .shieldaction (from BUNDLE_ID_ROOT in project.yml).

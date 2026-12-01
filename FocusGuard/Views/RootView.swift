@@ -2,15 +2,14 @@ import SwiftUI
 
 /// Routes by authorization state. Re-checks on foreground so a revoke in Settings is caught.
 struct RootView: View {
-    @StateObject private var auth = AuthorizationViewModel(
-        client: SystemAuthorizationClient(),
-        store: .shared
-    )
+    @ObservedObject var auth: AuthorizationViewModel
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         Group {
             switch auth.state {
+            case .checking:
+                ProgressView()
             case .approved:
                 HomeView()
             case .notDetermined:

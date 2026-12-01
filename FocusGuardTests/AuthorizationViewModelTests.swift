@@ -5,6 +5,9 @@ import XCTest
 @MainActor
 final class FakeAuthorizationClient: AuthorizationClient {
     let subject: CurrentValueSubject<AuthorizationStatus, Never>
+    /// When set, `status` reports this WITHOUT publishing — models the system changing while
+    /// the app is suspended, which only `refresh()` can observe.
+    var silentStatus: AuthorizationStatus?
     var result: Result<AuthorizationStatus, Error> = .success(.approved)
     var requestCount = 0
     var gate: CheckedContinuation<Void, Never>?
@@ -12,7 +15,7 @@ final class FakeAuthorizationClient: AuthorizationClient {
 
     init(_ status: AuthorizationStatus) { subject = CurrentValueSubject(status) }
 
-    var status: AuthorizationStatus { subject.value }
+    var status: AuthorizationStatus { silentStatus ?? subject.value }
     var statusPublisher: AnyPublisher<AuthorizationStatus, Never> { subject.eraseToAnyPublisher() }
 
     func requestIndividualAuthorization() async throws {
@@ -28,26 +31,36 @@ final class FakeAuthorizationClient: AuthorizationClient {
 @MainActor
 final class AuthorizationViewModelTests: XCTestCase {
     private var suiteName: String!
+    private var defaults: UserDefaults!
     private var store: AppGroupStore!
 
     override func setUp() async throws {
         suiteName = "test.\(UUID().uuidString)"
-        store = AppGroupStore(defaults: UserDefaults(suiteName: suiteName))
+        defaults = UserDefaults(suiteName: suiteName)
+        store = AppGroupStore(defaults: defaults)
     }
 
     override func tearDown() async throws {
-        UserDefaults().removePersistentDomain(forName: suiteName)
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+
+    /// Publisher deliveries hop through DispatchQueue.main; let queued blocks run.
+    private func drainMain() async {
+        await withCheckedContinuation { c in DispatchQueue.main.async { c.resume() } }
+    }
+
+    private func makeVM(_ client: FakeAuthorizationClient, settle: Duration = .seconds(60)) -> AuthorizationViewModel {
+        AuthorizationViewModel(client: client, store: store, settleDelay: settle)
     }
 
     func testInitialStateMirrorsSystemStatus() {
-        XCTAssertEqual(AuthorizationViewModel(client: FakeAuthorizationClient(.notDetermined), store: store).state, .notDetermined)
-        XCTAssertEqual(AuthorizationViewModel(client: FakeAuthorizationClient(.denied), store: store).state, .denied)
-        XCTAssertEqual(AuthorizationViewModel(client: FakeAuthorizationClient(.approved), store: store).state, .approved)
+        XCTAssertEqual(makeVM(FakeAuthorizationClient(.notDetermined)).state, .notDetermined)
+        XCTAssertEqual(makeVM(FakeAuthorizationClient(.denied)).state, .denied)
+        XCTAssertEqual(makeVM(FakeAuthorizationClient(.approved)).state, .approved)
     }
 
     func testApprovalMovesToApprovedAndPersistsFlag() async {
-        let client = FakeAuthorizationClient(.notDetermined)
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(FakeAuthorizationClient(.notDetermined))
         await vm.requestAuthorization()
         XCTAssertEqual(vm.state, .approved)
         XCTAssertNil(vm.errorMessage)
@@ -58,7 +71,7 @@ final class AuthorizationViewModelTests: XCTestCase {
     func testUserCancelStaysNotDeterminedWithoutError() async {
         let client = FakeAuthorizationClient(.notDetermined)
         client.result = .failure(FamilyControlsError.authorizationCanceled)
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         await vm.requestAuthorization()
         XCTAssertEqual(vm.state, .notDetermined)
         XCTAssertNil(vm.errorMessage)
@@ -68,7 +81,7 @@ final class AuthorizationViewModelTests: XCTestCase {
     func testDenialShowsDeniedNotRevoked() async {
         let client = FakeAuthorizationClient(.notDetermined)
         client.result = .success(.denied)
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         await vm.requestAuthorization()
         XCTAssertEqual(vm.state, .denied)
         XCTAssertFalse(vm.isRevoked)
@@ -77,7 +90,7 @@ final class AuthorizationViewModelTests: XCTestCase {
     func testFailureSurfacesMessage() async {
         let client = FakeAuthorizationClient(.notDetermined)
         client.result = .failure(FamilyControlsError.restricted)
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         await vm.requestAuthorization()
         XCTAssertEqual(vm.state, .notDetermined)
         XCTAssertNotNil(vm.errorMessage)
@@ -87,34 +100,82 @@ final class AuthorizationViewModelTests: XCTestCase {
         struct Boom: Error {}
         let client = FakeAuthorizationClient(.notDetermined)
         client.result = .failure(Boom())
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         await vm.requestAuthorization()
         XCTAssertNotNil(vm.errorMessage)
     }
 
-    func testRevokeWhileRunningIsDetected() {
+    func testRevokeWhileRunningIsDetectedViaPublisher() async {
         let client = FakeAuthorizationClient(.approved)
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         client.subject.send(.denied)
+        await drainMain()
         XCTAssertEqual(vm.state, .denied)
         XCTAssertTrue(vm.isRevoked)
     }
 
-    func testRevokeDetectedOnRefreshAfterRelaunch() {
-        store.write(true, for: .hadAuthorization)        // approved in an earlier launch
-        let client = FakeAuthorizationClient(.notDetermined)
-        let vm = AuthorizationViewModel(client: client, store: store)
+    func testRefreshDetectsRevokeThatWasNeverPublished() {
+        let client = FakeAuthorizationClient(.approved)
+        let vm = makeVM(client)
+        client.silentStatus = .denied                      // changed while app suspended
+        XCTAssertEqual(vm.state, .approved)                // nothing published
+        vm.refresh()                                       // scenePhase .active
+        XCTAssertEqual(vm.state, .denied)
         XCTAssertTrue(vm.isRevoked)
-        client.subject.value = .approved                   // re-granted in Settings
+    }
+
+    func testRefreshPicksUpRegrantAfterRevoke() {
+        let client = FakeAuthorizationClient(.denied)
+        store.write(true, for: .hadAuthorization)
+        let vm = makeVM(client)
+        XCTAssertTrue(vm.isRevoked)
+        client.silentStatus = .approved                    // re-granted in Settings
         vm.refresh()
         XCTAssertEqual(vm.state, .approved)
         XCTAssertFalse(vm.isRevoked)
     }
 
+    func testRefreshClearsStaleError() async {
+        let client = FakeAuthorizationClient(.notDetermined)
+        client.result = .failure(FamilyControlsError.authenticationMethodUnavailable)
+        let vm = makeVM(client)
+        await vm.requestAuthorization()
+        XCTAssertNotNil(vm.errorMessage)
+        vm.refresh()                                       // user set a passcode, came back
+        XCTAssertNil(vm.errorMessage)
+    }
+
+    func testRelaunchWithPriorApprovalWaitsInsteadOfFlashingRevoked() async {
+        store.write(true, for: .hadAuthorization)
+        let client = FakeAuthorizationClient(.notDetermined)   // system not settled yet
+        let vm = makeVM(client)
+        XCTAssertEqual(vm.state, .checking)
+        XCTAssertFalse(vm.isRevoked)
+        client.subject.send(.approved)                     // system publishes real status
+        await drainMain()
+        XCTAssertEqual(vm.state, .approved)
+    }
+
+    func testRelaunchSettlesToRevokedWhenStatusStaysNotDetermined() async throws {
+        store.write(true, for: .hadAuthorization)
+        let vm = makeVM(FakeAuthorizationClient(.notDetermined), settle: .milliseconds(50))
+        XCTAssertEqual(vm.state, .checking)
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertEqual(vm.state, .notDetermined)
+        XCTAssertTrue(vm.isRevoked)
+    }
+
+    func testRelaunchWithPriorApprovalAndDeniedIsRevokedImmediately() {
+        store.write(true, for: .hadAuthorization)
+        let vm = makeVM(FakeAuthorizationClient(.denied))
+        XCTAssertEqual(vm.state, .denied)
+        XCTAssertTrue(vm.isRevoked)
+    }
+
     func testConcurrentRequestsCollapseToOne() async {
         let client = FakeAuthorizationClient(.notDetermined)
         client.holdRequests = true
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         let first = Task { await vm.requestAuthorization() }
         while client.gate == nil { await Task.yield() }
         XCTAssertTrue(vm.isRequesting)
@@ -127,20 +188,22 @@ final class AuthorizationViewModelTests: XCTestCase {
 
     func testAlreadyApprovedDoesNotRequestAgain() async {
         let client = FakeAuthorizationClient(.approved)
-        let vm = AuthorizationViewModel(client: client, store: store)
+        let vm = makeVM(client)
         await vm.requestAuthorization()
         XCTAssertEqual(client.requestCount, 0)
     }
 
     func testApprovedWithDataAccessCountsAsApproved() throws {
+        // Runtime-pending: needs an iOS 26.4+ simulator runtime (not installed) or device.
         guard #available(iOS 26.4, *) else { throw XCTSkip("needs iOS 26.4 runtime") }
         XCTAssertEqual(AuthorizationViewModel.map(.approvedWithDataAccess), .approved)
     }
 
     func testEveryKnownErrorMapsToMessageExceptCancel() {
-        let errors: [FamilyControlsError] = [.restricted, .unavailable, .invalidAccountType,
+        var errors: [FamilyControlsError] = [.restricted, .unavailable, .invalidAccountType,
                                              .invalidArgument, .authorizationConflict,
                                              .networkError, .authenticationMethodUnavailable]
+        if #available(iOS 26.4, *) { errors.append(.unauthorized) }
         for error in errors {
             XCTAssertNotNil(AuthorizationViewModel.message(for: error), "\(error)")
         }

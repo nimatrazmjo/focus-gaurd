@@ -17,8 +17,8 @@
 ## Last verified
 - **Date**: 2026-12-01
 - **init**: n/a (scripts/init.sh not yet implemented; verify.sh covers build + boundaries)
-- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 21 sim tests (1 skipped: iOS 26.4-only), entitlements ok, check-architecture clean
-- **E2E**: N/A — not user-facing yet; device-only
+- **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 26 sim tests (1 skipped: iOS 26.4-only), entitlements ok, check-architecture clean
+- **E2E**: F002 device E2E pending — BLOCKED on DEVELOPMENT_TEAM; simulator-rendered screens in `.harness/evidence/F002/`
 - **Git**: branch `feat/F002` (stacked on feat/F001; PR #1 unmerged)
 
 ## Next step

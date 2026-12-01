@@ -7,6 +7,10 @@ import Foundation
 @MainActor
 final class AuthorizationViewModel: ObservableObject {
     enum State: Equatable {
+        /// Waiting for the system to settle. AuthorizationCenter can report `.notDetermined`
+        /// right after launch before publishing the real status; when we were approved before,
+        /// don't flash "access turned off" during that window.
+        case checking
         case notDetermined
         case denied
         case approved
@@ -19,20 +23,35 @@ final class AuthorizationViewModel: ObservableObject {
     private let client: AuthorizationClient
     private let store: AppGroupStore
     private var cancellable: AnyCancellable?
+    private var settleTask: Task<Void, Never>?
 
-    init(client: AuthorizationClient, store: AppGroupStore) {
+    init(client: AuthorizationClient, store: AppGroupStore, settleDelay: Duration = .seconds(1.5)) {
         self.client = client
         self.store = store
-        self.state = Self.map(client.status)
+        let initial = Self.map(client.status)
+        let hadAuthorization = store.read(Bool.self, for: .hadAuthorization) ?? false
+        self.state = (initial == .notDetermined && hadAuthorization) ? .checking : initial
         recordApprovalIfNeeded()
+        // The system publisher's thread is undocumented: hop to main before touching state.
         cancellable = client.statusPublisher
             .removeDuplicates()
+            .receive(on: DispatchQueue.main)
             .sink { [weak self] status in self?.apply(status) }
+        if state == .checking {
+            settleTask = Task { [weak self] in
+                try? await Task.sleep(for: settleDelay)
+                guard !Task.isCancelled else { return }
+                self?.settle()
+            }
+        }
     }
+
+    deinit { settleTask?.cancel() }
 
     /// Approved earlier (persisted in the App Group) but not approved now.
     var isRevoked: Bool {
-        state != .approved && (store.read(Bool.self, for: .hadAuthorization) ?? false)
+        state != .approved && state != .checking
+            && (store.read(Bool.self, for: .hadAuthorization) ?? false)
     }
 
     func requestAuthorization() async {
@@ -47,16 +66,31 @@ final class AuthorizationViewModel: ObservableObject {
             Log.app.error("authorization request failed: \(String(describing: error), privacy: .public)")
             errorMessage = Self.message(for: error)
         }
-        apply(client.status)
+        settle()
     }
 
     /// Re-read status, e.g. when returning to the foreground after changing Settings.
+    /// Clears a stale error: the user may have fixed its cause (e.g. set a passcode) meanwhile.
     func refresh() {
+        if !isRequesting { errorMessage = nil }
         apply(client.status)
     }
 
     private func apply(_ status: AuthorizationStatus) {
         let newState = Self.map(status)
+        // While checking, a `.notDetermined` report is the unsettled value — wait for more.
+        if state == .checking && newState == .notDetermined { return }
+        transition(to: newState)
+    }
+
+    /// Accept whatever the system reports now, even `.notDetermined`.
+    private func settle() {
+        transition(to: Self.map(client.status))
+    }
+
+    private func transition(to newState: State) {
+        settleTask?.cancel()
+        settleTask = nil
         guard newState != state else { return }
         Log.app.info("authorization state -> \(String(describing: newState), privacy: .public)")
         state = newState
@@ -69,13 +103,11 @@ final class AuthorizationViewModel: ObservableObject {
     }
 
     static func map(_ status: AuthorizationStatus) -> State {
-        // iOS 26.4 adds `.approvedWithDataAccess`; any approved flavour counts as approved.
-        if #available(iOS 26.4, *), status == .approvedWithDataAccess { return .approved }
         switch status {
-        case .approved: return .approved
+        case .approved, .approvedWithDataAccess: return .approved   // latter: iOS 26.4+
         case .denied: return .denied
         case .notDetermined: return .notDetermined
-        default: return .notDetermined
+        @unknown default: return .notDetermined
         }
     }
 
@@ -93,13 +125,17 @@ final class AuthorizationViewModel: ObservableObject {
             return "Screen Time is unavailable. Make sure it's turned on in Settings."
         case .invalidAccountType:
             return "This Apple Account can't grant Screen Time access."
+        case .invalidArgument:
+            return "Screen Time access could not be requested. Please try again."
         case .authorizationConflict:
             return "Another app already manages Screen Time on this device."
         case .networkError:
             return "Network error. Check your connection and try again."
         case .authenticationMethodUnavailable:
             return "Set a device passcode first, then try again."
-        default:
+        case .unauthorized:   // iOS 26.4+
+            return "FocusGuard isn't authorized to use Screen Time. Allow access and try again."
+        @unknown default:
             return "Screen Time access could not be granted. Please try again."
         }
     }

@@ -14,6 +14,9 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   OFF → all unblocked; relaunch while ON keeps shields + toggle on; category pick shields its sites;
   edit selection while ON re-shields; >50 apps picked (token cap?); picker web token + filter on
   same domain (shield vs restricted page?); Safari Private Browsing with filter on.
+  F006 ("done when" #3): save a window starting in ~2 min, force-quit app → shields appear at
+  start, clear at end; overnight window; save while inside window applies now; Block now ON
+  across window end keeps shields; Console.app subsystem com.nimat.focusguard category monitor.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

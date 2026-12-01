@@ -6,6 +6,7 @@ struct RootView: View {
     @ObservedObject var selection: SelectionViewModel
     @ObservedObject var webDomains: WebDomainsViewModel
     @ObservedObject var blockNow: BlockNowViewModel
+    @ObservedObject var schedule: ScheduleViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var wasBackgrounded = false
 
@@ -15,7 +16,7 @@ struct RootView: View {
             case .checking:
                 ProgressView()
             case .approved:
-                HomeView(selection: selection, webDomains: webDomains, blockNow: blockNow)
+                HomeView(selection: selection, webDomains: webDomains, blockNow: blockNow, schedule: schedule)
             case .notDetermined:
                 OnboardingView(
                     isRevoked: auth.isRevoked,

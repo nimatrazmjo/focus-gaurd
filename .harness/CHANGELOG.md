@@ -133,3 +133,29 @@ skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 79 tests 0 failures (5
 skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`; Evaluator PASS 4.2.
+
+## 2026-12-01 — F006 daily schedule + monitor extension — COMPLETE
+- Built: Shared Schedule (minutes, overnight, validation, DeviceActivitySchedule, contains),
+  Shared ScheduledBlockHandler (start → BlockPlan apply; end → clear unless manual block),
+  monitor extension adapter, ActivityScheduling seam, ScheduleViewModel (save/stop/start,
+  apply-or-clear for "now", failure restore, summary), ScheduleSection on Home; 26 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 106 tests 0 failures (6 skipped:
+  26.4 runtime + 5 opt-in renders) [corrected from 105/5], check-architecture clean. Screens `.harness/evidence/F006/01..03.png`
+  (`./scripts/render-evidence.sh`); Toggle/DatePickers are ImageRenderer placeholders.
+- Evaluator round 1: REVISE 4.2 — time zone snapshotted at launch (TZ change → wrong window
+  saved; DST shifted 02:30→03:00); 4 surviving mutants (disable-inside clears, re-save inside
+  keeps shields, no restore of a disabled schedule, disable with invalid draft); wrong counts.
+- Round 2: draft kept as wall-clock minutes, DatePicker Dates computed on demand with an
+  autoupdating calendar; +7 tests (TZ change after launch, DST at launch, the 4 mutants, literal
+  messages). `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
+  skipped), check-architecture clean.
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=5, simplicity=5 => avg 4.7. TZ (NY→Tokyo) + DST probes pass; round-1
+  survivors V4/V5/V7/V10/V12 and 3 new mutants killed.
+- Known (display only): on spring-forward day a saved 02:30 shows as 03:00 in the picker; stored
+  value unchanged. Deferred to F010: Block now OFF inside a window; selection edits mid-window.
+- Deferred: schedule fires with the app closed — device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/6
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
+skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`; Evaluator PASS 4.7.

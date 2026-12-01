@@ -4,9 +4,7 @@ import XCTest
 
 final class SharedModelTests: XCTestCase {
     func testScheduleCodableRoundTrip() throws {
-        let schedule = Schedule(start: DateComponents(hour: 9, minute: 0),
-                                end: DateComponents(hour: 17, minute: 30),
-                                isEnabled: true)
+        let schedule = Schedule(startMinutes: 9 * 60, endMinutes: 17 * 60 + 30, isEnabled: true)
         let data = try JSONEncoder().encode(schedule)
         XCTAssertEqual(try JSONDecoder().decode(Schedule.self, from: data), schedule)
     }

@@ -114,3 +114,12 @@ skipped), check-architecture clean; screens `.harness/evidence/F003/01..03.png`
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 64 tests 0 failures (4
 skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
 (`./scripts/render-evidence.sh`); Evaluator PASS 4.3.
+
+## 2026-12-01 — F005 Block now — IN REVIEW
+- Built: Shared BlockPlan + Blocking + BlockManager (shield apps/categories/web tokens, web
+  filter `.specific`, named `.focus` store), BlockNowViewModel (apply/clear, persist, refuse
+  empty, retarget on edits), BlockNowSection at top of Home; 14 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 78 tests 0 failures (5 skipped:
+  26.4 runtime + 4 opt-in renders), check-architecture clean. Screens `.harness/evidence/F005/01..03.png`
+  (`./scripts/render-evidence.sh`); Toggle switch = ImageRenderer placeholder.
+- Pending: Evaluator; device checklist (actual shielding).

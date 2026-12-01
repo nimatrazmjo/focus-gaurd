@@ -1,14 +1,22 @@
 import FamilyControls
 import SwiftUI
 
-/// Authorized home. Block now arrives in F005.
+/// Authorized home: Block now, app selection, web domains.
 struct HomeView: View {
     @ObservedObject var selection: SelectionViewModel
     @ObservedObject var webDomains: WebDomainsViewModel
+    @ObservedObject var blockNow: BlockNowViewModel
 
     var body: some View {
         NavigationStack {
             List {
+                BlockNowSection(
+                    isBlocking: blockNow.isBlocking,
+                    errorMessage: blockNow.errorMessage,
+                    onToggle: { on in
+                        blockNow.setBlocking(on, selection: selection.selection, webDomains: webDomains.domains)
+                    }
+                )
                 AppSelectionSection(
                     counts: selection.counts,
                     onChoose: selection.presentPicker,
@@ -26,9 +34,15 @@ struct HomeView: View {
                 )
             }
             .navigationTitle("FocusGuard")
+            .onChange(of: selection.selection) { _ in retarget() }
+            .onChange(of: webDomains.domains) { _ in retarget() }
             .familyActivityPicker(isPresented: $selection.isPickerPresented,
                                   selection: $selection.selection)
         }
+    }
+
+    private func retarget() {
+        blockNow.targetsChanged(selection: selection.selection, webDomains: webDomains.domains)
     }
 }
 

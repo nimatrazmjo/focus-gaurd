@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F003 — FamilyActivityPicker + persisted selection + counts
+**Feature**: F004 — web domains: defaults + add/remove, persisted
 **Phase**: 03 — Selection + Block now
 **Depends on**: F002
-**Status**: IN REVIEW
+**Status**: IN PROGRESS
 
 ## Exact next step
-Evaluator review of F003 PR; fix; mark COMPLETE; then F004 (web domains) on feat/F004.
+Sprint contract F004 → Shared/WebDomains (normalize/validate/defaults) + WebDomainsViewModel + section UI + tests.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

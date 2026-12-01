@@ -1,7 +1,7 @@
 # Phase 03 — Selection + Block now
 
 ## F003 — FamilyActivityPicker + persisted selection + counts
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F002
 
 ### Acceptance criteria
@@ -18,7 +18,7 @@
 `./scripts/verify.sh`; SelectionViewModelTests (non-empty via SelectionFixtures); screens `.harness/evidence/F003/01..03.png` (section rendered in a VStack; List wrapper on device).
 
 ## F004 — web domains (defaults + add/remove)
-**Status**: NOT STARTED
+**Status**: IN PROGRESS
 **Depends on**: F002
 
 ## F005 — Block now (apps + web)

@@ -74,9 +74,10 @@ Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 30 test
 skipped), check-architecture clean; screens `.harness/evidence/F002/01..05.png` (06-home removed in F003: the old HomeView it
 showed was replaced by a list); Evaluator PASS 4.0.
 
-## 2026-12-01 — F003 picker + persisted selection — IN REVIEW
+## 2026-12-01 — F003 picker + persisted selection — COMPLETE
 - Built: SelectionViewModel (persist on change, skip unchanged, corrupt → empty, clear, counts),
-  HomeView with AppSelectionSection + `familyActivityPicker`, wired in FocusGuardApp; 8 tests.
+  HomeView with AppSelectionSection + `familyActivityPicker`, wired in FocusGuardApp; 8 tests
+  (11 after round 2).
 - Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 38 tests 0 failures (2 skipped)
   [corrected from 39], check-architecture clean.
 - Evaluator round 1: REVISE 3.5 — counts unproven (swap mutants survived); false claim that
@@ -85,4 +86,13 @@ showed was replaced by a list); Evaluator PASS 4.0.
   after non-empty; swap mutant → 2 failures; static counts(for:) inlined; section renders
   `.harness/evidence/F003/01..03.png`. `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings),
   42 tests 0 failures (3 skipped: 26.4 runtime + 2 opt-in renders), check-architecture clean.
-- Pending: Evaluator round 2; device checklist (real picker + List wrapper).
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=3 (capped: no device
+  E2E), boundaries=5, modularity=5, evidence=4, simplicity=4 => avg 4.2. All mutants killed.
+  Follow-up fixed: render tests write only to their own `.harness/evidence/<FID>/` (script no
+  longer mixes F002/F003); regenerate with `./scripts/render-evidence.sh`.
+- Deferred: real picker + List wrapper on device (BLOCKERS device checklist).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/3
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 42 tests 0 failures (3
+skipped), check-architecture clean; screens `.harness/evidence/F003/01..03.png`
+(`./scripts/render-evidence.sh`); Evaluator PASS 4.2.

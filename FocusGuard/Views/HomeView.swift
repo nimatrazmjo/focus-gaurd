@@ -1,15 +1,51 @@
+import FamilyControls
 import SwiftUI
 
-/// Authorized landing screen. App/web selection + Block now arrive in Phase 03.
+/// Authorized home. Web domains + Block now arrive in F004/F005.
 struct HomeView: View {
+    @ObservedObject var selection: SelectionViewModel
+
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "checkmark.shield.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(.green)
-            Text("Screen Time access granted")
-                .font(.headline)
+        NavigationStack {
+            List {
+                AppSelectionSection(
+                    counts: selection.counts,
+                    onChoose: selection.presentPicker,
+                    onClear: selection.clear
+                )
+            }
+            .navigationTitle("FocusGuard")
+            .familyActivityPicker(isPresented: $selection.isPickerPresented,
+                                  selection: $selection.selection)
         }
-        .padding(24)
+    }
+}
+
+struct AppSelectionSection: View {
+    let counts: SelectionViewModel.Counts
+    let onChoose: () -> Void
+    let onClear: () -> Void
+
+    var body: some View {
+        Section {
+            if counts.isEmpty {
+                Label("Nothing selected yet. Choose Facebook and Instagram.", systemImage: "exclamationmark.circle")
+                    .foregroundStyle(.secondary)
+            } else {
+                LabeledContent("Apps", value: "\(counts.apps)")
+                LabeledContent("Categories", value: "\(counts.categories)")
+                if counts.webDomains > 0 {
+                    LabeledContent("Websites (from picker)", value: "\(counts.webDomains)")
+                }
+            }
+            Button(counts.isEmpty ? "Choose Apps" : "Change Selection", action: onChoose)
+            if !counts.isEmpty {
+                Button("Clear Selection", role: .destructive, action: onClear)
+            }
+        } header: {
+            Text("Apps to block")
+        } footer: {
+            Text("iOS only lets FocusGuard block apps you pick here. Search for Facebook and Instagram and select them.")
+        }
     }
 }

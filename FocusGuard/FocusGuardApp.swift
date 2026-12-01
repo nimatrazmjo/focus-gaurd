@@ -7,6 +7,7 @@ struct FocusGuardApp: App {
         client: SystemAuthorizationClient(),
         store: .shared
     )
+    @StateObject private var selection = SelectionViewModel(store: .shared)
 
     init() {
         Log.app.info("launch")
@@ -14,7 +15,7 @@ struct FocusGuardApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(auth: auth)
+            RootView(auth: auth, selection: selection)
         }
     }
 }

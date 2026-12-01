@@ -72,3 +72,10 @@ simulator tests (iPhone 17 Pro, iOS 26.2), check-architecture clean; Evaluator P
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 30 tests 0 failures (2
 skipped), check-architecture clean; screens `.harness/evidence/F002/01..06.png`; Evaluator PASS 4.0.
+
+## 2026-12-01 — F003 picker + persisted selection — IN REVIEW
+- Built: SelectionViewModel (persist on change, skip unchanged, corrupt → empty, clear, counts),
+  HomeView with AppSelectionSection + `familyActivityPicker`, wired in FocusGuardApp; 8 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 39 tests 0 failures (2 skipped),
+  check-architecture clean. F002 06-home.png removed (HomeView is now list-based, not renderable).
+- Pending: Evaluator; device checklist (non-empty picks).

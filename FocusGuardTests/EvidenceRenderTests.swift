@@ -2,7 +2,10 @@ import FamilyControls
 import SwiftUI
 import XCTest
 
-/// Renders each onboarding state to PNG for `.harness/evidence/`. Opt-in (writes into the repo):
+/// Renders each onboarding state to PNG. Only plain SwiftUI renders: ImageRenderer draws
+/// UIKit-backed views (List, NavigationStack, ProgressView) as placeholders, and this host-less
+/// bundle has no window scene for snapshots — those screens go on the device checklist.
+/// Output goes to `.harness/evidence/`. Opt-in (writes into the repo):
 /// `./scripts/render-evidence.sh`. Skipped during the normal verify.
 @MainActor
 final class EvidenceRenderTests: XCTestCase {
@@ -34,7 +37,6 @@ final class EvidenceRenderTests: XCTestCase {
         try render("03-onboarding-revoked", OnboardingView(isRevoked: true, isRequesting: false, errorMessage: nil, onContinue: {}))
         try render("04-denied", AccessDeniedView(isRevoked: false, isRequesting: false, errorMessage: nil, onRetry: {}))
         try render("05-denied-revoked", AccessDeniedView(isRevoked: true, isRequesting: false, errorMessage: nil, onRetry: {}))
-        try render("06-home", HomeView())
     }
 }
 

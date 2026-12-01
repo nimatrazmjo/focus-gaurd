@@ -3,6 +3,7 @@ import SwiftUI
 /// Routes by authorization state. Re-checks on foreground so a revoke in Settings is caught.
 struct RootView: View {
     @ObservedObject var auth: AuthorizationViewModel
+    @ObservedObject var selection: SelectionViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var wasBackgrounded = false
 
@@ -12,7 +13,7 @@ struct RootView: View {
             case .checking:
                 ProgressView()
             case .approved:
-                HomeView()
+                HomeView(selection: selection)
             case .notDetermined:
                 OnboardingView(
                     isRevoked: auth.isRevoked,

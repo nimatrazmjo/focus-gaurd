@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F002 — onboarding + `.individual` authorization (denied/revoked)
-**Phase**: 02 — Authorization + onboarding
-**Depends on**: F001
-**Status**: IN REVIEW
+**Feature**: F004 — web domains: defaults + add/remove, persisted
+**Phase**: 03 — Selection + Block now
+**Depends on**: F002
+**Status**: IN PROGRESS
 
 ## Exact next step
-Open PR for feat/F002 (base feat/F001), run Evaluator, fix, mark COMPLETE, then F003/F004 (Phase 03).
+Sprint contract F004 → Shared/WebDomains (normalize/validate/defaults) + WebDomainsViewModel + section UI + tests.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

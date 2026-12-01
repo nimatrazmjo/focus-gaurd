@@ -10,7 +10,7 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F003 — FamilyActivityPicker + selection
+- Feature: F004 — web domains
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
@@ -20,13 +20,14 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 - Last Maker change: none
 - Last Checker verdict: none
 - Standing defects: none
-- Next action: sprint contract for F003
+- Next action: sprint contract for F004
 
 ## History
 ```
 (feature id | rounds used | final verdict | date)
 F001 | 2 | PASS 4.5 | 2026-11-30
 F002 | 3 | PASS 4.0 | 2026-12-01
+F003 | 2 | PASS 4.2 | 2026-12-01
 ```
 
 ## Escalations

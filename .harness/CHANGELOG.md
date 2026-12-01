@@ -159,3 +159,10 @@ skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`;
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
 skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`; Evaluator PASS 4.7.
+
+## 2026-12-01 — F007 custom shield configuration — IN REVIEW
+- Built: Shared ShieldContent (title naming app/site with fallbacks, trim, 40-char truncation,
+  subtitle, Close, icon), ShieldConfigurationExtension overriding all 4 data-source methods; 6 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 119 tests 0 failures (6 skipped),
+  check-architecture clean. No screenshot: system-rendered shield → device checklist.
+- Pending: Evaluator; device checklist.

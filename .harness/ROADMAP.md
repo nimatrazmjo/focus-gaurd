@@ -44,7 +44,7 @@ these tags + `LANES.md`.
 - [x] **F006** — daily schedule UI + `DeviceActivityCenter.startMonitoring`; monitor ext applies at intervalDidStart, clears at intervalDidEnd — `deps: F005` · `par: solo` — `COMPLETE`
 
 ## Phase 05 — Shield extensions
-- [ ] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `IN PROGRESS`
+- [ ] **F007** — ShieldConfigurationExtension: custom title/subtitle/icon/button — `deps: F005` · `par: C` — `IN REVIEW`
 - [ ] **F008** — ShieldActionExtension: primary → `.close` — `deps: F005` · `par: C` — `NOT STARTED`
 
 ## Phase 06 — Status, edge cases, docs

@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: none (all 11 COMPLETE)
-**Phase**: — 
-**Depends on**: —
-**Status**: —
+**Feature**: F012 — commitment lock
+**Phase**: 07 — `phases/PHASE-07-COMMITMENT-LOCK.md`
+**Depends on**: F010 (merged)
+**Status**: IN PROGRESS
 
 ## Exact next step
-Human: set DEVELOPMENT_TEAM, run the BLOCKERS device checklist (requirement "done when"). (All PRs merged to main 2026-12-01.) Agent: fix any device findings as new features.
+Evaluator pass on feat/F012 (code + tests in, verify green, installed on device) → fix findings → PR → user device check.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

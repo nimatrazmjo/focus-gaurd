@@ -3,15 +3,15 @@
 > Read this first, every session. Rewrite it for a cold reader before you stop.
 
 ## Where we are
-- **Phase**: all phases COMPLETE on simulator evidence (01–06)
-- **Active feature(s)**: none — device checklist pending (all merged to main)
-- **Overall progress**: 11 / 11 features COMPLETE (100%)
+- **Phase**: 07 — Commitment lock (01–06 COMPLETE)
+- **Active feature(s)**: F012 — commitment lock (IN PROGRESS, branch feat/F012)
+- **Overall progress**: 11 / 12 features COMPLETE (92%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)
 | Lane | Feature | Status | Owned modules | Runtime | Queue |
 |---|---|---|---|---|---|
-| single | — | — | — | claude | — | claude | — |
+| single | F012 | IN PROGRESS | Shared, ViewModels, Views | claude | — |
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified

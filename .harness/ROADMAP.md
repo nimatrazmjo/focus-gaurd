@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 10 / 11 COMPLETE (91%)
+**Progress**: 11 / 11 COMPLETE (100%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -50,7 +50,7 @@ these tags + `LANES.md`.
 ## Phase 06 — Status, edge cases, docs
 - [x] **F009** — status screen: auth state, active block, next window — `deps: F006` · `par: D` — `COMPLETE`
 - [x] **F010** — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules (incl. Block now OFF inside a schedule window clears the schedule's shields; status must match live shields) — `deps: F006, F009` · `par: solo` — `COMPLETE`
-- [ ] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `IN PROGRESS`
+- [x] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `COMPLETE`
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)
 MAX_LANES=1 → build order: F001 → F002 → {F003, F004} → F005 → F006 → {F007, F008} → F009 → F010 → F011.

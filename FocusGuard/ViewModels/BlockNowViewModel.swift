@@ -34,9 +34,10 @@ final class BlockNowViewModel: ObservableObject {
     }
 
     /// Whether Block now is on at `date` (a lock that has ended counts as off, before the
-    /// stored flag is refreshed).
+    /// stored flag is refreshed). Re-reads the stored flag: the monitor extension turns an ended
+    /// lock off (flag false, end removed) while the app is open, leaving `isBlocking` stale (#16).
     func isActive(at date: Date) -> Bool {
-        guard isBlocking else { return false }
+        guard isBlocking, store.read(Bool.self, for: .manualBlockActive) == true else { return false }
         guard let end = store.read(Date.self, for: .manualBlockUntil) else { return true }
         return date < end
     }

@@ -259,6 +259,17 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertEqual(scheduler.calls.last, .stop([.lockEnd]))
     }
 
+    /// #16: the monitor ends the lock while the app is open (flag off, end removed).
+    func testLockEndedByMonitorWhileOpenShowsOff() throws {
+        let vm = makeVM()
+        vm.start(days: 1, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        clock = clock.addingTimeInterval(86_400)
+        ScheduledBlockHandler(store: store, blocker: FakeBlocker())
+            .intervalDidStart(.lockEnd, now: clock, calendar: ScheduleTests.utc)
+        XCTAssertTrue(vm.isBlocking, "cached until the next refresh")
+        XCTAssertFalse(vm.isActive(at: clock), "toggle must not flip back on")
+    }
+
     func testRefreshMidLockReRegistersLockEnd() throws {
         makeVM().start(days: 2, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
         let relaunched = makeVM()

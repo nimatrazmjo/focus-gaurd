@@ -18,6 +18,12 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-01 — integration: F001–F011 merged to main
+Branch/commit: main @ 7a32793   PRs: #1–#12
+Evidence:
+  - stacked merges (#4–#9) had landed in intermediate branches, not main; retargeted #11, #12 to main and merged → `git rev-list origin/main..origin/feat/F011` = 0
+  - full suite on integrated main: ./scripts/verify.sh -> 151 tests, 8 skipped, 0 failures; device build ok; check-architecture clean
+
 ## 2026-11-30 — F001 project foundation — COMPLETE
 - Built: XcodeGen project.yml (app + 3 extensions embedded + host-less FocusGuardTests),
   entitlements declared in project.yml (family-controls + App Group) and generated to 4 files,

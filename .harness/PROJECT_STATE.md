@@ -4,7 +4,7 @@
 
 ## Where we are
 - **Phase**: all phases COMPLETE on simulator evidence (01–06)
-- **Active feature(s)**: none — device checklist + merge pending
+- **Active feature(s)**: none — device checklist pending (all merged to main)
 - **Overall progress**: 11 / 11 features COMPLETE (100%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
@@ -19,7 +19,7 @@
 - **init**: n/a (scripts/init.sh not yet implemented; verify.sh covers build + boundaries)
 - **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 151 sim tests (8 skipped: 2 × iOS 26.4-only, 6 opt-in renders), entitlements ok, check-architecture clean
 - **E2E**: F002 device E2E pending — BLOCKED on DEVELOPMENT_TEAM; simulator-rendered screens in `.harness/evidence/F002/`
-- **Git**: branch `feat/F011` (stacked F001→…→F011; PRs #1–#9, #11, #12 unmerged)
+- **Git**: main @ 7a32793 (all PRs #1–#12 merged; verify green on main: 151 tests, 0 fail, arch clean)
 
 ## Next step
 See CURRENT_TASK.md.

@@ -247,3 +247,13 @@ skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluat
 
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 151 tests 0 failures (8
 skipped), check-architecture clean; Evaluator PASS 4.3.
+
+## 2026-12-01 — F011 README — IN REVIEW
+- Built: README.md — features + rules + MVP limits, build from source (XcodeGen, Team ID),
+  Apple developer setup (4 App IDs, Family Controls + App Groups each, own-ID rename steps),
+  Family Controls distribution entitlement request (one per bundle ID), device test steps for
+  the "done when" + edge cases (full list → BLOCKERS), dev workflow + layout.
+- Facts cross-checked against project.yml, entitlements, scripts, Log.swift, view strings
+  (fixed: onboarding button text, log subsystem literal).
+- Verify: `./scripts/verify.sh` exit 0 — 151 tests 0 failures (8 skipped); check-entitlements ok.
+- Pending: Evaluator.

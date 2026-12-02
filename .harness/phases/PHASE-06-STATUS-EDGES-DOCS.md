@@ -37,17 +37,17 @@ real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-io
 `./scripts/verify.sh`; ScheduledBlockHandlerTests, BlockNowViewModelTests, ScheduleViewModelTests.
 
 ## F011 — README
-**Status**: IN PROGRESS
+**Status**: IN REVIEW
 **Depends on**: F010
 
 ### Acceptance criteria
-- [ ] `README.md` at repo root: what FocusGuard does + MVP scope/limits (one daily schedule, typed domains show Safari's Restricted page, no unlock, Chrome manual).
-- [ ] Build from source: XcodeGen install, `xcodegen generate`, set `DEVELOPMENT_TEAM` in `project.yml`, open + run on a physical iPhone (Screen Time APIs don't work in the simulator).
-- [ ] Apple developer steps: 4 App IDs (`com.nimat.focusguard`, `.monitor`, `.shieldconfig`, `.shieldaction`), Family Controls + App Groups (`group.com.nimat.focusguard`) on each, and how to change the bundle root / group for a different team.
-- [ ] Family Controls **distribution** entitlement request: required for TestFlight/App Store, requested per bundle ID (app + each extension), development entitlement is enough for device testing meanwhile.
-- [ ] Device test steps covering the requirement's "done when" (FB/IG shielded with custom shield; facebook.com/instagram.com blocked in Safari, Chrome manual; schedule applies/clears with app closed) + the edge cases; points to BLOCKERS checklist for the full list.
-- [ ] Developer workflow: `./scripts/verify.sh`, `./scripts/render-evidence.sh`, architecture/layer rules, `.harness/`.
-- [ ] Every command/path/ID in the README is checked against the repo (project.yml, scripts, entitlements).
+- [x] `README.md` at repo root: what FocusGuard does + MVP scope/limits (one daily schedule, typed domains show Safari's Restricted page, no unlock, Chrome manual).
+- [x] Build from source: XcodeGen install, `xcodegen generate`, set `DEVELOPMENT_TEAM` in `project.yml`, open + run on a physical iPhone (Screen Time APIs don't work in the simulator).
+- [x] Apple developer steps: 4 App IDs (`com.nimat.focusguard`, `.monitor`, `.shieldconfig`, `.shieldaction`), Family Controls + App Groups (`group.com.nimat.focusguard`) on each, and how to change the bundle root / group for a different team.
+- [x] Family Controls **distribution** entitlement request: required for TestFlight/App Store, requested per bundle ID (app + each extension), development entitlement is enough for device testing meanwhile.
+- [x] Device test steps covering the requirement's "done when" (FB/IG shielded with custom shield; facebook.com/instagram.com blocked in Safari, Chrome manual; schedule applies/clears with app closed) + the edge cases; points to BLOCKERS checklist for the full list.
+- [x] Developer workflow: `./scripts/verify.sh`, `./scripts/render-evidence.sh`, architecture/layer rules, `.harness/`.
+- [x] Every command/path/ID in the README is checked against the repo (project.yml, scripts, entitlements).
 
 ### Evidence expected
 Evaluator cross-checks README facts against project.yml / scripts / entitlements; `./scripts/verify.sh` green (no code change).

@@ -4,14 +4,14 @@
 
 ## Where we are
 - **Phase**: Phase 06 — Status, edge cases, docs (Phase 05 COMPLETE)
-- **Active feature(s)**: F011 — README (IN PROGRESS)
+- **Active feature(s)**: F011 — README (IN REVIEW)
 - **Overall progress**: 10 / 11 features COMPLETE (91%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)
 | Lane | Feature | Status | Owned modules | Runtime | Queue |
 |---|---|---|---|---|---|
-| single | F011 | IN PROGRESS | README.md, .harness | claude | — |
+| single | F011 | IN REVIEW | README.md, .harness | claude | — |
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified

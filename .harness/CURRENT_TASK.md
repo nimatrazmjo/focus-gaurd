@@ -7,10 +7,10 @@
 **Feature**: F011 — README: Apple developer/portal steps, distribution entitlement request, device test script
 **Phase**: 06 — Status, edge cases, docs
 **Depends on**: F010
-**Status**: IN PROGRESS
+**Status**: IN REVIEW
 
 ## Exact next step
-Write F011 acceptance + sprint-F011 BEFORE the README; then write README from BLOCKERS device checklist; PR; evaluator.
+Evaluator review of F011 PR; fix; mark COMPLETE (closes Phase 06 on simulator evidence); device checklist remains (BLOCKERS).
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

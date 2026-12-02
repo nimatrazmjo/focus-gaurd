@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F011 — README: Apple developer/portal steps, distribution entitlement request, device test script
-**Phase**: 06 — Status, edge cases, docs
-**Depends on**: F010
-**Status**: IN REVIEW
+**Feature**: none (all 11 COMPLETE)
+**Phase**: — 
+**Depends on**: —
+**Status**: —
 
 ## Exact next step
-Evaluator review of F011 PR; fix; mark COMPLETE (closes Phase 06 on simulator evidence); device checklist remains (BLOCKERS).
+Human: set DEVELOPMENT_TEAM, run the BLOCKERS device checklist (requirement "done when"), decide merge of the stacked PRs (#1–#9, #11, #12). Agent: fix any device findings as new features.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

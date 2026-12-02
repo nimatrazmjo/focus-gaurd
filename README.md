@@ -115,7 +115,7 @@ Install with Xcode (Run). Then:
      reopening still shows the shield.
    - In Safari open facebook.com, instagram.com and m.facebook.com → Safari's Restricted page.
      Check Chrome by hand.
-   - Turn Block now off → everything opens again.
+   - Turn Block now off (outside a schedule window) → everything opens again.
 4. **Schedule** (requirement "done when" #3): turn Daily schedule on, set a window starting in
    ~2 minutes and lasting ≥15 minutes, tap **Save Schedule**, then **force-quit FocusGuard**. At the start time
    the apps are shielded; at the end they open again. Status flips within a minute if the app is open.

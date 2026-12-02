@@ -37,7 +37,7 @@ real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-io
 `./scripts/verify.sh`; ScheduledBlockHandlerTests, BlockNowViewModelTests, ScheduleViewModelTests.
 
 ## F011 — README
-**Status**: IN REVIEW
+**Status**: COMPLETE
 **Depends on**: F010
 
 ### Acceptance criteria
@@ -53,4 +53,5 @@ real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-io
 Evaluator cross-checks README facts against project.yml / scripts / entitlements; `./scripts/verify.sh` green (no code change).
 
 ## Phase completion criteria
+**Phase status**: COMPLETE on simulator evidence (2026-12-01); device checklist pending (BLOCKERS).
 F009–F011 COMPLETE with evidence; requirement "Done when" device checklist (BLOCKERS) run when a device is available.

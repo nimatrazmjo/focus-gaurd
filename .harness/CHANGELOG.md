@@ -248,7 +248,7 @@ skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluat
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 151 tests 0 failures (8
 skipped), check-architecture clean; Evaluator PASS 4.3.
 
-## 2026-12-01 — F011 README — IN REVIEW
+## 2026-12-01 — F011 README — COMPLETE
 - Built: README.md — features + rules + MVP limits, build from source (XcodeGen, Team ID),
   Apple developer setup (4 App IDs, Family Controls + App Groups each, own-ID rename steps),
   Family Controls distribution entitlement request (one per bundle ID), device test steps for
@@ -264,4 +264,12 @@ skipped), check-architecture clean; Evaluator PASS 4.3.
 - Fixed all 4 + follow-ups (distribution capability/profile step, Console Info messages, exact
   "Save Schedule"/"Websites to block"/"Clear Selection", 5th test target, shield name fallback,
   both revoke screens); every new string re-grepped in FocusGuard/Views.
-- Pending: Evaluator round 2.
+- Evaluator round 2 (separate agent): PASS — acceptance=5, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.7. Follow-up applied: "(outside a schedule
+  window)" on the Block now OFF step. Deferred: rewrap long README lines.
+- Phase 06 COMPLETE on simulator evidence. All 11 features COMPLETE. Requirement "done when"
+  still needs the device checklist (BLOCKERS) once DEVELOPMENT_TEAM is set.
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/12
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 151 tests 0 failures (8
+skipped), check-architecture clean; README facts cross-checked by Evaluator; PASS 4.7.

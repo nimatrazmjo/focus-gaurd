@@ -7,10 +7,11 @@ struct FocusGuardApp: App {
         client: SystemAuthorizationClient(),
         store: .shared
     )
-    @StateObject private var selection = SelectionViewModel(store: .shared)
-    @StateObject private var webDomains = WebDomainsViewModel(store: .shared)
+    @StateObject private var selection = SelectionViewModel(store: .shared, lockedUntil: Self.lockedUntil)
+    @StateObject private var webDomains = WebDomainsViewModel(store: .shared, lockedUntil: Self.lockedUntil)
     @StateObject private var blockNow = BlockNowViewModel(
         shields: ScheduledBlockHandler(store: .shared, blocker: BlockManager()),
+        scheduler: SystemActivityScheduler(),
         store: .shared
     )
     @StateObject private var schedule = ScheduleViewModel(
@@ -18,6 +19,12 @@ struct FocusGuardApp: App {
         shields: ScheduledBlockHandler(store: .shared, blocker: BlockManager()),
         store: .shared
     )
+
+    /// Block now lock or schedule window: while either runs, nothing may be removed.
+    private static func lockedUntil() -> Date? {
+        ScheduledBlockHandler(store: .shared, blocker: BlockManager())
+            .lockedUntil(now: Date(), calendar: .autoupdatingCurrent)
+    }
 
     init() {
         Log.app.info("launch")

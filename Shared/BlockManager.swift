@@ -39,6 +39,10 @@ struct BlockManager: Blocking {
         store.webContent.blockedByFilter = plan.filteredDomains.isEmpty
             ? nil
             : .specific(Set(plan.filteredDomains.map { WebDomain(domain: $0) }))
+        // Escape hatches while blocking: deleting FocusGuard would drop the shields, and moving
+        // the clock forward would end a lock early. clearAllSettings() lifts both.
+        store.application.denyAppRemoval = true
+        store.dateAndTime.requireAutomaticDateAndTime = true
         Log.block.info("applied apps=\(plan.applications.count) categories=\(plan.categories.count) webTokens=\(plan.webDomainTokens.count) domains=\(plan.filteredDomains.count)")
     }
 

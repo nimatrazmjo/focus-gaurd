@@ -6,6 +6,7 @@ struct WebDomainsSection: View {
     let errorMessage: String?
     let canAdd: Bool
     let isDefaultList: Bool
+    var isLocked = false
     let onAdd: () -> Void
     let onDelete: (IndexSet) -> Void
     let onReset: () -> Void
@@ -20,6 +21,7 @@ struct WebDomainsSection: View {
                 Label(domain, systemImage: "globe")
             }
             .onDelete(perform: onDelete)
+            .deleteDisabled(isLocked)
             HStack {
                 TextField("Add website, e.g. tiktok.com", text: $draft)
                     .textInputAutocapitalization(.never)
@@ -41,7 +43,9 @@ struct WebDomainsSection: View {
         } header: {
             Text("Websites to block")
         } footer: {
-            Text("Blocked in Safari and other browsers. Swipe left to remove.")
+            Text(isLocked
+                 ? "Blocked in Safari and other browsers. Websites can't be removed while blocking is locked."
+                 : "Blocked in Safari and other browsers. Swipe left to remove.")
         }
     }
 }

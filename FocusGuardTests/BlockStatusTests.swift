@@ -78,7 +78,7 @@ final class BlockStatusTests: XCTestCase {
 
     func testManualOutsideWindow() {
         let s = status(manual: true, nineToFive, 20)
-        XCTAssertEqual(s.active, .manual)
+        XCTAssertEqual(s.active, .manual(until: nil))
         XCTAssertTrue(s.isBlocking)
         XCTAssertEqual(s.activeText, "Blocking now (Block now is on)")
         XCTAssertEqual(s.nextWindow?.day, .tomorrow)
@@ -86,12 +86,21 @@ final class BlockStatusTests: XCTestCase {
 
     func testManualWinsInsideWindow() {
         // Block now keeps shields past the window's end, so "until <end>" would be wrong.
-        XCTAssertEqual(status(manual: true, nineToFive, 12).active, .manual)
+        XCTAssertEqual(status(manual: true, nineToFive, 12).active, .manual(until: nil))
     }
 
     func testManualWithoutSchedule() {
         let s = status(manual: true, .default, 12)
-        XCTAssertEqual(s.active, .manual)
+        XCTAssertEqual(s.active, .manual(until: nil))
         XCTAssertEqual(s.nextWindowText, "No schedule")
+    }
+
+    func testLockedManualShowsEnd() {
+        let end = ScheduleTests.at(12, 0).addingTimeInterval(86_400)
+        let s = BlockStatus(manualBlock: true, manualUntil: end, hasTargets: true, schedule: .default,
+                            now: ScheduleTests.at(12, 0), calendar: ScheduleTests.utc)
+        XCTAssertEqual(s.active, .manual(until: end))
+        XCTAssertTrue(s.isBlocking)
+        XCTAssertEqual(s.activeText, "Blocking now until \(BlockNowViewModel.dateText(end, calendar: ScheduleTests.utc)) (locked)")
     }
 }

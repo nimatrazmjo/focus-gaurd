@@ -1,0 +1,30 @@
+import DeviceActivity
+import Foundation
+
+/// Block-now commitment lock: how long, when it ends, and the daily monitor that ends it.
+enum BlockLock {
+    static let dayRange = 1...365
+    /// DeviceActivity's shortest allowed interval.
+    static let endIntervalMinutes = 15
+
+    /// End of a lock started at `now`, on a whole minute so the `.lockEnd` boundary (which fires
+    /// on whole minutes) is never a few seconds early. Nil when `days` is out of range.
+    static func end(days: Int, from now: Date, calendar: Calendar) -> Date? {
+        guard dayRange.contains(days),
+              let minute = calendar.dateInterval(of: .minute, for: now)?.start else { return nil }
+        return calendar.date(byAdding: .day, value: days, to: minute)
+    }
+
+    /// Daily interval starting at the end's time of day. A single interval can't span a year,
+    /// so it repeats daily; each boundary re-checks the stored end (expired → Block now off).
+    static func endSchedule(for end: Date, calendar: Calendar) -> DeviceActivitySchedule {
+        let parts = calendar.dateComponents([.hour, .minute], from: end)
+        let start = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        let stop = (start + endIntervalMinutes) % Schedule.minutesPerDay
+        return DeviceActivitySchedule(
+            intervalStart: DateComponents(hour: start / 60, minute: start % 60),
+            intervalEnd: DateComponents(hour: stop / 60, minute: stop % 60),
+            repeats: true
+        )
+    }
+}

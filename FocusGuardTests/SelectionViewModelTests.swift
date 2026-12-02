@@ -93,4 +93,33 @@ final class SelectionViewModelTests: XCTestCase {
         XCTAssertFalse(SelectionViewModel.Counts(categories: 1).isEmpty)
         XCTAssertFalse(SelectionViewModel.Counts(webDomains: 1).isEmpty)
     }
+
+    // MARK: - F012 lock
+
+    func testLockedRefusesRemovalButAllowsAdding() throws {
+        let one = try SelectionFixtures.selection(apps: 1)
+        let two = try SelectionFixtures.selection(apps: 2)   // same first token + one more
+        var locked: Date? = nil
+        let vm = SelectionViewModel(store: store, lockedUntil: { locked })
+        vm.update(one)
+        locked = ScheduleTests.at(18, 0)
+        vm.update(two)
+        XCTAssertEqual(vm.selection, two, "adding is allowed")
+        XCTAssertNil(vm.errorMessage)
+        vm.update(one)
+        XCTAssertEqual(vm.selection, two, "removal refused")
+        XCTAssertNotNil(vm.errorMessage)
+        vm.clear()
+        XCTAssertEqual(vm.selection, two, "clear refused")
+        XCTAssertEqual(store.read(FamilyActivitySelection.self, for: .selection), two)
+        XCTAssertTrue(vm.isLocked)
+    }
+
+    func testUnlockedAllowsRemoval() throws {
+        let vm = SelectionViewModel(store: store, lockedUntil: { nil })
+        vm.update(try SelectionFixtures.selection(apps: 2))
+        vm.clear()
+        XCTAssertTrue(vm.counts.isEmpty)
+        XCTAssertFalse(vm.isLocked)
+    }
 }

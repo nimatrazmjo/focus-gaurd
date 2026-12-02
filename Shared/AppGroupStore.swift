@@ -10,6 +10,8 @@ final class AppGroupStore {
         case webDomains
         case schedule
         case manualBlockActive
+        /// End of the Block now lock (Date); absent = Block now started before locks existed.
+        case manualBlockUntil
         case hadAuthorization
     }
 

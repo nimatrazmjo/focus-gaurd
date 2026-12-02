@@ -10,17 +10,17 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F010 — edge cases
+- Feature: F011 — README
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: 2
+- Round: 0
 - consecutivePasses: 0
-- Last Maker change: removed auth gate + accessLost; resume always reconciles; survivor test
-- Last Checker verdict: REVISE 3.8 (round 1)
+- Last Maker change: none
+- Last Checker verdict: none
 - Standing defects: none
-- Next action: Evaluator round 2
+- Next action: plan F011
 
 ## History
 ```
@@ -34,6 +34,7 @@ F006 | 2 | PASS 4.7 | 2026-12-01
 F007 | 1 | PASS 4.5 | 2026-12-01
 F008 | 1 | PASS 4.5 | 2026-12-01
 F009 | 2 | PASS 4.7 | 2026-12-01
+F010 | 2 | PASS 4.3 | 2026-12-01
 ```
 
 ## Escalations

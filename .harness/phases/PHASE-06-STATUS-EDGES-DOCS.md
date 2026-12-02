@@ -19,7 +19,7 @@
 real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-ios17.2.png`.
 
 ## F010 — edge cases
-**Status**: IN REVIEW
+**Status**: COMPLETE (device checks deferred — BLOCKERS)
 **Depends on**: F006, F009
 
 ### Acceptance criteria
@@ -37,7 +37,7 @@ real Home layout in the simulator → `06-home-sim-ios26.2.png`, `07-home-sim-io
 `./scripts/verify.sh`; ScheduledBlockHandlerTests, BlockNowViewModelTests, ScheduleViewModelTests.
 
 ## F011 — README
-**Status**: NOT STARTED
+**Status**: IN PROGRESS
 **Depends on**: F010
 
 ## Phase completion criteria

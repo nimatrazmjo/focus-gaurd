@@ -11,8 +11,8 @@ ScheduleViewModel, RootView, DeviceActivityMonitorExtension; tests.
 - reconcile rule → ScheduledBlockHandlerTests (manual × window × empty plan matrix).
 - Overlap (Block now OFF in window, window end with Block now ON) → BlockNowViewModelTests, ScheduledBlockHandlerTests.
 - Empty selection / mid-window target edits → BlockNowViewModelTests.targetsChanged.
-- Revoke → BlockNowViewModelTests.accessLost; re-approval → ScheduleViewModelTests.resume.
-- Monitor unauthorized → ScheduledBlockHandlerTests (injected isAuthorized).
+- Revoke → no state change (RootView only resumes on .approved; routing untested, device check); re-approval → ScheduleViewModelTests.resume (enabled, disabled + Block now, failure, error cleared).
+- Monitor never gated on auth (round 2) → ScheduledBlockHandlerTests run without any auth seam; extension logs status.
 - Status consistency → BlockStatus inputs = the same rule (BlockStatusTests unchanged + reasoning in CHANGELOG).
 
 ## 2. Edge cases
@@ -24,8 +24,8 @@ disabled. N/A: input validation (no new input), network, persistence format (no 
 Device-only for revoke / monitor (BLOCKERS). Simulator: unit tests.
 
 ## 4. Plan
-reconcile in Shared → monitor uses it (+ auth gate) → Block now / targets / save use it →
-accessLost + resume wired from RootView on auth state → tests → tracking.
+reconcile in Shared → monitor uses it → Block now / targets / save use it → resume wired from
+RootView on .approved → tests → tracking. (Round 2 removed the auth gate and accessLost.)
 
 ## 5. Out of scope
 Multiple schedules, per-weekday schedules, re-enabling Block now automatically after re-approval.

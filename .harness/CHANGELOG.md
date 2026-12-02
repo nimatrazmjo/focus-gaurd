@@ -219,7 +219,7 @@ skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evalua
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8
 skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluator PASS 4.7.
 
-## 2026-12-01 — F010 edge cases — IN REVIEW
+## 2026-12-01 — F010 edge cases — COMPLETE
 - Built: one shield rule `ScheduledBlockHandler.reconcile` (Block now ON or saved window active,
   AND non-empty plan → apply; else clear; skipped with a fault log when Screen Time isn't
   approved). Used by monitor start/end, Block now, target edits, schedule save, and new
@@ -239,4 +239,11 @@ skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluat
   no state, re-approval `resume()` re-applies; resume always reconciles and clears a stale error;
   test for the targetsChanged survivor; acceptance + DECISIONS revised.
 - Verify: 151 tests 0 failures (8 skipped), 0 warnings, check-architecture clean.
-- Pending: Evaluator round 2.
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=4 => avg 4.3. 11/11 mutants killed (incl. round-1 survivor).
+- Follow-ups fixed: sprint §1/§4 updated; stray blank line. Deferred: RootView routing test,
+  handler rename, re-grant while backgrounded (BLOCKERS), resume flicker (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/11
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 151 tests 0 failures (8
+skipped), check-architecture clean; Evaluator PASS 4.3.

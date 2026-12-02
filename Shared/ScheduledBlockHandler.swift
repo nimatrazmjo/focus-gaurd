@@ -54,5 +54,4 @@ struct ScheduledBlockHandler {
         let selection = store.read(FamilyActivitySelection.self, for: .selection) ?? FamilyActivitySelection()
         return BlockPlan(selection: selection, webDomains: WebDomainList.load(from: store))
     }
-
 }

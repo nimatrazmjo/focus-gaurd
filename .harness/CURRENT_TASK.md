@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F010 — edge cases: empty selection, auth revoked mid-schedule, overlapping schedules
+**Feature**: F011 — README: Apple developer/portal steps, distribution entitlement request, device test script
 **Phase**: 06 — Status, edge cases, docs
-**Depends on**: F006, F009
-**Status**: IN REVIEW
+**Depends on**: F010
+**Status**: IN PROGRESS
 
 ## Exact next step
-Evaluator review of F010 PR; fix; mark COMPLETE; then F011 README.
+Write F011 acceptance + sprint-F011 BEFORE the README; then write README from BLOCKERS device checklist; PR; evaluator.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

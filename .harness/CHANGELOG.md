@@ -96,3 +96,154 @@ showed was replaced by a list); Evaluator PASS 4.0.
 Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 42 tests 0 failures (3
 skipped), check-architecture clean; screens `.harness/evidence/F003/01..03.png`
 (`./scripts/render-evidence.sh`); Evaluator PASS 4.2.
+
+## 2026-12-01 — F004 web domains — COMPLETE
+- Built: Shared/WebDomainList (defaults, normalize, validate, 50 cap, load/save), WebDomainsViewModel
+  (add/remove/reset, errors), WebDomainsSection on home, composition-root wiring; 18 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 60 tests 0 failures (4 skipped:
+  26.4 runtime + 3 opt-in renders), check-architecture clean. Screens `.harness/evidence/F004/01..04.png`
+  (`./scripts/render-evidence.sh`); the TextField renders as an ImageRenderer placeholder — field on device.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=3 (capped: no device
+  E2E), boundaries=5, modularity=5, evidence=4, simplicity=5 => avg 4.3. 23 mutants, 19 killed.
+- Follow-ups fixed: tests for the 4 survivors (trailing "..", 254-char host with valid labels,
+  underscore, distinct/literal messages) → all 4 now killed; canAdd trims newlines and Return on an
+  empty field is a no-op; load re-applies normalize/dedupe/≤50 to the stored list; tracking synced.
+- Deferred: keyboard/swipe/TextField on device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/4
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 64 tests 0 failures (4
+skipped), check-architecture clean; screens `.harness/evidence/F004/01..04.png`
+(`./scripts/render-evidence.sh`); Evaluator PASS 4.3.
+
+## 2026-12-01 — F005 Block now — COMPLETE
+- Built: Shared BlockPlan + Blocking + BlockManager (shield apps/categories/web tokens, web
+  filter `.specific`, named `.focus` store), BlockNowViewModel (apply/clear, persist, refuse
+  empty, retarget on edits), BlockNowSection at top of Home; 14 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 78 tests 0 failures (5 skipped:
+  26.4 runtime + 4 opt-in renders), check-architecture clean. Screens `.harness/evidence/F005/01..03.png`
+  (`./scripts/render-evidence.sh`); Toggle switch = ImageRenderer placeholder.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=4, evidence=4, simplicity=4 => avg 4.2. 18/18 valid mutants killed; BlockManager
+  writes checked against the iPhoneOS 27.2 ManagedSettings swiftinterface.
+- Follow-ups fixed: BlockPlan fields `let` (no dead defaults); editing targets clears the
+  refusal message (+1 test); device risks added to BLOCKERS (token cap, filter vs shield,
+  Private Browsing, edit-while-on); tracking synced.
+- Deferred: actual shielding on device (BLOCKERS) — the core "done when".
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/5
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 79 tests 0 failures (5
+skipped), check-architecture clean; screens `.harness/evidence/F005/01..03.png`; Evaluator PASS 4.2.
+
+## 2026-12-01 — F006 daily schedule + monitor extension — COMPLETE
+- Built: Shared Schedule (minutes, overnight, validation, DeviceActivitySchedule, contains),
+  Shared ScheduledBlockHandler (start → BlockPlan apply; end → clear unless manual block),
+  monitor extension adapter, ActivityScheduling seam, ScheduleViewModel (save/stop/start,
+  apply-or-clear for "now", failure restore, summary), ScheduleSection on Home; 26 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 106 tests 0 failures (6 skipped:
+  26.4 runtime + 5 opt-in renders) [corrected from 105/5], check-architecture clean. Screens `.harness/evidence/F006/01..03.png`
+  (`./scripts/render-evidence.sh`); Toggle/DatePickers are ImageRenderer placeholders.
+- Evaluator round 1: REVISE 4.2 — time zone snapshotted at launch (TZ change → wrong window
+  saved; DST shifted 02:30→03:00); 4 surviving mutants (disable-inside clears, re-save inside
+  keeps shields, no restore of a disabled schedule, disable with invalid draft); wrong counts.
+- Round 2: draft kept as wall-clock minutes, DatePicker Dates computed on demand with an
+  autoupdating calendar; +7 tests (TZ change after launch, DST at launch, the 4 mutants, literal
+  messages). `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
+  skipped), check-architecture clean.
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=5, simplicity=5 => avg 4.7. TZ (NY→Tokyo) + DST probes pass; round-1
+  survivors V4/V5/V7/V10/V12 and 3 new mutants killed.
+- Known (display only): on spring-forward day a saved 02:30 shows as 03:00 in the picker; stored
+  value unchanged. Deferred to F010: Block now OFF inside a window; selection edits mid-window.
+- Deferred: schedule fires with the app closed — device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/6
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 113 tests 0 failures (6
+skipped), check-architecture clean; screens `.harness/evidence/F006/01..03.png`; Evaluator PASS 4.7.
+
+## 2026-12-01 — F007 custom shield configuration — COMPLETE
+- Built: Shared ShieldContent (title naming app/site with fallbacks, trim, 40-char truncation,
+  subtitle, Close, icon), ShieldConfigurationExtension overriding all 4 data-source methods; 6 tests.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 119 tests 0 failures (6 skipped),
+  check-architecture clean. No screenshot: system-rendered shield → device checklist.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.5. 20 mutants, 18 killed.
+- Follow-ups fixed: no space before "…"; domains truncate from the front (site name kept);
+  tests for 41 chars, literal subtitle, space/dot edges (the 2 survivors now covered); unused
+  Equatable removed; device step clarified (picker websites get this shield, typed-list
+  domains get Safari's Restricted page); handoff synced.
+- Deferred: shield appearance on device (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/7
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 122 tests 0 failures (6
+skipped), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F008 shield action (Close) — COMPLETE
+- Built: Shared ShieldActionPolicy (primary → .close; secondary + iOS 26.4 submenu → .none;
+  never .defer), ShieldActionExtension (3 overrides, completionHandler once, logs via Log.shield); 3 tests.
+- Evaluator round 1 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.5. Mutants 7, killed 4 (3 survivors untestable
+  on ≤26.2: submenu + @unknown default). Suite also green on iOS 17.2 sim; 26.4 symbols weak-linked.
+- Follow-ups fixed: submenu acceptance split + deferred to device checklist; Console `shield`
+  check added to BLOCKERS; sprint §1 test map, §2 N/A, §6 neighbors; magic-range test removed.
+- Process: F008 coded before F007 review closed (sprint §0) — ruled harmless, not to repeat.
+- Phase 05 COMPLETE (simulator evidence; device checks in BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/8
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 125 tests 0 failures (7
+skipped: 2 × iOS 26.4-only, 5 opt-in renders), check-architecture clean; Evaluator PASS 4.5.
+
+## 2026-12-01 — F009 status screen — COMPLETE
+- Built: pure BlockStatus (off / Block now / scheduled until end / window on but nothing
+  selected; next window Today/Tomorrow from the SAVED schedule), dumb StatusSection first on Home
+  inside TimelineView(.everyMinute); ScheduleViewModel.timeText made nonisolated (pure); 12 tests.
+- Contract + phase file written before code (3a7e291).
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8 skipped:
+  2 iOS 26.4-only + 6 opt-in renders), check-architecture clean.
+- Evidence: `.harness/evidence/F009/01..05.png` (idle, before window, scheduled, Block now, nothing selected).
+- Evaluator round 1 (separate agent): REVISE — acceptance=3, correctness=2, boundaries=5,
+  modularity=5, evidence=3, simplicity=4 => avg 3.7. TimelineView around one Section broke the
+  List layout (header inside card, gap, crowded rows) on iOS 26.2 + 17.2; VStack renders hid it.
+  BlockStatus logic: 11/11 mutants killed.
+- Fixed: TimelineView now wraps the whole List; "Allowed" row is a plain HStack (Label inside
+  LabeledContent left an oversized row); hasTargets uses BlockPlan.isEmpty (same test as monitor).
+- Real-layout evidence: `.harness/evidence/F009/06-home-sim-ios26.2.png`, `07-home-sim-ios17.2.png`
+  — app run in the simulator from a scratch copy with an uncommitted patch (RootView forced to
+  `.approved`, a saved window seeded around "now"), `xcrun simctl io screenshot`.
+- Evaluator round 2 (separate agent): PASS — acceptance=5, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=5 => avg 4.7. Re-checked layout on iOS 26.2 + 17.2 sims
+  and saw status flip at window start (minute refresh works).
+- Deferred: status derived from saved state, not live shields (empty-at-start window, Block now
+  OFF inside window) → F010; device checks (text field / date picker survive minute tick) → BLOCKERS.
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/9
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 138 tests 0 failures (8
+skipped), check-architecture clean; `.harness/evidence/F009/01..07.png`; Evaluator PASS 4.7.
+
+## 2026-12-01 — F010 edge cases — COMPLETE
+- Built: one shield rule `ScheduledBlockHandler.reconcile` (Block now ON or saved window active,
+  AND non-empty plan → apply; else clear; skipped with a fault log when Screen Time isn't
+  approved). Used by monitor start/end, Block now, target edits, schedule save, and new
+  `ScheduleViewModel.resume()` (re-register + reconcile on every approval / approved launch).
+  `BlockNowViewModel.accessLost()` on revoke (Block now OFF, store cleared, schedule kept).
+  RootView drives both via `.task(id: auth.state)`.
+- Fixes F009/F006 follow-ups: Block now OFF inside a window keeps schedule shields; picks made
+  mid-window apply immediately; status (F009) now matches the shields the app applies.
+- Contract + acceptance written before code (6fc6c81). DECISIONS: 3 entries.
+- Verify: `./scripts/verify.sh` → BUILD SUCCEEDED (0 warnings), 153 tests 0 failures (8 skipped),
+  check-architecture clean. No UI change → no screenshots.
+- Evaluator round 1 (separate agent): REVISE — acceptance=3, correctness=3, boundaries=5,
+  modularity=4, evidence=4, simplicity=4 => avg 3.8. Mutants 14, killed 13. Defects: (1) auth
+  gate could silently skip a scheduled block on a stale extension read; (2) a launch-time stale
+  `.notDetermined` → accessLost wiped Block now; (3) resume skipped reconcile with schedule off.
+- Fixed: gate removed (extension logs auth status instead); accessLost removed — revoke changes
+  no state, re-approval `resume()` re-applies; resume always reconciles and clears a stale error;
+  test for the targetsChanged survivor; acceptance + DECISIONS revised.
+- Verify: 151 tests 0 failures (8 skipped), 0 warnings, check-architecture clean.
+- Evaluator round 2 (separate agent): PASS — acceptance=4, correctness=4, boundaries=5,
+  modularity=5, evidence=4, simplicity=4 => avg 4.3. 11/11 mutants killed (incl. round-1 survivor).
+- Follow-ups fixed: sprint §1/§4 updated; stray blank line. Deferred: RootView routing test,
+  handler rename, re-grant while backgrounded (BLOCKERS), resume flicker (BLOCKERS).
+- PR: https://github.com/nimatrazmjo/focus-gaurd/pull/11
+
+Evidence: `./scripts/verify.sh` exit 0 — BUILD SUCCEEDED (0 warnings), 151 tests 0 failures (8
+skipped), check-architecture clean; Evaluator PASS 4.3.

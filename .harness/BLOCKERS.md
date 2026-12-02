@@ -8,6 +8,30 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";
   relaunch keeps selection; Clear resets; home list renders (no host-less screenshot possible).
+  F004: add site via keyboard (Return + Add), swipe-delete, Restore Defaults; TextField looks right.
+  F005 (core "done when"): pick FB+IG, Block now ON → both apps shielded; facebook.com,
+  instagram.com, m.facebook.com blocked in Safari (+ Chrome manual); www.facebook.com subdomain?;
+  OFF → all unblocked; relaunch while ON keeps shields + toggle on; category pick shields its sites;
+  edit selection while ON re-shields; >50 apps picked (token cap?); picker web token + filter on
+  same domain (shield vs restricted page?); Safari Private Browsing with filter on.
+  F006 ("done when" #3): save a window starting in ~2 min, force-quit app → shields appear at
+  start, clear at end; overnight window; save while inside window applies now; Block now ON
+  across window end keeps shields; Console.app subsystem com.nimat.focusguard category monitor.
+  F007: shield shows "<App> is blocked", red shield icon, dark background, single Close button
+  on FB/IG and on a website SELECTED IN THE PICKER; no unlock button. Typed-list domains
+  (facebook.com etc.) show Safari's "Restricted" page instead — expected.
+  F008: tap Close on FB/IG shield → back to Home Screen; reopen → still shielded; Close on a
+  picker-selected website shield in Safari; Console.app subsystem com.nimat.focusguard category
+  shield shows one line per tap; on iOS ≥26.4 run ShieldActionPolicyTests (submenu → .none).
+  F009: Home Status shows "Allowed"; Block now ON → "Blocking now (Block now is on)"; with app
+  open, status flips to "Blocking now until <end>" within a minute of a window starting; typing a
+  domain / an open time picker survives a minute tick.
+  F010: inside a window, Block now ON then OFF → FB/IG stay shielded until window end; pick an
+  app mid-window → shielded at once; revoke Screen Time in Settings mid-window → app shows the
+  revoked screen; re-grant → Block now/window shields return at once and the schedule fires next
+  window (Console: category block "reconcile" lines, monitor logs auth=… at each boundary); revoke
+  + re-grant while the app is backgrounded (no state change seen) → shields after next launch?;
+  relaunch inside a window → no visible shield flicker from resume's stop→start.
 - 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)

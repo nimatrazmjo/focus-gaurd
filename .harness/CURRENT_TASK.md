@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F004 — web domains: defaults + add/remove, persisted
-**Phase**: 03 — Selection + Block now
-**Depends on**: F002
+**Feature**: F011 — README: Apple developer/portal steps, distribution entitlement request, device test script
+**Phase**: 06 — Status, edge cases, docs
+**Depends on**: F010
 **Status**: IN PROGRESS
 
 ## Exact next step
-Sprint contract F004 → Shared/WebDomains (normalize/validate/defaults) + WebDomainsViewModel + section UI + tests.
+Write F011 acceptance + sprint-F011 BEFORE the README; then write README from BLOCKERS device checklist; PR; evaluator.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

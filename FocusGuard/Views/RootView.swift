@@ -4,6 +4,9 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var auth: AuthorizationViewModel
     @ObservedObject var selection: SelectionViewModel
+    @ObservedObject var webDomains: WebDomainsViewModel
+    @ObservedObject var blockNow: BlockNowViewModel
+    @ObservedObject var schedule: ScheduleViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var wasBackgrounded = false
 
@@ -13,7 +16,7 @@ struct RootView: View {
             case .checking:
                 ProgressView()
             case .approved:
-                HomeView(selection: selection)
+                HomeView(selection: selection, webDomains: webDomains, blockNow: blockNow, schedule: schedule)
             case .notDetermined:
                 OnboardingView(
                     isRevoked: auth.isRevoked,
@@ -30,6 +33,9 @@ struct RootView: View {
                 )
             }
         }
+        // Runs on appear and on every change: each (re)approval resumes the schedule and re-applies
+        // shields a revoke may have dropped. A revoke itself changes nothing (it may be a stale read).
+        .task(id: auth.state) { if auth.state == .approved { schedule.resume() } }
         .onChange(of: scenePhase) { phase in
             switch phase {
             case .background:

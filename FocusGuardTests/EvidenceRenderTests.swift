@@ -42,6 +42,69 @@ final class EvidenceRenderTests: XCTestCase {
         try render("03-section-with-web", section(.init(apps: 2, categories: 1, webDomains: 3)), feature: "F003")
     }
 
+    func testRenderWebDomainsSection() throws {
+        func section(_ domains: [String], draft: String = "", error: String? = nil) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                WebDomainsSection(domains: domains, draft: .constant(draft), errorMessage: error,
+                                  canAdd: !draft.isEmpty, isDefaultList: domains == WebDomainList.defaults,
+                                  onAdd: {}, onDelete: { _ in }, onReset: {})
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-defaults", section(WebDomainList.defaults), feature: "F004")
+        try render("02-invalid-input", section(WebDomainList.defaults, draft: "not a site",
+                   error: WebDomainsViewModel.message(for: .invalid)), feature: "F004")
+        try render("03-edited", section(["instagram.com", "fb.com", "tiktok.com"]), feature: "F004")
+        try render("04-empty", section([]), feature: "F004")
+    }
+
+    func testRenderBlockNowSection() throws {
+        func section(_ on: Bool, error: String? = nil) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                BlockNowSection(isBlocking: on, errorMessage: error, onToggle: { _ in })
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-off", section(false), feature: "F005")
+        try render("02-on", section(true), feature: "F005")
+        try render("03-nothing-to-block", section(false, error: BlockNowViewModel.nothingToBlockMessage), feature: "F005")
+    }
+
+    func testRenderScheduleSection() throws {
+        func section(enabled: Bool, summary: String, changes: Bool, error: String? = nil) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                ScheduleSection(isEnabled: .constant(enabled), start: .constant(Date()), end: .constant(Date()),
+                                summary: summary, hasChanges: changes, errorMessage: error, onSave: {})
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-off", section(enabled: false, summary: "No schedule is active.", changes: false), feature: "F006")
+        try render("02-saved-overnight", section(enabled: true,
+            summary: "Blocks every day 10:00 PM – 7:00 AM (overnight).", changes: false), feature: "F006")
+        try render("03-too-short", section(enabled: true, summary: "No schedule is active. Unsaved changes.", changes: true,
+            error: ScheduleViewModel.message(for: Schedule.ValidationError.tooShort)), feature: "F006")
+    }
+
+    func testRenderStatusSection() throws {
+        let nineToFive = Schedule(startMinutes: 9 * 60, endMinutes: 17 * 60, isEnabled: true)
+        func section(manual: Bool = false, targets: Bool = true, _ schedule: Schedule, at hour: Int) -> some View {
+            VStack(alignment: .leading, spacing: 16) {
+                StatusSection(status: BlockStatus(manualBlock: manual, hasTargets: targets, schedule: schedule,
+                                                  now: ScheduleTests.at(hour, 0), calendar: ScheduleTests.utc))
+            }
+            .padding(24)
+            .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-idle-no-schedule", section(.default, at: 12), feature: "F009")
+        try render("02-before-window", section(nineToFive, at: 8), feature: "F009")
+        try render("03-scheduled-block", section(nineToFive, at: 12), feature: "F009")
+        try render("04-block-now", section(manual: true, nineToFive, at: 20), feature: "F009")
+        try render("05-window-nothing-selected", section(targets: false, nineToFive, at: 12), feature: "F009")
+    }
+
     func testRenderOnboardingStates() throws {
         // `.checking` (ProgressView) is not rendered: ImageRenderer draws ProgressView as an
         // "unsupported view" placeholder. Its behaviour is covered by AuthorizationViewModelTests.

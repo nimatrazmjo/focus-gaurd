@@ -256,4 +256,12 @@ skipped), check-architecture clean; Evaluator PASS 4.3.
 - Facts cross-checked against project.yml, entitlements, scripts, Log.swift, view strings
   (fixed: onboarding button text, log subsystem literal).
 - Verify: `./scripts/verify.sh` exit 0 — 151 tests 0 failures (8 skipped); check-entitlements ok.
-- Pending: Evaluator.
+- Evaluator round 1 (separate agent): REVISE — acceptance=3, correctness=2, boundaries=5,
+  modularity=5, evidence=3, simplicity=5 => avg 3.8. Behaviour claims were checked against
+  strings, not code paths: Block now refuses only with no apps AND empty web list; Clear
+  Selection mid-window leaves websites blocked; missing paid membership + Developer Mode;
+  rename steps missed GROUP_ID in check-architecture.sh.
+- Fixed all 4 + follow-ups (distribution capability/profile step, Console Info messages, exact
+  "Save Schedule"/"Websites to block"/"Clear Selection", 5th test target, shield name fallback,
+  both revoke screens); every new string re-grepped in FocusGuard/Views.
+- Pending: Evaluator round 2.

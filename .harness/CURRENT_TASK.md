@@ -10,7 +10,7 @@
 **Status**: —
 
 ## Exact next step
-Human: set DEVELOPMENT_TEAM, run the BLOCKERS device checklist (requirement "done when"), decide merge of the stacked PRs (#1–#9, #11, #12). Agent: fix any device findings as new features.
+Human: set DEVELOPMENT_TEAM, run the BLOCKERS device checklist (requirement "done when"). (All PRs merged to main 2026-12-01.) Agent: fix any device findings as new features.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

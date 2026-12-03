@@ -67,8 +67,9 @@ struct ScheduledBlockHandler {
             Log.block.info("reconcile: nothing selected, clearing")
             blocker.clear()
         } else {
-            Log.block.info("reconcile: applying (manual=\(manual), schedule=\(scheduleActive))")
-            blocker.apply(plan)
+            let locked = manualLockEnd(now: now) != nil
+            Log.block.info("reconcile: applying (manual=\(manual), schedule=\(scheduleActive), locked=\(locked))")
+            blocker.apply(plan, locked: locked)
         }
     }
 

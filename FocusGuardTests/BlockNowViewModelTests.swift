@@ -5,7 +5,12 @@ import XCTest
 final class FakeBlocker: Blocking {
     enum Call: Equatable { case apply(BlockPlan), clear }
     private(set) var calls: [Call] = []
-    func apply(_ plan: BlockPlan) { calls.append(.apply(plan)) }
+    /// `locked` of each apply, in order.
+    private(set) var lockedFlags: [Bool] = []
+    func apply(_ plan: BlockPlan, locked: Bool) {
+        calls.append(.apply(plan))
+        lockedFlags.append(locked)
+    }
     func clear() { calls.append(.clear) }
 }
 

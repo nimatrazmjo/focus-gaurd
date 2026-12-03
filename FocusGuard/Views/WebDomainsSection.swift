@@ -44,8 +44,8 @@ struct WebDomainsSection: View {
             Text("Websites to block")
         } footer: {
             Text(isLocked
-                 ? "Blocked in Safari and other browsers. Websites can't be removed while blocking is locked."
-                 : "Blocked in Safari and other browsers. Swipe left to remove.")
+                 ? "Blocked in Safari. Websites can't be removed while blocking is locked."
+                 : "Blocked in Safari. Swipe left to remove.")
         }
     }
 }

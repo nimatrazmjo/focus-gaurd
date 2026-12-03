@@ -48,6 +48,17 @@ final class BlockLockTests: XCTestCase {
         XCTAssertEqual(london.date, end)
     }
 
+    /// #19: the lock promise names the Settings exit it can't block.
+    func testCommitmentCopyDisclosesSettingsExit() {
+        XCTAssertTrue(LockDurationSheet.commitmentFooter.contains("Screen Time access in Settings removes the blocks"))
+        let promises = [LockDurationSheet.commitmentFooter, BlockNowSection.lockedFooter,
+                        BlockNowSection.unlockedFooter, BlockNowSection.offFooter]
+        for copy in promises {
+            XCTAssertFalse(copy.lowercased().contains("can't"), "absolute promise iOS can break: \(copy)")
+            XCTAssertFalse(copy.lowercased().contains("cannot"), copy)
+        }
+    }
+
     func testWindowEnd() {
         let day = Schedule(startMinutes: 9 * 60, endMinutes: 17 * 60, isEnabled: true)
         XCTAssertEqual(day.end(ofWindowContaining: ScheduleTests.at(12, 0), calendar: cal), ScheduleTests.at(17, 0))

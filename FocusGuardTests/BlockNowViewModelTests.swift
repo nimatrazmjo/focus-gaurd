@@ -192,6 +192,18 @@ final class BlockNowViewModelTests: XCTestCase {
                                          .start(.lockEndExact, BlockLock.exactEndSchedule(for: end, calendar: ScheduleTests.utc))])
     }
 
+    /// #20: the sheet's preview (rendered at each minute tick) equals the end saved on tap
+    /// later in that minute; a tap in a later minute matches that minute's re-rendered preview.
+    func testPreviewAtMinuteTickMatchesStoredEnd() throws {
+        let tick = ScheduleTests.at(9, 3)
+        let preview = BlockLock.end(days: 7, from: tick, calendar: ScheduleTests.utc)
+        clock = tick.addingTimeInterval(59)
+        let vm = makeVM()
+        vm.start(days: 7, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        XCTAssertEqual(vm.lockedUntil, preview)
+        XCTAssertEqual(store.read(Date.self, for: .manualBlockUntil), preview)
+    }
+
     func testStopRefusedWhileLocked() throws {
         let vm = makeVM()
         let selection = try SelectionFixtures.selection(apps: 1)

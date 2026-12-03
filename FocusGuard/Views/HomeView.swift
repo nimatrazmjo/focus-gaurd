@@ -29,7 +29,7 @@ struct HomeView: View {
                 isBlocking: blockNow.isActive(at: now),
                 lockedUntilText: blockNow.lockedUntil.flatMap { $0 > now ? dateText($0) : nil },
                 errorMessage: blockNow.errorMessage,
-                endText: { days in BlockLock.end(days: days, from: Date(), calendar: .autoupdatingCurrent).map(dateText) ?? "" },
+                endText: { days, date in BlockLock.end(days: days, from: date, calendar: .autoupdatingCurrent).map(dateText) ?? "" },
                 onStart: { days in
                     blockNow.start(days: days, selection: selection.selection, webDomains: webDomains.domains)
                 },

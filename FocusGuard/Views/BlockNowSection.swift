@@ -5,7 +5,8 @@ struct BlockNowSection: View {
     /// Formatted lock end while the lock runs ("Dec 2, 2026 at 9:00 PM"); nil when not locked.
     let lockedUntilText: String?
     let errorMessage: String?
-    let endText: (Int) -> String
+    /// Lock end text for `days` days starting at the given moment.
+    let endText: (Int, Date) -> String
     let onStart: (Int) -> Void
     let onStop: () -> Void
 
@@ -47,7 +48,8 @@ struct BlockNowSection: View {
 
 /// Picks how many days Block now stays locked (1–365) and confirms the end date.
 struct LockDurationSheet: View {
-    let endText: (Int) -> String
+    /// Lock end text for `days` days starting at the given moment.
+    let endText: (Int, Date) -> String
     let onStart: (Int) -> Void
     let onCancel: () -> Void
 
@@ -77,7 +79,10 @@ struct LockDurationSheet: View {
                     Text("Block for")
                 }
                 Section {
-                    Label("Locked until \(endText(days))", systemImage: "lock.fill")
+                    // Re-renders each minute so the preview matches the end saved on tap (#20).
+                    TimelineView(.everyMinute) { context in
+                        Label("Locked until \(endText(days, context.date))", systemImage: "lock.fill")
+                    }
                     Button("Start Blocking", role: .destructive) { onStart(days) }
                 } footer: {
                     Text(Self.commitmentFooter)

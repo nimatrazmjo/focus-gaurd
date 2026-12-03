@@ -25,8 +25,9 @@ Rules (see `.harness/DECISIONS.md`):
 - Blocks are on when **Block now is on or the time is inside the saved window**, and there is
   something to block (picked apps/categories/sites, or a non-empty website list). Turning Block now off inside a window keeps the schedule's blocks.
 - While Block now is locked or the schedule window runs, nothing can be unblocked early: apps and
-  websites can only be added (not removed), the schedule can't be changed during its window, no app
-  (FocusGuard included) can be deleted, and the date & time must stay on "Set Automatically".
+  websites can only be added (not removed) and the schedule can't be changed during its window.
+- Only while Block now is locked: no app (FocusGuard included) can be deleted, and the date & time
+  must stay on "Set Automatically". A plain schedule window doesn't restrict either.
 - Revoking Screen Time access changes no saved state; when access is granted again the app
   re-registers the schedule and re-applies blocks.
 

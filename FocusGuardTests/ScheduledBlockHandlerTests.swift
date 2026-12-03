@@ -29,6 +29,33 @@ final class ScheduledBlockHandlerTests: XCTestCase {
         XCTAssertEqual(blocker.calls, [.apply(BlockPlan(selection: selection, webDomains: ["fb.com"]))])
     }
 
+    /// #18: a plain schedule window must not close the escape hatches.
+    func testScheduleWindowAppliesUnlocked() throws {
+        store.write(try SelectionFixtures.selection(apps: 1), for: .selection)
+        handler.intervalDidStart(.dailyFocus)
+        XCTAssertEqual(blocker.lockedFlags, [false])
+    }
+
+    func testLegacyBlockNowWithoutEndAppliesUnlocked() throws {
+        store.write(try SelectionFixtures.selection(apps: 1), for: .selection)
+        store.write(true, for: .manualBlockActive)
+        handler.reconcile(now: ScheduleTests.at(12, 0), calendar: ScheduleTests.utc)
+        XCTAssertEqual(blocker.lockedFlags, [false])
+    }
+
+    func testRunningLockAppliesLocked() throws {
+        try lockedBlock(until: ScheduleTests.at(13, 0))
+        handler.reconcile(now: ScheduleTests.at(12, 0), calendar: ScheduleTests.utc)
+        XCTAssertEqual(blocker.lockedFlags, [true])
+    }
+
+    func testEndedLockInsideWindowAppliesUnlocked() throws {
+        try lockedBlock(until: ScheduleTests.at(12, 0))
+        store.write(Schedule(startMinutes: 11 * 60, endMinutes: 14 * 60, isEnabled: true), for: .schedule)
+        handler.intervalDidStart(.lockEnd, now: ScheduleTests.at(12, 0), calendar: ScheduleTests.utc)
+        XCTAssertEqual(blocker.lockedFlags, [false], "lock over: app can be deleted again")
+    }
+
     func testStartWithNothingStoredUsesDefaultWebList() {
         handler.intervalDidStart(.dailyFocus)
         XCTAssertEqual(blocker.calls, [.apply(BlockPlan(selection: FamilyActivitySelection(), webDomains: WebDomainList.defaults))])

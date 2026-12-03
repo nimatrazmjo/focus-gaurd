@@ -63,7 +63,7 @@ final class EvidenceRenderTests: XCTestCase {
         func section(_ on: Bool, error: String? = nil) -> some View {
             VStack(alignment: .leading, spacing: 16) {
                 BlockNowSection(isBlocking: on, lockedUntilText: nil, errorMessage: error,
-                                endText: { _ in "" }, onStart: { _ in }, onStop: {})
+                                endText: { _, _ in "" }, onStart: { _ in }, onStop: {})
             }
             .padding(24)
             .frame(maxHeight: .infinity, alignment: .top)
@@ -77,11 +77,11 @@ final class EvidenceRenderTests: XCTestCase {
         let end = "Dec 2, 2026 at 12:00 PM"
         try render("01-block-now-off", VStack(alignment: .leading) {
             BlockNowSection(isBlocking: false, lockedUntilText: nil, errorMessage: nil,
-                            endText: { _ in end }, onStart: { _ in }, onStop: {})
+                            endText: { _, _ in end }, onStart: { _ in }, onStop: {})
         }.padding(24).frame(maxHeight: .infinity, alignment: .top), feature: "F012")
         try render("02-block-now-locked", VStack(alignment: .leading) {
             BlockNowSection(isBlocking: true, lockedUntilText: end, errorMessage: nil,
-                            endText: { _ in end }, onStart: { _ in }, onStop: {})
+                            endText: { _, _ in end }, onStart: { _ in }, onStop: {})
         }.padding(24).frame(maxHeight: .infinity, alignment: .top), feature: "F012")
         // The duration sheet (NavigationStack + Form) renders as a placeholder here; checked on device.
         try render("04-apps-locked", VStack(alignment: .leading) {

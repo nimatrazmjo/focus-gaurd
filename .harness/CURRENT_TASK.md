@@ -10,7 +10,7 @@
 **Status**: IN PROGRESS
 
 ## Exact next step
-Evaluator pass on feat/F012 (code + tests in, verify green, installed on device) → fix findings → PR → user device check.
+Pre-release review done: issues #16–#22 fixed via PRs #23–#29 (merged into feat/F012). Next: install feat/F012 on device → user device check (lock start/end, travel/TZ end via `.lockEndExact`, app deletable during plain schedule window, picker merge while locked) → PR feat/F012 → main → integrate.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

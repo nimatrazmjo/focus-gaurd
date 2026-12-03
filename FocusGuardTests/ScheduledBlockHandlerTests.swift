@@ -133,6 +133,13 @@ final class ScheduledBlockHandlerTests: XCTestCase {
         XCTAssertEqual(store.read(Bool.self, for: .manualBlockActive), true)
     }
 
+    func testExactLockEndBoundaryTurnsBlockNowOff() throws {
+        try lockedBlock(until: ScheduleTests.at(13, 0))
+        handler.intervalDidStart(.lockEndExact, now: ScheduleTests.at(13, 0), calendar: ScheduleTests.utc)
+        XCTAssertEqual(blocker.calls, [.clear])
+        XCTAssertEqual(store.read(Bool.self, for: .manualBlockActive), false)
+    }
+
     func testLockEndIntervalEndAlsoChecks() throws {
         try lockedBlock(until: ScheduleTests.at(13, 0))
         handler.intervalDidEnd(.lockEnd, now: ScheduleTests.at(13, 15), calendar: ScheduleTests.utc)

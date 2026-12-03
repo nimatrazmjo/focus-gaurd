@@ -1,10 +1,11 @@
+import DeviceActivity
 import FamilyControls
 import Foundation
 
 /// The "Block now" toggle with its commitment lock. Remembers the choice and the lock end in the
 /// App Group and lets the shared shield rule (`ScheduledBlockHandler.reconcile`) decide what is
 /// shielded, so Block now and the schedule never undo each other. While the lock runs Block now
-/// can't be turned off; at the end the `.lockEnd` monitor (or the next app open) turns it off.
+/// can't be turned off; at the end the `.lockEndExact`/`.lockEnd` monitors (or the next app open) turns it off.
 @MainActor
 final class BlockNowViewModel: ObservableObject {
     @Published private(set) var isBlocking: Bool
@@ -95,7 +96,7 @@ final class BlockNowViewModel: ObservableObject {
         if let end = lockedUntil {
             registerLockEnd(end)
         } else {
-            scheduler.stopMonitoring([.lockEnd])
+            scheduler.stopMonitoring(DeviceActivityName.lockEndActivities)
         }
     }
 
@@ -104,18 +105,25 @@ final class BlockNowViewModel: ObservableObject {
         store.remove(.manualBlockUntil)
         isBlocking = false
         lockedUntil = nil
-        scheduler.stopMonitoring([.lockEnd])
+        scheduler.stopMonitoring(DeviceActivityName.lockEndActivities)
         // OFF inside a schedule window keeps the schedule's shields (reconcile re-applies them).
         shields.reconcile(now: now(), calendar: calendar(), plan: plan)
     }
 
     private func registerLockEnd(_ end: Date) {
-        scheduler.stopMonitoring([.lockEnd])
+        scheduler.stopMonitoring(DeviceActivityName.lockEndActivities)
         do {
             try scheduler.startMonitoring(.lockEnd, during: BlockLock.endSchedule(for: end, calendar: calendar()))
         } catch {
             Log.app.error("lockEnd monitoring failed: \(String(describing: error), privacy: .public)")
             errorMessage = Self.autoUnblockMessage
+        }
+        // Exact one-off end, immune to time-zone/DST shifts (#17). The daily check above stays
+        // the fallback, so a failure here is only logged.
+        do {
+            try scheduler.startMonitoring(.lockEndExact, during: BlockLock.exactEndSchedule(for: end, calendar: calendar()))
+        } catch {
+            Log.app.error("lockEndExact monitoring failed: \(String(describing: error), privacy: .public)")
         }
     }
 

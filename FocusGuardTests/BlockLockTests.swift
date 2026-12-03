@@ -32,6 +32,22 @@ final class BlockLockTests: XCTestCase {
         XCTAssertEqual(s.intervalEnd.minute, 5)
     }
 
+    /// #17: the exact end is absolute — full date + time zone, no repeat.
+    func testExactEndSchedulePinsDateAndTimeZone() throws {
+        var ny = Calendar(identifier: .gregorian)
+        ny.timeZone = try XCTUnwrap(TimeZone(identifier: "America/New_York"))
+        let end = try XCTUnwrap(ny.date(from: DateComponents(year: 2026, month: 12, day: 9, hour: 9, minute: 0)))
+        let s = BlockLock.exactEndSchedule(for: end, calendar: ny)
+        XCTAssertFalse(s.repeats)
+        XCTAssertEqual(s.intervalStart.timeZone, ny.timeZone)
+        XCTAssertEqual(s.intervalStart.date, end, "start resolves to the exact end instant")
+        XCTAssertEqual(s.intervalEnd.date, end.addingTimeInterval(15 * 60))
+        // Read in another zone (user flew to London), the instant is unchanged.
+        var london = s.intervalStart
+        london.calendar?.timeZone = try XCTUnwrap(TimeZone(identifier: "Europe/London"))
+        XCTAssertEqual(london.date, end)
+    }
+
     func testWindowEnd() {
         let day = Schedule(startMinutes: 9 * 60, endMinutes: 17 * 60, isEnabled: true)
         XCTAssertEqual(day.end(ofWindowContaining: ScheduleTests.at(12, 0), calendar: cal), ScheduleTests.at(17, 0))

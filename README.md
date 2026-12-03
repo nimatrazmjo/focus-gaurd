@@ -61,6 +61,8 @@ open FocusGuard.xcodeproj  # select the FocusGuard scheme + your iPhone, Run
 
 First time on a fresh Xcode install you may need `xcodebuild -runFirstLaunch`.
 
+Releasing to the App Store: see [`docs/RELEASE.md`](docs/RELEASE.md).
+
 ## Apple developer setup
 
 ### 1. App IDs and capabilities

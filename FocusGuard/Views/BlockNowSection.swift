@@ -33,7 +33,7 @@ struct BlockNowSection: View {
                  ? "Can't be turned off until the lock ends. It turns off by itself then."
                  : isBlocking
                     ? "Selected apps and websites are blocked until you turn this off."
-                    : "Turn on to block the selected apps and websites for 1 day up to 1 year. You can't turn it off early.")
+                    : "Turn on to block the selected apps and websites for 1 day up to 1 year. FocusGuard won't let you turn it off early.")
         }
         .sheet(isPresented: $isPickingDuration) {
             LockDurationSheet(endText: endText, onStart: { days in
@@ -51,6 +51,10 @@ struct LockDurationSheet: View {
     let onCancel: () -> Void
 
     @State private var days = 1
+
+    /// Honest about the one exit iOS always allows (#19): FocusGuard can't stop the user
+    /// revoking its Screen Time access in Settings.
+    static let commitmentFooter = "Until then FocusGuard won't let you turn blocking off, remove apps or websites, or delete FocusGuard. It ends by itself. Turning off FocusGuard's Screen Time access in Settings also ends it."
 
     static let presets: [(String, Int)] = [("1 day", 1), ("3 days", 3), ("1 week", 7), ("2 weeks", 14),
                                            ("1 month", 30), ("3 months", 90), ("6 months", 182), ("1 year", 365)]
@@ -75,7 +79,7 @@ struct LockDurationSheet: View {
                     Label("Locked until \(endText(days))", systemImage: "lock.fill")
                     Button("Start Blocking", role: .destructive) { onStart(days) }
                 } footer: {
-                    Text("Until then you can't turn blocking off, remove apps or websites, or delete FocusGuard. It ends by itself.")
+                    Text(Self.commitmentFooter)
                 }
             }
             .navigationTitle("Lock blocking")

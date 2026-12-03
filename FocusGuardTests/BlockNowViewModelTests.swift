@@ -182,8 +182,9 @@ final class BlockNowViewModelTests: XCTestCase {
         let end = ScheduleTests.at(12, 0).addingTimeInterval(3 * 86_400)
         XCTAssertEqual(vm.lockedUntil, end)
         XCTAssertEqual(store.read(Date.self, for: .manualBlockUntil), end)
-        XCTAssertEqual(scheduler.calls, [.stop([.lockEnd]),
-                                         .start(.lockEnd, BlockLock.endSchedule(for: end, calendar: ScheduleTests.utc))])
+        XCTAssertEqual(scheduler.calls, [.stop(DeviceActivityName.lockEndActivities),
+                                         .start(.lockEnd, BlockLock.endSchedule(for: end, calendar: ScheduleTests.utc)),
+                                         .start(.lockEndExact, BlockLock.exactEndSchedule(for: end, calendar: ScheduleTests.utc))])
     }
 
     func testStopRefusedWhileLocked() throws {
@@ -207,7 +208,7 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertFalse(vm.isBlocking)
         XCTAssertNil(vm.lockedUntil)
         XCTAssertNil(store.read(Date.self, for: .manualBlockUntil))
-        XCTAssertEqual(scheduler.calls.last, .stop([.lockEnd]))
+        XCTAssertEqual(scheduler.calls.last, .stop(DeviceActivityName.lockEndActivities))
     }
 
     func testLegacyBlockWithoutEndCanBeTurnedOff() {
@@ -238,6 +239,15 @@ final class BlockNowViewModelTests: XCTestCase {
         if case .apply = blocker.calls.last {} else { XCTFail("block must still apply") }
     }
 
+    func testExactEndFailureStillKeepsDailyFallbackSilently() throws {
+        let vm = makeVM()
+        scheduler.failStarts = [.lockEndExact]
+        vm.start(days: 1, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        XCTAssertTrue(vm.isBlocking)
+        XCTAssertNil(vm.errorMessage, "daily check still ends the lock")
+        if case .start(.lockEnd, _) = scheduler.calls.last {} else { XCTFail("daily fallback registered") }
+    }
+
     func testEmptyingTargetsWhileLockedKeepsBlockNowOn() throws {
         let vm = makeVM()
         vm.start(days: 1, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
@@ -256,7 +266,7 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertNil(vm.lockedUntil)
         XCTAssertEqual(blocker.calls.last, .clear)
         XCTAssertEqual(store.read(Bool.self, for: .manualBlockActive), false)
-        XCTAssertEqual(scheduler.calls.last, .stop([.lockEnd]))
+        XCTAssertEqual(scheduler.calls.last, .stop(DeviceActivityName.lockEndActivities))
     }
 
     /// #16: the monitor ends the lock while the app is open (flag off, end removed).
@@ -278,7 +288,8 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertTrue(relaunched.isBlocking)
         let end = ScheduleTests.at(12, 0).addingTimeInterval(2 * 86_400)
         XCTAssertEqual(relaunched.lockedUntil, end)
-        XCTAssertEqual(scheduler.calls.suffix(2), [.stop([.lockEnd]),
-                                                   .start(.lockEnd, BlockLock.endSchedule(for: end, calendar: ScheduleTests.utc))])
+        XCTAssertEqual(scheduler.calls.suffix(3), [.stop(DeviceActivityName.lockEndActivities),
+                                                   .start(.lockEnd, BlockLock.endSchedule(for: end, calendar: ScheduleTests.utc)),
+                                                   .start(.lockEndExact, BlockLock.exactEndSchedule(for: end, calendar: ScheduleTests.utc))])
     }
 }

@@ -1,3 +1,4 @@
+import DeviceActivity
 import FamilyControls
 import Foundation
 
@@ -95,7 +96,7 @@ final class BlockNowViewModel: ObservableObject {
         if let end = lockedUntil {
             registerLockEnd(end)
         } else {
-            scheduler.stopMonitoring([.lockEnd])
+            scheduler.stopMonitoring(DeviceActivityName.lockEndActivities)
         }
     }
 
@@ -104,18 +105,25 @@ final class BlockNowViewModel: ObservableObject {
         store.remove(.manualBlockUntil)
         isBlocking = false
         lockedUntil = nil
-        scheduler.stopMonitoring([.lockEnd])
+        scheduler.stopMonitoring(DeviceActivityName.lockEndActivities)
         // OFF inside a schedule window keeps the schedule's shields (reconcile re-applies them).
         shields.reconcile(now: now(), calendar: calendar(), plan: plan)
     }
 
     private func registerLockEnd(_ end: Date) {
-        scheduler.stopMonitoring([.lockEnd])
+        scheduler.stopMonitoring(DeviceActivityName.lockEndActivities)
         do {
             try scheduler.startMonitoring(.lockEnd, during: BlockLock.endSchedule(for: end, calendar: calendar()))
         } catch {
             Log.app.error("lockEnd monitoring failed: \(String(describing: error), privacy: .public)")
             errorMessage = Self.autoUnblockMessage
+        }
+        // Exact one-off end, immune to time-zone/DST shifts (#17). The daily check above stays
+        // the fallback, so a failure here is only logged.
+        do {
+            try scheduler.startMonitoring(.lockEndExact, during: BlockLock.exactEndSchedule(for: end, calendar: calendar()))
+        } catch {
+            Log.app.error("lockEndExact monitoring failed: \(String(describing: error), privacy: .public)")
         }
     }
 

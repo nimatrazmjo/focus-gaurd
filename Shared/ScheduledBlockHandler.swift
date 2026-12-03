@@ -16,7 +16,7 @@ struct ScheduledBlockHandler {
     func intervalDidStart(_ activity: DeviceActivityName, now: Date = Date(), calendar: Calendar = .autoupdatingCurrent) {
         switch activity {
         case .dailyFocus: reconcile(scheduleActive: true, now: now)
-        case .lockEnd: reconcile(now: now, calendar: calendar)
+        case .lockEnd, .lockEndExact: reconcile(now: now, calendar: calendar)
         default: return
         }
     }
@@ -24,7 +24,7 @@ struct ScheduledBlockHandler {
     func intervalDidEnd(_ activity: DeviceActivityName, now: Date = Date(), calendar: Calendar = .autoupdatingCurrent) {
         switch activity {
         case .dailyFocus: reconcile(scheduleActive: false, now: now)
-        case .lockEnd: reconcile(now: now, calendar: calendar)
+        case .lockEnd, .lockEndExact: reconcile(now: now, calendar: calendar)
         default: return
         }
     }

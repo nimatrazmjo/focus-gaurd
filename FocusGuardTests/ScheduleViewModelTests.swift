@@ -6,8 +6,11 @@ final class FakeScheduler: ActivityScheduling {
     enum Call: Equatable { case start(DeviceActivityName, DeviceActivitySchedule), stop([DeviceActivityName]) }
     private(set) var calls: [Call] = []
     var failNextStart: Error?
+    /// Activities whose start always throws.
+    var failStarts: Set<DeviceActivityName> = []
 
     func startMonitoring(_ activity: DeviceActivityName, during schedule: DeviceActivitySchedule) throws {
+        if failStarts.contains(activity) { throw DeviceActivityCenter.MonitoringError.invalidDateComponents }
         if let error = failNextStart {
             failNextStart = nil
             throw error

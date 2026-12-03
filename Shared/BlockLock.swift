@@ -27,4 +27,16 @@ enum BlockLock {
             repeats: true
         )
     }
+
+    /// One-off interval at the exact end instant. Carries the full date plus calendar and time
+    /// zone, so a time-zone change or DST shift can't move it the way it moves the daily
+    /// `endSchedule`, whose hour/minute are read in the device's current zone (#17).
+    static func exactEndSchedule(for end: Date, calendar: Calendar) -> DeviceActivitySchedule {
+        let units: Set<Calendar.Component> = [.calendar, .timeZone, .year, .month, .day, .hour, .minute]
+        return DeviceActivitySchedule(
+            intervalStart: calendar.dateComponents(units, from: end),
+            intervalEnd: calendar.dateComponents(units, from: end.addingTimeInterval(TimeInterval(endIntervalMinutes * 60))),
+            repeats: false
+        )
+    }
 }

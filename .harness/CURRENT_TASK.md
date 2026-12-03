@@ -4,13 +4,13 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: none (all 11 COMPLETE)
-**Phase**: — 
-**Depends on**: —
-**Status**: —
+**Feature**: F012 — commitment lock
+**Phase**: 07 — `phases/PHASE-07-COMMITMENT-LOCK.md`
+**Depends on**: F010 (merged)
+**Status**: IN PROGRESS
 
 ## Exact next step
-Human: set DEVELOPMENT_TEAM, run the BLOCKERS device checklist (requirement "done when"). (All PRs merged to main 2026-12-01.) Agent: fix any device findings as new features.
+Pre-release review done: issues #16–#22 fixed via PRs #23–#29 (merged into feat/F012). Next: install feat/F012 on device → user device check (lock start/end, travel/TZ end via `.lockEndExact`, app deletable during plain schedule window, picker merge while locked) → PR feat/F012 → main → integrate.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

@@ -75,9 +75,18 @@ final class ScheduleViewModel: ObservableObject {
         return formatter.string(from: reference)
     }
 
+    /// End of the running window; nil outside it. Inside, the schedule can't be changed.
+    var lockedUntil: Date? {
+        saved.isEnabled ? saved.end(ofWindowContaining: now(), calendar: calendar) : nil
+    }
+
     func save() {
         let new = draft
         let old = saved
+        if let end = lockedUntil, new != old {
+            errorMessage = "The schedule can't be changed during its window. " + BlockNowViewModel.lockedMessage(until: end, calendar: calendar)
+            return
+        }
         if new.isEnabled {
             if let error = new.validate() {
                 errorMessage = Self.message(for: error)

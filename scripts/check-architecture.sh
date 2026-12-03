@@ -17,7 +17,7 @@ def v(rule, msg): violations.append(f'VIOLATION rule {rule}: {msg}')
 
 def swift_files(d='.'):
     for root, dirs, files in os.walk(d):
-        dirs[:] = [x for x in dirs if x not in ('.git', 'build') and not x.endswith('.xcodeproj')]
+        dirs[:] = [x for x in dirs if x not in ('.git', 'build', '.claude') and not x.endswith('.xcodeproj')]
         for f in files:
             if f.endswith('.swift'):
                 p = os.path.relpath(os.path.join(root, f))

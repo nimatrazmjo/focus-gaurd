@@ -18,6 +18,22 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-02 — F012 review fixes (issues #16–#22) — merged into feat/F012
+Branch/commit: feat/F012 @ 9108b3c   PRs: #23–#29 (each reviewed by a separate agent, merged into feat/F012)
+Evidence: ./scripts/verify.sh on each PR → final 190 tests, 9 skipped, 0 failures; 0 build warnings; check-architecture clean.
+- #16/#23 toggle no longer shows ON after the monitor ends the lock (isActive re-reads flag).
+- #17/#24 one-off `.lockEndExact` pinned to date+time zone; daily `.lockEnd` fallback. Device acceptance of the one-off schedule UNVERIFIED.
+- #18/#25 denyAppRemoval/requireAutomaticDateAndTime only while a Block now lock runs (DECISIONS + phase 07 criterion updated).
+- #19/#26 lock copy: no absolute promises; names Settings › Screen Time exit; "Blocked in Safari".
+- #20/#27 lock-end preview re-renders each minute (matches stored end).
+- #21/#28 locked picker session merges (old ∪ new): additions kept, removals undone.
+- #22/#29 lock query handler built once.
+Notes: F012 still IN PROGRESS — needs user device check (incl. #17 one-off schedule, #18 delete allowed during schedule window) then PR feat/F012 → main.
+
+## 2026-12-01 — F012 commitment lock — IN PROGRESS (not complete)
+Branch/commit: feat/F012 @ 5497fd5
+Progress so far: ./scripts/verify.sh -> 179 tests, 9 skipped, 0 failures; check-architecture clean; signed build installed on the user's iPhone via devicectl. Evaluator pass running; device check by user pending. Note: check-architecture now skips `.claude/` (agent worktrees).
+
 ## 2026-12-01 — integration: F001–F011 merged to main
 Branch/commit: main @ 7a32793   PRs: #1–#12
 Evidence:

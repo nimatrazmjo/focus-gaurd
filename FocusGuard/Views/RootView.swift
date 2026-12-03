@@ -35,13 +35,19 @@ struct RootView: View {
         }
         // Runs on appear and on every change: each (re)approval resumes the schedule and re-applies
         // shields a revoke may have dropped. A revoke itself changes nothing (it may be a stale read).
-        .task(id: auth.state) { if auth.state == .approved { schedule.resume() } }
+        .task(id: auth.state) {
+            if auth.state == .approved {
+                schedule.resume()
+                blockNow.refresh()
+            }
+        }
         .onChange(of: scenePhase) { phase in
             switch phase {
             case .background:
                 wasBackgrounded = true
             case .active:
                 auth.refresh(returningFromBackground: wasBackgrounded)
+                if wasBackgrounded && auth.state == .approved { blockNow.refresh() }   // a lock may have ended
                 wasBackgrounded = false
             default:
                 break

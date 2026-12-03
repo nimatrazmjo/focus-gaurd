@@ -20,11 +20,15 @@ final class SelectionViewModel: ObservableObject {
         }
     }
     @Published var isPickerPresented = false
+    @Published private(set) var errorMessage: String?
 
     private let store: AppGroupStore
+    /// Non-nil while blocks are locked (Block now lock or schedule window): nothing may be removed.
+    private let lockedUntil: () -> Date?
 
-    init(store: AppGroupStore) {
+    init(store: AppGroupStore, lockedUntil: @escaping () -> Date? = { nil }) {
         self.store = store
+        self.lockedUntil = lockedUntil
         // Missing or undecodable (e.g. tokens from an older OS) → start empty; the user re-picks.
         self.selection = store.read(FamilyActivitySelection.self, for: .selection) ?? FamilyActivitySelection()
     }
@@ -35,7 +39,37 @@ final class SelectionViewModel: ObservableObject {
                webDomains: selection.webDomainTokens.count)
     }
 
+    var isLocked: Bool { lockedUntil() != nil }
+
     func presentPicker() { isPickerPresented = true }
 
-    func clear() { selection = FamilyActivitySelection() }
+    /// Picker writes go through here: while locked, additions are kept and removals are undone
+    /// (old ∪ new), so one accidental untick never discards the session's additions (#21).
+    func update(_ new: FamilyActivitySelection) {
+        if let end = lockedUntil(), !Self.keepsEverything(of: selection, in: new) {
+            errorMessage = "Can't remove apps or websites while blocking is locked. " + BlockNowViewModel.lockedMessage(until: end, calendar: .autoupdatingCurrent)
+            selection = Self.merging(selection, into: new)
+            objectWillChange.send()   // the picker binding re-reads the kept selection
+            return
+        }
+        errorMessage = nil
+        selection = new
+    }
+
+    /// `new` with every token of `old` it dropped put back.
+    static func merging(_ old: FamilyActivitySelection, into new: FamilyActivitySelection) -> FamilyActivitySelection {
+        var merged = new
+        merged.applicationTokens.formUnion(old.applicationTokens)
+        merged.categoryTokens.formUnion(old.categoryTokens)
+        merged.webDomainTokens.formUnion(old.webDomainTokens)
+        return merged
+    }
+
+    func clear() { update(FamilyActivitySelection()) }
+
+    static func keepsEverything(of old: FamilyActivitySelection, in new: FamilyActivitySelection) -> Bool {
+        new.applicationTokens.isSuperset(of: old.applicationTokens)
+            && new.categoryTokens.isSuperset(of: old.categoryTokens)
+            && new.webDomainTokens.isSuperset(of: old.webDomainTokens)
+    }
 }

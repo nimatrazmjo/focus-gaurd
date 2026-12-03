@@ -5,8 +5,9 @@ import Foundation
 struct BlockStatus: Equatable {
     enum Active: Equatable {
         case off
-        /// "Block now" is on (it wins over the schedule: it stays on past the window's end).
-        case manual
+        /// "Block now" is on (it wins over the schedule: it stays on past the window's end);
+        /// `until` = lock end (nil for a Block now started before locks existed).
+        case manual(until: Date?)
         /// Inside the saved window; shields clear at `untilMinutes`.
         case scheduled(untilMinutes: Int)
         /// Inside the window but nothing is selected, so the monitor has nothing to shield.
@@ -26,11 +27,11 @@ struct BlockStatus: Equatable {
     let nextWindow: Window?
     private let calendar: Calendar
 
-    init(manualBlock: Bool, hasTargets: Bool, schedule: Schedule, now: Date, calendar: Calendar) {
+    init(manualBlock: Bool, manualUntil: Date? = nil, hasTargets: Bool, schedule: Schedule, now: Date, calendar: Calendar) {
         self.calendar = calendar
         let inside = schedule.isEnabled && schedule.contains(now, calendar: calendar)
         if manualBlock {
-            active = .manual
+            active = .manual(until: manualUntil)
         } else if inside {
             active = hasTargets ? .scheduled(untilMinutes: schedule.endMinutes) : .scheduledWithNothingSelected
         } else {
@@ -56,7 +57,8 @@ struct BlockStatus: Equatable {
     var activeText: String {
         switch active {
         case .off: return "Not blocking"
-        case .manual: return "Blocking now (Block now is on)"
+        case .manual(nil): return "Blocking now (Block now is on)"
+        case .manual(let end?): return "Blocking now until \(BlockNowViewModel.dateText(end, calendar: calendar)) (locked)"
         case .scheduled(let end): return "Blocking now until \(time(end)) (schedule)"
         case .scheduledWithNothingSelected: return "Schedule is on, but nothing is selected to block"
         }

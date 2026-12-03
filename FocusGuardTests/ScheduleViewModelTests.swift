@@ -6,8 +6,11 @@ final class FakeScheduler: ActivityScheduling {
     enum Call: Equatable { case start(DeviceActivityName, DeviceActivitySchedule), stop([DeviceActivityName]) }
     private(set) var calls: [Call] = []
     var failNextStart: Error?
+    /// Activities whose start always throws.
+    var failStarts: Set<DeviceActivityName> = []
 
     func startMonitoring(_ activity: DeviceActivityName, during schedule: DeviceActivitySchedule) throws {
+        if failStarts.contains(activity) { throw DeviceActivityCenter.MonitoringError.invalidDateComponents }
         if let error = failNextStart {
             failNextStart = nil
             throw error
@@ -96,13 +99,16 @@ final class ScheduleViewModelTests: XCTestCase {
         XCTAssertEqual(blocker.calls, [.apply(BlockPlan(selection: selection, webDomains: WebDomainList.defaults))])
     }
 
-    func testMovingWindowAwayFromNowClears() {
+    func testMovingWindowAwayFromNowIsRefusedDuringWindow() {
         let vm = makeVM()
         set(vm, (11, 0), (13, 0))
-        vm.save()                                         // inside → applied
+        vm.save()                                         // inside → applied, now locked (F012)
+        let applied = blocker.calls.last
         set(vm, (20, 0), (21, 0))
-        vm.save()                                         // no longer inside → cleared
-        XCTAssertEqual(blocker.calls.last, .clear)
+        vm.save()                                         // would unblock → refused
+        XCTAssertEqual(blocker.calls.last, applied)
+        XCTAssertEqual(vm.saved.startMinutes, 11 * 60)
+        XCTAssertNotNil(vm.errorMessage)
     }
 
     func testDisablingWhileInsideClearsButKeepsManualBlock() {
@@ -110,6 +116,7 @@ final class ScheduleViewModelTests: XCTestCase {
         set(vm, (11, 0), (13, 0))
         vm.save()
         store.write(true, for: .manualBlockActive)
+        clock = ScheduleTests.at(13, 30)                   // window over → schedule unlocked (F012)
         vm.isEnabled = false
         vm.save()
         XCTAssertEqual(scheduler.calls.last, .stop([.dailyFocus]))
@@ -196,10 +203,11 @@ final class ScheduleViewModelTests: XCTestCase {
         XCTAssertFalse(vm.hasChanges)
     }
 
-    func testDisablingInsideWindowClears() {
+    func testDisablingAfterWindowClears() {
         let vm = makeVM()
         set(vm, (11, 0), (13, 0))
         vm.save()                                          // now = 12:00 → applied
+        clock = ScheduleTests.at(13, 30)                   // inside the window it is locked (F012)
         vm.isEnabled = false
         vm.save()
         XCTAssertEqual(blocker.calls.last, .clear)
@@ -283,5 +291,24 @@ final class ScheduleViewModelTests: XCTestCase {
             let d = ScheduleViewModel.date(minutes: m, calendar: cal, now: clock)
             XCTAssertEqual(ScheduleViewModel.minutes(of: d, calendar: cal), m)
         }
+    }
+
+    // MARK: - F012 lock
+
+    func testScheduleLockedDuringItsWindow() {
+        let vm = makeVM()
+        set(vm, (11, 0), (14, 0))
+        vm.save()
+        XCTAssertEqual(vm.lockedUntil, ScheduleTests.at(14, 0))
+        let calls = scheduler.calls
+        vm.isEnabled = false
+        vm.save()
+        XCTAssertTrue(vm.saved.isEnabled, "can't disable inside the window")
+        XCTAssertNotNil(vm.errorMessage)
+        XCTAssertEqual(scheduler.calls, calls)
+        clock = ScheduleTests.at(15, 0)
+        XCTAssertNil(vm.lockedUntil)
+        vm.save()
+        XCTAssertFalse(vm.saved.isEnabled, "allowed once the window ended")
     }
 }

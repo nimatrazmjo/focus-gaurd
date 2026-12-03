@@ -18,7 +18,7 @@ struct HomeView: View {
             .onChange(of: selection.selection) { _ in retarget() }
             .onChange(of: webDomains.domains) { _ in retarget() }
             .familyActivityPicker(isPresented: $selection.isPickerPresented,
-                                  selection: $selection.selection)
+                                  selection: Binding(get: { selection.selection }, set: selection.update))
         }
     }
 
@@ -26,11 +26,14 @@ struct HomeView: View {
         List {
             StatusSection(status: status(at: now))
             BlockNowSection(
-                isBlocking: blockNow.isBlocking,
+                isBlocking: blockNow.isActive(at: now),
+                lockedUntilText: blockNow.lockedUntil.flatMap { $0 > now ? dateText($0) : nil },
                 errorMessage: blockNow.errorMessage,
-                onToggle: { on in
-                    blockNow.setBlocking(on, selection: selection.selection, webDomains: webDomains.domains)
-                }
+                endText: { days, date in BlockLock.end(days: days, from: date, calendar: .autoupdatingCurrent).map(dateText) ?? "" },
+                onStart: { days in
+                    blockNow.start(days: days, selection: selection.selection, webDomains: webDomains.domains)
+                },
+                onStop: { blockNow.stop(selection: selection.selection, webDomains: webDomains.domains) }
             )
             ScheduleSection(
                 isEnabled: $schedule.isEnabled,
@@ -39,10 +42,13 @@ struct HomeView: View {
                 summary: schedule.summary,
                 hasChanges: schedule.hasChanges,
                 errorMessage: schedule.errorMessage,
+                isLocked: schedule.lockedUntil != nil,
                 onSave: schedule.save
             )
             AppSelectionSection(
                 counts: selection.counts,
+                isLocked: selection.isLocked,
+                errorMessage: selection.errorMessage,
                 onChoose: selection.presentPicker,
                 onClear: selection.clear
             )
@@ -52,6 +58,7 @@ struct HomeView: View {
                 errorMessage: webDomains.errorMessage,
                 canAdd: webDomains.canAdd,
                 isDefaultList: webDomains.isDefaultList,
+                isLocked: webDomains.isLocked,
                 onAdd: webDomains.add,
                 onDelete: webDomains.remove(atOffsets:),
                 onReset: webDomains.resetToDefaults
@@ -62,9 +69,13 @@ struct HomeView: View {
     /// Uses the SAVED schedule: an unsaved draft doesn't change what the system does.
     /// Targets use BlockPlan, the same test the monitor uses to skip an empty window.
     private func status(at date: Date) -> BlockStatus {
-        BlockStatus(manualBlock: blockNow.isBlocking,
+        BlockStatus(manualBlock: blockNow.isActive(at: date), manualUntil: blockNow.lockedUntil,
                     hasTargets: !BlockPlan(selection: selection.selection, webDomains: webDomains.domains).isEmpty,
                     schedule: schedule.saved, now: date, calendar: .autoupdatingCurrent)
+    }
+
+    private func dateText(_ date: Date) -> String {
+        BlockNowViewModel.dateText(date, calendar: .autoupdatingCurrent)
     }
 
     private func retarget() {
@@ -74,6 +85,8 @@ struct HomeView: View {
 
 struct AppSelectionSection: View {
     let counts: SelectionViewModel.Counts
+    var isLocked = false
+    var errorMessage: String?
     let onChoose: () -> Void
     let onClear: () -> Void
 
@@ -89,8 +102,13 @@ struct AppSelectionSection: View {
                     LabeledContent("Websites (from picker)", value: "\(counts.webDomains)")
                 }
             }
-            Button(counts.isEmpty ? "Choose Apps" : "Change Selection", action: onChoose)
-            if !counts.isEmpty {
+            Button(counts.isEmpty ? "Choose Apps" : isLocked ? "Add Apps" : "Change Selection", action: onChoose)
+            if let errorMessage {
+                Text(errorMessage)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
+            if !counts.isEmpty && !isLocked {
                 Button("Clear Selection", role: .destructive, action: onClear)
             }
         } header: {

@@ -106,4 +106,28 @@ final class WebDomainsViewModelTests: XCTestCase {
         XCTAssertNil(vm.errorMessage)
         XCTAssertEqual(vm.domains, WebDomainList.defaults)
     }
+
+    // MARK: - F012 lock
+
+    func testLockedRefusesRemovalButAllowsAdding() {
+        let vm = WebDomainsViewModel(store: store, lockedUntil: { ScheduleTests.at(18, 0) })
+        vm.remove(atOffsets: [0])
+        XCTAssertEqual(vm.domains, WebDomainList.defaults)
+        XCTAssertNotNil(vm.errorMessage)
+        vm.draft = "tiktok.com"
+        vm.add()
+        XCTAssertEqual(vm.domains.last, "tiktok.com")
+        vm.resetToDefaults()
+        XCTAssertEqual(vm.domains.last, "tiktok.com", "reset that drops a site is refused")
+        XCTAssertTrue(vm.isLocked)
+    }
+
+    func testLockedAllowsResetThatOnlyAddsBack() {
+        var locked: Date? = nil
+        let vm = WebDomainsViewModel(store: store, lockedUntil: { locked })
+        vm.remove(atOffsets: [0])
+        locked = ScheduleTests.at(18, 0)
+        vm.resetToDefaults()
+        XCTAssertEqual(vm.domains, WebDomainList.defaults)
+    }
 }

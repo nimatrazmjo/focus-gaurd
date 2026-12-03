@@ -7,14 +7,22 @@ struct ScheduleSection: View {
     let summary: String
     let hasChanges: Bool
     let errorMessage: String?
+    var isLocked = false
     let onSave: () -> Void
 
     var body: some View {
         Section {
-            Toggle("Daily schedule", isOn: $isEnabled)
-            if isEnabled {
-                DatePicker("Start", selection: $start, displayedComponents: .hourAndMinute)
-                DatePicker("End", selection: $end, displayedComponents: .hourAndMinute)
+            Group {
+                Toggle("Daily schedule", isOn: $isEnabled)
+                if isEnabled {
+                    DatePicker("Start", selection: $start, displayedComponents: .hourAndMinute)
+                    DatePicker("End", selection: $end, displayedComponents: .hourAndMinute)
+                }
+            }
+            .disabled(isLocked)
+            if isLocked {
+                Label("Locked until the window ends", systemImage: "lock.fill")
+                    .foregroundStyle(.red)
             }
             Text(summary)
                 .font(.footnote)

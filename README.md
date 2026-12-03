@@ -15,7 +15,7 @@ It uses Apple's Screen Time APIs: FamilyControls (individual authorization), Man
 |---|---|
 | Onboarding | Asks for Screen Time access (`.individual`). Denied / revoked access gets its own screen with a retry. |
 | Status | Access state, whether blocking is on now and why, next scheduled window. Refreshes every minute. |
-| Block now | Toggle: shields the selected apps and blocks the website list immediately. Refuses only when there is nothing at all to block (no apps picked **and** an empty website list); with the default list it blocks the websites even before you pick apps. |
+| Block now | Toggle: asks how long to lock (1 day – 1 year), then shields the selected apps and blocks the website list immediately. **Can't be turned off until the lock ends**; it turns off by itself then, even with the app closed. Refuses only when there is nothing at all to block (no apps picked **and** an empty website list). |
 | Schedule | One daily window (overnight allowed, min 15 min). Applies and clears blocks via the monitor extension, even when the app is closed. |
 | Apps to block | `FamilyActivityPicker`: you pick Facebook and Instagram (iOS only lets the app block what you pick). |
 | Websites to block | Web filter list, defaults: `facebook.com`, `instagram.com`, `m.facebook.com`, `fb.com`, `l.instagram.com`. Add / remove / restore defaults (max 50). |
@@ -24,6 +24,10 @@ It uses Apple's Screen Time APIs: FamilyControls (individual authorization), Man
 Rules (see `.harness/DECISIONS.md`):
 - Blocks are on when **Block now is on or the time is inside the saved window**, and there is
   something to block (picked apps/categories/sites, or a non-empty website list). Turning Block now off inside a window keeps the schedule's blocks.
+- While Block now is locked or the schedule window runs, nothing can be unblocked early: apps and
+  websites can only be added (not removed) and the schedule can't be changed during its window.
+- Only while Block now is locked: no app (FocusGuard included) can be deleted, and the date & time
+  must stay on "Set Automatically". A plain schedule window doesn't restrict either.
 - Revoking Screen Time access changes no saved state; when access is granted again the app
   re-registers the schedule and re-applies blocks.
 
@@ -33,6 +37,9 @@ Known limits (MVP):
   Only websites picked in the app picker get FocusGuard's shield.
 - Safari is covered by the system web filter; other browsers (e.g. Chrome) must be checked by hand.
 - The Screen Time APIs **don't work in the Simulator**: you need a physical iPhone.
+- The lock can't stop you turning off FocusGuard's access in Settings › Screen Time (iOS always
+  allows it); that removes the blocks. If access is allowed again before the lock ends, the blocks
+  come back.
 
 ## Build and run
 
@@ -109,21 +116,22 @@ Install with Xcode (Run). Then:
 2. **Pick apps**: Apps to block → Choose Apps → search and select Facebook and Instagram → Done.
    The section shows "Apps 2".
 3. **Block now** (requirement "done when" #1–2):
-   - Turn Block now on → open Facebook and Instagram: both show the FocusGuard shield
+   - Turn Block now on → pick 1 day → Start Blocking. The toggle is greyed out with "Locked until
+     <tomorrow, same time>"; you can't remove apps/websites or delete any app.
+   - Open Facebook and Instagram: both show the FocusGuard shield
      ("Facebook is blocked", or "This app is blocked" if iOS gives no name; red shield icon, one
      Close button). Close returns to the Home Screen;
      reopening still shows the shield.
    - In Safari open facebook.com, instagram.com and m.facebook.com → Safari's Restricted page.
      Check Chrome by hand.
-   - Turn Block now off (outside a schedule window) → everything opens again.
+   - When the lock ends (a day later, outside a schedule window) Block now turns off by itself →
+     everything opens again.
 4. **Schedule** (requirement "done when" #3): turn Daily schedule on, set a window starting in
    ~2 minutes and lasting ≥15 minutes, tap **Save Schedule**, then **force-quit FocusGuard**. At the start time
    the apps are shielded; at the end they open again. Status flips within a minute if the app is open.
 5. **Edge cases**:
-   - Inside a window, turn Block now on then off → the apps stay blocked until the window ends.
-   - Inside a window, pick an extra app → it is blocked at once. Clear Selection → app shields
-     lift, but the websites stay blocked until the window ends (the website list is still
-     non-empty). Empty the website list too to lift everything.
+   - Inside a window, pick an extra app → it is blocked at once. Removing apps or websites and
+     changing the schedule are refused until the window ends.
    - Settings → Screen Time → turn off FocusGuard's access → the app shows its access screen
      ("Access Turned Off", or the onboarding screen with a "turned off" notice, depending on the
      status iOS reports). Re-allow it → blocks come back; the next window still fires.

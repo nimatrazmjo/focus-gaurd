@@ -11,6 +11,11 @@ struct BlockNowSection: View {
 
     @State private var isPickingDuration = false
 
+    // Says what FocusGuard enforces, never what iOS can't prevent (Settings › Screen Time) (#19).
+    static let lockedFooter = "FocusGuard won't let you turn this off until the lock ends. It turns off by itself then."
+    static let unlockedFooter = "Selected apps and websites are blocked until you turn this off."
+    static let offFooter = "Turn on to block the selected apps and websites for 1 day up to 1 year. FocusGuard won't let you turn it off early."
+
     var body: some View {
         Section {
             Toggle(isOn: Binding(get: { isBlocking }, set: { $0 ? (isPickingDuration = true) : onStop() })) {
@@ -29,11 +34,7 @@ struct BlockNowSection: View {
                     .foregroundStyle(.red)
             }
         } footer: {
-            Text(lockedUntilText != nil
-                 ? "Can't be turned off until the lock ends. It turns off by itself then."
-                 : isBlocking
-                    ? "Selected apps and websites are blocked until you turn this off."
-                    : "Turn on to block the selected apps and websites for 1 day up to 1 year. FocusGuard won't let you turn it off early.")
+            Text(lockedUntilText != nil ? Self.lockedFooter : isBlocking ? Self.unlockedFooter : Self.offFooter)
         }
         .sheet(isPresented: $isPickingDuration) {
             LockDurationSheet(endText: endText, onStart: { days in
@@ -54,7 +55,7 @@ struct LockDurationSheet: View {
 
     /// Honest about the one exit iOS always allows (#19): FocusGuard can't stop the user
     /// revoking its Screen Time access in Settings.
-    static let commitmentFooter = "Until then FocusGuard won't let you turn blocking off, remove apps or websites, or delete FocusGuard. It ends by itself. Turning off FocusGuard's Screen Time access in Settings also ends it."
+    static let commitmentFooter = "Until then FocusGuard won't let you turn blocking off, remove apps or websites, or delete FocusGuard. It ends by itself. Turning off FocusGuard's Screen Time access in Settings removes the blocks."
 
     static let presets: [(String, Int)] = [("1 day", 1), ("3 days", 3), ("1 week", 7), ("2 weeks", 14),
                                            ("1 month", 30), ("3 months", 90), ("6 months", 182), ("1 year", 365)]

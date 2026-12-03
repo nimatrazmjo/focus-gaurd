@@ -5,7 +5,7 @@ import Foundation
 /// The "Block now" toggle with its commitment lock. Remembers the choice and the lock end in the
 /// App Group and lets the shared shield rule (`ScheduledBlockHandler.reconcile`) decide what is
 /// shielded, so Block now and the schedule never undo each other. While the lock runs Block now
-/// can't be turned off; at the end the `.lockEnd` monitor (or the next app open) turns it off.
+/// can't be turned off; at the end the `.lockEndExact`/`.lockEnd` monitors (or the next app open) turns it off.
 @MainActor
 final class BlockNowViewModel: ObservableObject {
     @Published private(set) var isBlocking: Bool

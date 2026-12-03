@@ -43,15 +43,26 @@ final class SelectionViewModel: ObservableObject {
 
     func presentPicker() { isPickerPresented = true }
 
-    /// Picker writes go through here: while locked only additions are kept.
+    /// Picker writes go through here: while locked, additions are kept and removals are undone
+    /// (old ∪ new), so one accidental untick never discards the session's additions (#21).
     func update(_ new: FamilyActivitySelection) {
         if let end = lockedUntil(), !Self.keepsEverything(of: selection, in: new) {
             errorMessage = "Can't remove apps or websites while blocking is locked. " + BlockNowViewModel.lockedMessage(until: end, calendar: .autoupdatingCurrent)
+            selection = Self.merging(selection, into: new)
             objectWillChange.send()   // the picker binding re-reads the kept selection
             return
         }
         errorMessage = nil
         selection = new
+    }
+
+    /// `new` with every token of `old` it dropped put back.
+    static func merging(_ old: FamilyActivitySelection, into new: FamilyActivitySelection) -> FamilyActivitySelection {
+        var merged = new
+        merged.applicationTokens.formUnion(old.applicationTokens)
+        merged.categoryTokens.formUnion(old.categoryTokens)
+        merged.webDomainTokens.formUnion(old.webDomainTokens)
+        return merged
     }
 
     func clear() { update(FamilyActivitySelection()) }

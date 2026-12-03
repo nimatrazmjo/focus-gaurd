@@ -115,6 +115,21 @@ final class SelectionViewModelTests: XCTestCase {
         XCTAssertTrue(vm.isLocked)
     }
 
+    /// #21: one session that adds and removes keeps the additions; only removals are undone.
+    func testLockedSessionWithRemovalKeepsAdditions() throws {
+        let old = try SelectionFixtures.selection(apps: 2)                 // apps 1, 2
+        let new = try SelectionFixtures.selection(apps: 1, categories: 1)  // app 1 kept, app 2 dropped, category added
+        var locked: Date? = nil
+        let vm = SelectionViewModel(store: store, lockedUntil: { locked })
+        vm.update(old)
+        locked = ScheduleTests.at(18, 0)
+        vm.update(new)
+        XCTAssertEqual(vm.selection.applicationTokens, old.applicationTokens, "dropped app restored")
+        XCTAssertEqual(vm.selection.categoryTokens, new.categoryTokens, "added category kept")
+        XCTAssertNotNil(vm.errorMessage, "removal still reported")
+        XCTAssertEqual(store.read(FamilyActivitySelection.self, for: .selection), vm.selection, "merge persisted")
+    }
+
     func testUnlockedAllowsRemoval() throws {
         let vm = SelectionViewModel(store: store, lockedUntil: { nil })
         vm.update(try SelectionFixtures.selection(apps: 2))

@@ -15,11 +15,11 @@
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified
-- **Date**: 2026-12-01
+- **Date**: 2026-12-02 (feat/F012 after review fixes #23–#29: 190 tests, 9 skipped, 0 fail, 0 warnings, arch clean)
 - **init**: n/a (scripts/init.sh not yet implemented; verify.sh covers build + boundaries)
 - **Full suite + check-architecture**: green — `./scripts/verify.sh` BUILD SUCCEEDED, 0 warnings, 151 sim tests (8 skipped: 2 × iOS 26.4-only, 6 opt-in renders), entitlements ok, check-architecture clean
 - **E2E**: F002 device E2E pending — BLOCKED on DEVELOPMENT_TEAM; simulator-rendered screens in `.harness/evidence/F002/`
-- **Git**: main @ 7a32793 (all PRs #1–#12 merged; verify green on main: 151 tests, 0 fail, arch clean)
+- **Git**: feat/F012 @ 9108b3c (review issues #16–#22 fixed + merged into it; not yet on main). main @ 7a32793 (all PRs #1–#12 merged; verify green on main: 151 tests, 0 fail, arch clean)
 
 ## Next step
 See CURRENT_TASK.md.

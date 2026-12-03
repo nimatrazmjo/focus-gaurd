@@ -20,10 +20,13 @@ struct FocusGuardApp: App {
         store: .shared
     )
 
+    /// Built once: `lockedUntil()` runs on every render and minute tick, and a new handler per
+    /// call allocated a BlockManager + ManagedSettingsStore each time (#22).
+    private static let lockQuery = ScheduledBlockHandler(store: .shared, blocker: BlockManager())
+
     /// Block now lock or schedule window: while either runs, nothing may be removed.
     private static func lockedUntil() -> Date? {
-        ScheduledBlockHandler(store: .shared, blocker: BlockManager())
-            .lockedUntil(now: Date(), calendar: .autoupdatingCurrent)
+        lockQuery.lockedUntil(now: Date(), calendar: .autoupdatingCurrent)
     }
 
     init() {

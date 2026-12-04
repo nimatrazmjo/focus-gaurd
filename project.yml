@@ -12,8 +12,8 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: "JWM7HLYZ68"
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
 
 targets:
   FocusGuard:
@@ -28,6 +28,8 @@ targets:
     info:
       path: FocusGuard/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusGuard
         UILaunchScreen: {}
         UIRequiresFullScreen: true
@@ -57,6 +59,8 @@ targets:
     info:
       path: DeviceActivityMonitorExtension/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusGuard Monitor
         NSExtension:
           NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
@@ -81,6 +85,8 @@ targets:
     info:
       path: ShieldConfigurationExtension/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusGuard Shield
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
@@ -106,6 +112,8 @@ targets:
     info:
       path: ShieldActionExtension/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: FocusGuard Shield Action
         NSExtension:
           NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service

@@ -7,10 +7,10 @@
 **Feature**: F012 — commitment lock
 **Phase**: 07 — `phases/PHASE-07-COMMITMENT-LOCK.md`
 **Depends on**: F010 (merged)
-**Status**: IN PROGRESS
+**Status**: IN REVIEW (merged #31, shipped in 1.0)
 
 ## Exact next step
-Pre-release review done: issues #16–#22 fixed via PRs #23–#29 (merged into feat/F012). Next: install feat/F012 on device → user device check (lock start/end, travel/TZ end via `.lockEndExact`, app deletable during plain schedule window, picker merge while locked) → PR feat/F012 → main → integrate.
+1.0 (3) is in App Review (submitted 2026-12-07). Next: (a) handle the review result — if rejected, fix, bump CURRENT_PROJECT_VERSION ≥ 4, upload, resubmit (docs/RELEASE.md); (b) close F012: run the Evaluator on main + record device checklist results (lock start/end, travel/TZ end via `.lockEndExact`, picker merge while locked) → mark COMPLETE in ROADMAP + phase 07 + CHANGELOG.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

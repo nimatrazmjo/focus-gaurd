@@ -53,7 +53,7 @@ these tags + `LANES.md`.
 - [x] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `COMPLETE`
 
 ## Phase 07 — Commitment lock (post-MVP, user request 2026-12-01)
-- [ ] **F012** — lock Block now 1–365 days (auto-unblock at end), lock edits during locks/windows, deny app removal + manual clock — `deps: F010` · `par: solo` — `IN PROGRESS`
+- [ ] **F012** — lock Block now 1–365 days (auto-unblock at end), lock edits during locks/windows, deny app removal + manual clock — `deps: F010` · `par: solo` — `IN REVIEW` (merged #31, shipped in 1.0; Evaluator PASS + device checklist not yet recorded)
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)
 MAX_LANES=1 → build order: F001 → F002 → {F003, F004} → F005 → F006 → {F007, F008} → F009 → F010 → F011.

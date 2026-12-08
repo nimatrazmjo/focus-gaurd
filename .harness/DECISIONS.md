@@ -10,6 +10,11 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 
 <!-- decisions go below -->
 
+- 2026-12-07 — Release: iPhone-only. TARGETED_DEVICE_FAMILY must be set per target in project.yml (XcodeGen target presets override the project-level value with "1,2"). Shipping 1.0 iPhone-only means iPad can be added later but, once shipped with iPad, never removed.
+- 2026-12-07 — Version/build live only in project.yml (MARKETING_VERSION / CURRENT_PROJECT_VERSION); Info.plists reference them. Bump CURRENT_PROJECT_VERSION for every App Store upload.
+- 2026-12-07 — One privacy manifest in Shared/ (compiled into all targets) declares UserDefaults reasons 1C8F.1 (App Group) + CA92.1 (.standard fallback); no tracking, no data collected. Re-check if new required-reason APIs are added.
+- 2026-12-07 — Store copy says "no in-app unlock" (not "can't be undone"): revoking Screen Time access lifts blocks (guideline 2.3.1).
+
 - 2026-11-30 — ObservableObject (not @Observable): @Observable needs iOS 17; min target is 16.0.
 - 2026-11-30 — Swift 5 language mode (SWIFT_VERSION 5.0) on Xcode 27 toolchain: avoids Swift 6 strict-concurrency churn with Screen Time API types.
 - 2026-11-30 — "Full suite" = scripts/verify.sh: unsigned generic-iOS build + host-less `FocusGuardTests` unit tests on simulator (Shared logic only; iPhone 17 Pro / iOS 26.2, override via SIM_DEST) + check-architecture. Screen Time runtime behaviour is device-only (manual checklist). Test target is a 5th target beyond the spec's 4 — user asked for simulated tests.

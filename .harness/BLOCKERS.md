@@ -4,7 +4,7 @@ Open blockers first. Close a blocker by moving it to Resolved with the fix + dat
 out-of-scope temptation (scope-guard) also lands here until it becomes a real ROADMAP feature.
 
 ## Open
-- 2026-12-01 — DEVICE CHECKLIST (blocked on DEVELOPMENT_TEAM): F002 fresh install → Allow →
+- 2026-12-01 — DEVICE CHECKLIST (unblocked 2026-12-03: team set, app installed on device; not yet run/recorded): F002 fresh install → Allow →
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";
   relaunch keeps selection; Clear resets; home list renders (no host-less screenshot possible).
@@ -32,13 +32,13 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   window (Console: category block "reconcile" lines, monitor logs auth=… at each boundary); revoke
   + re-grant while the app is backgrounded (no state change seen) → shields after next launch?;
   relaunch inside a window → no visible shield flicker from resume's stop→start.
-- 2026-11-30 — DEVELOPMENT_TEAM empty in project.yml; device run needs Team ID + family-controls capability on all 4 bundle ids (human).
 ```
 (id | opened | feature | description | what would unblock it)
 --- none ---
 ```
 
 ## Resolved
+- 2026-12-03 — DEVELOPMENT_TEAM: set to JWM7HLYZ68 in project.yml (PR #14); device install + App Store distribution signing work.
 - 2026-11-30 — git remote: origin = github.com/nimatrazmjo/focus-gaurd.
 ```
 (id | resolved | how)

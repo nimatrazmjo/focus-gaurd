@@ -1,7 +1,7 @@
 # Phase 07 — Commitment lock (post-MVP, user request 2026-12-01)
 
 ## F012 — lock blocks so they can't be undone early
-**Status**: IN PROGRESS
+**Status**: IN REVIEW (merged to main via #31 and shipped in App Store 1.0 (3); Evaluator PASS + device checklist still to record)
 **Depends on**: F010 (merged)
 
 User: "once I blocked, I should not be able to unblock for specific amount of time … it should be

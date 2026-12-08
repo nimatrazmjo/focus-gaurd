@@ -18,6 +18,17 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-07 — Release 1.0 (build 3) submitted to App Review
+Branch/commit: main @ a860638   PRs: #32 release guide, #33 release prep, #34 iPhone-only (each reviewed by a separate agent, merged)
+Evidence:
+  - ./scripts/verify.sh on #33 and #34 → 190 tests, 9 skipped, 0 failures; check-architecture clean.
+  - Release archive (`xcodebuild archive`, Release, generic iOS) → app + 3 extensions all 1.0 (3), UIDeviceFamily [1], PrivacyInfo.xcprivacy in each bundle.
+  - `xcodebuild -exportArchive` (app-store-connect, upload) → "Upload succeeded" for builds 1, 2, 3; App Store distribution profiles for all 4 bundle ids include family-controls.
+  - Dev build installed on a physical iPhone via devicectl; user screenshots show Block now locked + status (device run of F012 lock).
+  - User submitted 1.0 (3) for App Review in App Store Connect 2026-12-07.
+Changes: Shared/PrivacyInfo.xcprivacy (UserDefaults 1C8F.1/CA92.1); Info.plists read $(MARKETING_VERSION)/$(CURRENT_PROJECT_VERSION) (were hardcoded 1.0/1); TARGETED_DEVICE_FAMILY "1" per target (XcodeGen presets forced "1,2" → ASC demanded iPad screenshots); docs/APP_STORE_METADATA.md + docs/PRIVACY.md.
+Notes: build 1 = 1.0 (1) without manifest, build 2 = iPad-capable; only build 3 is attached to 1.0. Next upload must be build ≥ 4. F012 still lacks a recorded Evaluator PASS (see ROADMAP).
+
 ## 2026-12-02 — F012 review fixes (issues #16–#22) — merged into feat/F012
 Branch/commit: feat/F012 @ 9108b3c   PRs: #23–#29 (each reviewed by a separate agent, merged into feat/F012)
 Evidence: ./scripts/verify.sh on each PR → final 190 tests, 9 skipped, 0 failures; 0 build warnings; check-architecture clean.

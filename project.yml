@@ -11,9 +11,9 @@ settings:
     SWIFT_VERSION: "5.0"                   # Swift 5 language mode
     TARGETED_DEVICE_FAMILY: "1"
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: ""                   # set your Team ID (or in Xcode Signing tab)
+    DEVELOPMENT_TEAM: "JWM7HLYZ68"
     MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "2"
 
 targets:
   FocusGuard:

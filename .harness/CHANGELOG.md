@@ -18,6 +18,18 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-09 — Release 1.0 (build 4) uploaded after entitlement rejection
+Branch/commit: main @ 6517a8a   PRs: #37 build 3 → 4 (merged); #36 closed (stale base, superseded)
+Evidence:
+  - App Review rejected 1.0 (3): "app uses Screen Time APIs but not submitted with the Family Controls entitlement".
+  - Apple assigned Family Controls (Distribution) entitlement to account 2026-12-09.
+  - Pre-commit ./scripts/verify.sh on #37 → green (device build, full sim suite, check-architecture clean).
+  - `xcodebuild archive` (Release, generic iOS, -allowProvisioningUpdates) → ARCHIVE SUCCEEDED, CFBundleVersion 4.
+  - `xcodebuild -exportArchive` (app-store-connect, export) → IPA; `codesign -d --entitlements` on app + 3 appex: family-controls true, get-task-allow false, profiles "iOS Team Store Provisioning Profile: com.nimat.focusguard[.monitor|.shieldaction|.shieldconfig]".
+  - `xcodebuild -exportArchive` (destination upload) → "Upload succeeded".
+Changes: project.yml CURRENT_PROJECT_VERSION 3 → 4.
+Notes: 2026-12-07 entry claimed distribution profiles included family-controls for build 3 — App Review disagreed; distribution entitlement was not yet granted then. Correction recorded here. Pending: user attaches build 4 + resubmits. Next upload needs build ≥ 5.
+
 ## 2026-12-07 — Release 1.0 (build 3) submitted to App Review
 Branch/commit: main @ a860638   PRs: #32 release guide, #33 release prep, #34 iPhone-only (each reviewed by a separate agent, merged)
 Evidence:

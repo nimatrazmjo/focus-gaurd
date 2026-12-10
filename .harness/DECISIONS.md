@@ -10,6 +10,8 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 
 <!-- decisions go below -->
 
+- 2026-12-09 — Before every App Store upload, export with method app-store-connect and check each bundle's signed entitlements (`codesign -d --entitlements`) for `com.apple.developer.family-controls` — App Review rejects automatically without it (build 3). The development entitlement alone does not cover distribution.
+
 - 2026-12-07 — Release: iPhone-only. TARGETED_DEVICE_FAMILY must be set per target in project.yml (XcodeGen target presets override the project-level value with "1,2"). Shipping 1.0 iPhone-only means iPad can be added later but, once shipped with iPad, never removed.
 - 2026-12-07 — Version/build live only in project.yml (MARKETING_VERSION / CURRENT_PROJECT_VERSION); Info.plists reference them. Bump CURRENT_PROJECT_VERSION for every App Store upload.
 - 2026-12-07 — One privacy manifest in Shared/ (compiled into all targets) declares UserDefaults reasons 1C8F.1 (App Group) + CA92.1 (.standard fallback); no tracking, no data collected. Re-check if new required-reason APIs are added.

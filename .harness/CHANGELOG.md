@@ -18,13 +18,15 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-20 — F013 pure usage core — IN PROGRESS (Evaluator pending)
-Branch/commit: feat/F013 @ 333934b   PR: (not yet)
+## 2026-12-20 — F013 pure usage core — COMPLETE
+Branch/commit: feat/F013 @ 9932c83   PR: (see PROJECT_STATE)
 Evidence:
-  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 210 tests, 9 skipped, 0 failures; check-architecture clean
-  - new tests: UsageWindowTests (6), UsageComparisonTests (11), UsageFormatTests (3)
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 212 tests, 9 skipped, 0 failures; check-architecture clean (re-run by Evaluator, clean tree)
+  - tests: UsageWindowTests (6), UsageComparisonTests (13: pairs, like-for-like paired average, missing≠0, first day, out-of-window/future, summing, TZ shift ±11 h both ways, DST spring/fall, Sunday-first), UsageFormatTests (2), UsageReportContextIDTests (1)
   - e2e: N/A — not user-facing (sprint-F013 §3)
-Notes: Phase 08 opened (DECISIONS 2026-12-20), F012 gate waived by user.
+  - edge cases: empty, partial week, DST 23/25 h, time zone, midnight, year boundary, locale week start, non-finite input
+Evaluator: r1 REVISE (todayFilter missing, unpaired averages flipped delta, ±12 h edge, ∞ crash, test gaps) -> fixed. r2: acceptance=5 correctness=5 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.7 (PASS)
+Notes: F015 must handle "no pair" (last week empty) — thisWeekAverage is nil then; show this-week-only average.
 
 ## 2026-12-09 — Release 1.0 (build 4) uploaded after entitlement rejection
 Branch/commit: main @ 6517a8a   PRs: #37 build 3 → 4 (merged); #36 closed (stale base, superseded)

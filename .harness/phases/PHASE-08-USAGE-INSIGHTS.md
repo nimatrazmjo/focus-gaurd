@@ -9,17 +9,17 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 "continue one by one to finish all of this" → Phase 08 starts with F012 open (DECISIONS 2026-12-20).
 
 ## F013 — pure usage core (Shared)
-**Status**: IN PROGRESS · **Depends on**: F012 (waived) · `par: solo`
+**Status**: COMPLETE · **Depends on**: F012 (waived) · `par: solo`
 
 ### Acceptance criteria
-- [ ] `UsageWindow.comparisonInterval(now:calendar:)` = first day of LAST week (locale `firstWeekday`) → start of tomorrow; same value for any two `now` on one day.
-- [ ] `UsageWindow.filter(now:calendar:)` = `.daily(during: comparisonInterval)`, users `.all`, devices `[.iPhone]`.
-- [ ] `UsageComparison` builds 7 weekday pairs in locale order: this week / last week duration, `nil` = no data (distinct from 0), future days nil, today flagged.
-- [ ] Like-for-like averages: this week's COMPLETED days (before today; today is partial) that have data in BOTH weeks vs the same weekdays of last week; delta fraction nil when last week has no data or 0, and on the week's first day.
-- [ ] Segments bucketed by midpoint + calendar day arithmetic (DST 23 h / 25 h days, time-zone shift of under 12 h stays on its day (exactly 12 h+ is ambiguous: out of scope)); out-of-window segments ignored; multiple data sets summed.
-- [ ] `UsageFormat`: duration text ("3h 12m", "45m", "<1m", "0m") and delta text ("↑12%", "↓8%", "—").
-- [ ] `UsageReportContextID` raw ids unique and stable (cross-process contract host ↔ extension).
-- [ ] Unit tests for all above (firstWeekday 1/2, DST spring/fall, year boundary); check-architecture clean; full verify green.
+- [x] `UsageWindow.comparisonInterval(now:calendar:)` = first day of LAST week (locale `firstWeekday`) → start of tomorrow; same value for any two `now` on one day.
+- [x] `UsageWindow.filter(now:calendar:)` = `.daily(during: comparisonInterval)`, users `.all`, devices `[.iPhone]`.
+- [x] `UsageComparison` builds 7 weekday pairs in locale order: this week / last week duration, `nil` = no data (distinct from 0), future days nil, today flagged.
+- [x] Like-for-like averages: this week's COMPLETED days (before today; today is partial) that have data in BOTH weeks vs the same weekdays of last week; delta fraction nil when last week has no data or 0, and on the week's first day.
+- [x] Segments bucketed by midpoint + calendar day arithmetic (DST 23 h / 25 h days, time-zone shift of under 12 h stays on its day (exactly 12 h+ is ambiguous: out of scope)); out-of-window segments ignored; multiple data sets summed.
+- [x] `UsageFormat`: duration text ("3h 12m", "45m", "<1m", "0m") and delta text ("↑12%", "↓8%", "—").
+- [x] `UsageReportContextID` raw ids unique and stable (cross-process contract host ↔ extension).
+- [x] Unit tests for all above (firstWeekday 1/2, DST spring/fall, year boundary); check-architecture clean; full verify green.
 
 ## F014 — report extension target + usage screen
 **Status**: NOT STARTED · **Depends on**: F013 · `par: solo`

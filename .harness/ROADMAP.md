@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 11 / 18 COMPLETE (61%)
+**Progress**: 12 / 18 COMPLETE (67%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -56,7 +56,7 @@ these tags + `LANES.md`.
 - [ ] **F012** — lock Block now 1–365 days (auto-unblock at end), lock edits during locks/windows, deny app removal + manual clock — `deps: F010` · `par: solo` — `IN REVIEW` (merged #31, shipped in 1.0; Evaluator PASS + device checklist not yet recorded)
 
 ## Phase 08 — Usage insights (post-MVP, user request 2026-12-20; F012 gate waived)
-- [ ] **F013** — pure usage core: UsageWindow, UsageComparison, UsageFormat, UsageReportContextID + tests — `deps: F012 (waived)` · `par: solo` — `IN PROGRESS`
+- [x] **F013** — pure usage core: UsageWindow, UsageComparison, UsageFormat, UsageReportContextID + tests — `deps: F012 (waived)` · `par: solo` — `COMPLETE`
 - [ ] **F014** — UsageReportExtension (ExtensionKit) target, layer/entitlement checks, Home → Usage screen hosting the report — `deps: F013` · `par: solo` — `NOT STARTED`
 - [ ] **F015** — week-comparison chart (this vs last week per weekday, avg delta headline) — `deps: F014` · `par: solo` — `NOT STARTED`
 - [ ] **F016** — today-by-hour chart — `deps: F015` · `par: solo` — `NOT STARTED`

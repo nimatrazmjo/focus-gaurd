@@ -12,12 +12,18 @@ struct UsageReportHost: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var now = Date()
     @State private var refreshKey = 0
+    @State private var wasBackgrounded = false
 
     var body: some View {
         DeviceActivityReport(.weekComparison, filter: UsageWindow.filter(now: now, calendar: .autoupdatingCurrent))
             .id(refreshKey)
             .onChange(of: scenePhase) { phase in
-                if phase == .active { refresh("foreground") }
+                // Only after a real background: Control Center / alerts (inactive → active) don't reload.
+                if phase == .background { wasBackgrounded = true }
+                if phase == .active && wasBackgrounded {
+                    wasBackgrounded = false
+                    refresh("foreground")
+                }
             }
             .task {
                 for await _ in NotificationCenter.default.notifications(named: .NSCalendarDayChanged) {

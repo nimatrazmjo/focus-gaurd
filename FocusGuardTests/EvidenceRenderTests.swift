@@ -160,5 +160,9 @@ final class EvidenceRenderTests: XCTestCase {
             .padding(24).frame(maxHeight: .infinity, alignment: .top), feature: "F014")
         try render("02-report-summary", report(Self.usageFixture()), feature: "F014")
         try render("03-report-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F014")
+        // Spinner draws as a placeholder in ImageRenderer; the report stands in with the fixture.
+        try render("04-usage-screen", UsagePanel(report: AnyView(WeekComparisonView(comparison: Self.usageFixture())),
+                                                 showHint: true).padding(24).frame(maxHeight: .infinity, alignment: .top),
+                   feature: "F014")
     }
 }

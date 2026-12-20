@@ -42,6 +42,7 @@ targets:
       - target: DeviceActivityMonitorExtension
       - target: ShieldConfigurationExtension
       - target: ShieldActionExtension
+      - target: UsageReportExtension
       - sdk: FamilyControls.framework
       - sdk: ManagedSettings.framework
       - sdk: DeviceActivity.framework
@@ -130,10 +131,35 @@ targets:
       - sdk: ManagedSettings.framework
       - sdk: DeviceActivity.framework
 
+  UsageReportExtension:
+    type: extensionkit-extension   # ExtensionKit: embedded in FocusGuard.app/Extensions/
+    platform: iOS
+    sources: [UsageReportExtension, Shared]
+    entitlements:
+      path: UsageReportExtension/UsageReportExtension.entitlements
+      properties:
+        com.apple.developer.family-controls: true   # NO App Group: usage data stays in this process
+    info:
+      path: UsageReportExtension/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: FocusGuard Usage
+        EXAppExtensionAttributes:
+          EXExtensionPointIdentifier: com.apple.deviceactivityui.report-extension
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"   # target-level: XcodeGen presets override project-level
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_ID_ROOT).usagereport
+    dependencies:
+      - sdk: FamilyControls.framework
+      - sdk: ManagedSettings.framework
+      - sdk: DeviceActivity.framework
+
   FocusGuardTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [FocusGuardTests, Shared, FocusGuard/ViewModels, FocusGuard/Views]   # host-less: Shared + VMs + views (evidence renders)
+    sources: [FocusGuardTests, Shared, FocusGuard/ViewModels, FocusGuard/Views, UsageReportExtension/Views]   # host-less: Shared + VMs + views (evidence renders)
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"   # target-level: XcodeGen presets override project-level

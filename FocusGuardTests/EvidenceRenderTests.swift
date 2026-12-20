@@ -134,5 +134,31 @@ final class EvidenceRenderTests: XCTestCase {
         try render("04-denied", AccessDeniedView(isRevoked: false, isRequesting: false, errorMessage: nil, onRetry: {}), feature: "F002")
         try render("05-denied-revoked", AccessDeniedView(isRevoked: true, isRequesting: false, errorMessage: nil, onRetry: {}), feature: "F002")
     }
-}
 
+    // MARK: usage (Phase 08) — the real report is blank in the simulator; fixtures stand in.
+
+    /// Thursday 2026-12-17 14:00 UTC; last week 4 h/day, this week 3 h/day, today `today` h so far.
+    static func usageFixture(lastWeek: [Double]? = Array(repeating: 4, count: 7),
+                             thisWeek: [Double] = [3, 3, 3, 1]) -> UsageComparison {
+        let c = UsageWindowTests.calendar()
+        func sample(_ day: Int, _ hours: Double) -> UsageSample {
+            let start = UsageWindowTests.date(c, 2026, 12, day)
+            return UsageSample(interval: DateInterval(start: start, end: c.date(byAdding: .day, value: 1, to: start)!),
+                               duration: hours * 3600)
+        }
+        let last = (lastWeek ?? []).enumerated().map { sample(7 + $0.offset, $0.element) }
+        let this = thisWeek.enumerated().map { sample(14 + $0.offset, $0.element) }
+        return UsageComparison(samples: last + this, now: UsageWindowTests.date(c, 2026, 12, 17, 14), calendar: c)
+    }
+
+    func testRenderUsageScreenF014() throws {
+        func report(_ u: UsageComparison) -> some View {
+            WeekComparisonView(comparison: u).frame(height: 460).padding(24)
+                .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-home-row", VStack(alignment: .leading) { UsageSection(report: AnyView(EmptyView())) }
+            .padding(24).frame(maxHeight: .infinity, alignment: .top), feature: "F014")
+        try render("02-report-summary", report(Self.usageFixture()), feature: "F014")
+        try render("03-report-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F014")
+    }
+}

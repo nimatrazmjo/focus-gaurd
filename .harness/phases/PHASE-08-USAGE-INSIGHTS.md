@@ -22,7 +22,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] Unit tests for all above (firstWeekday 1/2, DST spring/fall, year boundary); check-architecture clean; full verify green.
 
 ## F014 — report extension target + usage screen
-**Status**: NOT STARTED · **Depends on**: F013 · `par: solo`
+**Status**: IN PROGRESS · **Depends on**: F013 · `par: solo`
 
 ### Acceptance criteria
 - [ ] New ExtensionKit target `UsageReportExtension` (`extensionkit-extension`, bundle `$(BUNDLE_ID_ROOT).usagereport`, point `com.apple.deviceactivityui.report-extension`), entitlements family-controls only — NO App Group; embedded in `FocusGuard.app/Extensions/`.

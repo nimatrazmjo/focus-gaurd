@@ -4,17 +4,16 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F013 — pure usage core
+**Feature**: F014 — report extension target + usage screen
 **Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
-**Depends on**: F012 (gate waived, DECISIONS 2026-12-20)
-**Status**: IN PROGRESS (feat/F013 @ 333934b; verify green)
+**Depends on**: F013 (COMPLETE, PR #39) + chore/harness-phase-08 (PR #40)
+**Status**: IN PROGRESS (feat/F014)
 
 ## Exact next step
-Evaluator on F013 → fix findings → mark COMPLETE + CHANGELOG → push + PR + review. Then
-chore/harness-phase-08 (scope-guard Phase 08, layer rules 2/3/4/7, check-architecture,
-check-entitlements) → F014 (UsageReportExtension target + Usage screen) → F015 → F016 → F017 →
-F018 (blocked on user: Family Controls distribution request for com.nimat.focusguard.usagereport).
-Parked: F012 close-out (Evaluator + device checklist) and App Store resubmit of 1.0 (4).
+Evaluator on F014 → fix → COMPLETE + CHANGELOG → push + PR (base chore/harness-phase-08).
+Then F015 chart (handle "no pair" headline: last week empty → this-week-only average) → F016 →
+F017 → F018 (blocked: user Family Controls distribution request for .usagereport, BLOCKERS).
+Parked: F012 close-out; 1.0 (4) resubmit.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

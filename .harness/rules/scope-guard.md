@@ -5,16 +5,23 @@ the leash. The active phase is whatever `PROJECT_STATE.md` says. Building ahead 
 defect, not initiative. Phases are gated (ROADMAP.md order); a phase's features may not start
 until the previous phase's completion criteria pass.
 
-## Current phase: Phase 06 — Status, edge cases, docs
+## Current phase: Phase 08 — Usage insights (Phase 07 gate waived by user, DECISIONS 2026-12-20)
 
 ### In scope (current phase only)
-- F009 — status screen: auth state, active block, next window.
-- F010 — edge cases: empty selection, auth revoked mid-schedule, Block now OFF inside a window.
-- F011 — README: developer portal steps, distribution entitlement request, device test script.
+- F013 — pure usage core (Shared): window/filter, week comparison, formatting, context ids.
+- F014 — UsageReportExtension (ExtensionKit) target + Home → Usage screen hosting the report.
+- F015 — week-comparison chart (this vs last week per weekday + headline delta).
+- F016 — today-by-hour chart.
+- F017 — top 5 apps this vs last week.
+- F018 — release 1.1 (distribution entitlement for .usagereport, codesign `Extensions/`).
+- Still open from Phase 07: F012 close-out (Evaluator + device checklist).
 
-### Off-limits until their phase (do NOT build now)
-- (none — Phase 06 is the last MVP phase)
-- Never (MVP): usage thresholds, Live Activities, widgets, iCloud, analytics, paywall, unlock button, third-party deps.
+### Off-limits (do NOT build now)
+- Usage data leaving the device in any form: network, App Group writes from the report
+  extension, export/share of numbers, telemetry/analytics SDKs.
+- iOS 26.4 `DeviceActivityData.activityData` direct API (deferred, DECISIONS 2026-12-20).
+- Usage thresholds / time limits (DeviceActivityEvent), Live Activities, widgets, iCloud,
+  paywall, unlock button, third-party deps.
 
 ## Rules of the guard
 1. If a task tempts you outside the current phase, stop. Note it in `BLOCKERS.md` (or as a

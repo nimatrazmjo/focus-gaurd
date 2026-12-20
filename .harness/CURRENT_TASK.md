@@ -4,13 +4,17 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F012 — commitment lock
-**Phase**: 07 — `phases/PHASE-07-COMMITMENT-LOCK.md`
-**Depends on**: F010 (merged)
-**Status**: IN REVIEW (merged #31, shipped in 1.0)
+**Feature**: F013 — pure usage core
+**Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
+**Depends on**: F012 (gate waived, DECISIONS 2026-12-20)
+**Status**: IN PROGRESS (feat/F013 @ 333934b; verify green)
 
 ## Exact next step
-1.0 (3) rejected 2026-12-09 (no Family Controls distribution entitlement); entitlement approved, 1.0 (4) uploaded 2026-12-09. Next: (a) user: in App Store Connect attach build 4 to 1.0, reply to App Review, resubmit; handle result — if rejected, fix, bump CURRENT_PROJECT_VERSION ≥ 5, upload, resubmit (docs/RELEASE.md); (b) close F012: run the Evaluator on main + record device checklist results (lock start/end, travel/TZ end via `.lockEndExact`, picker merge while locked) → mark COMPLETE in ROADMAP + phase 07 + CHANGELOG.
+Evaluator on F013 → fix findings → mark COMPLETE + CHANGELOG → push + PR + review. Then
+chore/harness-phase-08 (scope-guard Phase 08, layer rules 2/3/4/7, check-architecture,
+check-entitlements) → F014 (UsageReportExtension target + Usage screen) → F015 → F016 → F017 →
+F018 (blocked on user: Family Controls distribution request for com.nimat.focusguard.usagereport).
+Parked: F012 close-out (Evaluator + device checklist) and App Store resubmit of 1.0 (4).
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

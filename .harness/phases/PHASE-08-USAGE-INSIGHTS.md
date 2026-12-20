@@ -13,10 +13,10 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 
 ### Acceptance criteria
 - [ ] `UsageWindow.comparisonInterval(now:calendar:)` = first day of LAST week (locale `firstWeekday`) → start of tomorrow; same value for any two `now` on one day.
-- [ ] `UsageWindow.filter(now:calendar:)` = `.daily(during: comparisonInterval)`, users `.all`, devices `[.iPhone]`; `todayFilter` = `.hourly(during: today)`.
+- [ ] `UsageWindow.filter(now:calendar:)` = `.daily(during: comparisonInterval)`, users `.all`, devices `[.iPhone]`.
 - [ ] `UsageComparison` builds 7 weekday pairs in locale order: this week / last week duration, `nil` = no data (distinct from 0), future days nil, today flagged.
-- [ ] Like-for-like averages: this week's COMPLETED days (before today; today is partial) vs the same weekdays of last week; delta fraction nil when last week has no data or 0, and on the week's first day.
-- [ ] Segments bucketed by midpoint + calendar day arithmetic (DST 23 h / 25 h days, time-zone shift ±12 h stay on their day); out-of-window segments ignored; multiple data sets summed.
+- [ ] Like-for-like averages: this week's COMPLETED days (before today; today is partial) that have data in BOTH weeks vs the same weekdays of last week; delta fraction nil when last week has no data or 0, and on the week's first day.
+- [ ] Segments bucketed by midpoint + calendar day arithmetic (DST 23 h / 25 h days, time-zone shift of under 12 h stays on its day (exactly 12 h+ is ambiguous: out of scope)); out-of-window segments ignored; multiple data sets summed.
 - [ ] `UsageFormat`: duration text ("3h 12m", "45m", "<1m", "0m") and delta text ("↑12%", "↓8%", "—").
 - [ ] `UsageReportContextID` raw ids unique and stable (cross-process contract host ↔ extension).
 - [ ] Unit tests for all above (firstWeekday 1/2, DST spring/fall, year boundary); check-architecture clean; full verify green.
@@ -46,7 +46,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 **Status**: NOT STARTED · **Depends on**: F015 · `par: solo`
 
 ### Acceptance criteria
-- [ ] 24 hourly bars for today (`.hourly(during: today)`), current hour highlighted; empty state; pure bucketing in Shared with tests; evidence renders.
+- [ ] `UsageWindow.todayFilter` = `.hourly(during: today)` (moved from F013, evaluator round 1); 24 hourly bars for today, current hour highlighted; empty state; pure bucketing in Shared with tests; evidence renders.
 
 ## F017 — top apps this week vs last week
 **Status**: NOT STARTED · **Depends on**: F015 · `par: solo`

@@ -94,14 +94,34 @@ final class UsageComparisonTests: XCTestCase {
         XCTAssertEqual(u.days[1].thisWeek, 1.5 * h)
     }
 
-    func testTimeZoneShiftKeepsDay() {
-        // Segment recorded in Tokyo (UTC+9) for Tue 15th, read on a UTC calendar.
-        var tokyo = UsageWindowTests.calendar("Asia/Tokyo")
-        tokyo.firstWeekday = 2
-        let u = UsageComparison(samples: [UsageSample(interval: day(15, cal: tokyo), duration: 2 * h)],
-                                now: thursday, calendar: c)
-        XCTAssertEqual(u.days[1].thisWeek, 2 * h)
-        XCTAssertNil(u.days[0].thisWeek)
+    func testTimeZoneShiftUnder12HoursKeepsDay() {
+        // Tue 15th recorded in another zone, read on a UTC calendar: both directions, up to 11 h.
+        for tz in ["Asia/Tokyo", "Etc/GMT-11", "Etc/GMT+11", "America/Los_Angeles", "Pacific/Honolulu"] {
+            let u = UsageComparison(samples: [UsageSample(interval: day(15, cal: UsageWindowTests.calendar(tz)), duration: 2 * h)],
+                                    now: thursday, calendar: c)
+            XCTAssertEqual(u.days.map(\.thisWeek), [nil, 2 * h, nil, nil, nil, nil, nil], tz)
+        }
+    }
+
+    func testMissingDayInOneWeekIsLeftOutOfBothAverages() {
+        // This week Mon missing (phone off), Tue/Wed 3 h; last week Mon 10 h, Tue/Wed 2 h.
+        let samples = [sample(7, 10), sample(8, 2), sample(9, 2), sample(15, 3), sample(16, 3)]
+        let u = UsageComparison(samples: samples, now: thursday, calendar: c)
+        XCTAssertEqual(u.thisWeekAverage, 3 * h)
+        XCTAssertEqual(u.lastWeekSameSpanAverage, 2 * h, "Monday has no pair: left out")
+        XCTAssertEqual(u.delta!, 0.5, accuracy: 1e-9)
+    }
+
+    func testSpringForwardDayBucketsCorrectly() {
+        let ny = UsageWindowTests.calendar("America/New_York")
+        // Spring forward Sun 2026-03-08 (23 h day). Now: Tue 03-10.
+        let s = UsageWindowTests.date(ny, 2026, 3, 8)
+        let sunday = DateInterval(start: s, end: ny.date(byAdding: .day, value: 1, to: s)!)
+        XCTAssertEqual(sunday.duration, 23 * h)
+        let u = UsageComparison(samples: [UsageSample(interval: sunday, duration: 1 * h)],
+                                now: UsageWindowTests.date(ny, 2026, 3, 10, 9), calendar: ny)
+        XCTAssertEqual(u.days.map(\.lastWeek), [nil, nil, nil, nil, nil, nil, 1 * h])
+        XCTAssertEqual(u.todayIndex, 1)
     }
 
     func testDSTDaysBucketCorrectly() {

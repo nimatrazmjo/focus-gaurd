@@ -25,10 +25,13 @@ struct UsageComparison: Equatable {
 
     var today: Day { days[todayIndex] }
 
-    /// Completed days of this week (before today) with data.
-    var thisWeekAverage: TimeInterval? { Self.mean(days[..<todayIndex].compactMap(\.thisWeek)) }
-    /// The same weekdays of last week — like for like with `thisWeekAverage`.
-    var lastWeekSameSpanAverage: TimeInterval? { Self.mean(days[..<todayIndex].compactMap(\.lastWeek)) }
+    /// Completed days (before today) with data in BOTH weeks: like for like, so a day missing
+    /// from one week (phone off, new device) can't flip the comparison.
+    private var pairedDays: [Day] { days[..<todayIndex].filter { $0.thisWeek != nil && $0.lastWeek != nil } }
+    /// This week's daily average over `pairedDays`.
+    var thisWeekAverage: TimeInterval? { Self.mean(pairedDays.compactMap(\.thisWeek)) }
+    /// Last week's daily average over the same weekdays.
+    var lastWeekSameSpanAverage: TimeInterval? { Self.mean(pairedDays.compactMap(\.lastWeek)) }
     /// All of last week's days with data (the chart's reference line).
     var lastWeekAverage: TimeInterval? { Self.mean(days.compactMap(\.lastWeek)) }
 
@@ -46,7 +49,8 @@ struct UsageComparison: Equatable {
         let todayOffset = Self.dayOffset(from: lastWeekStart, to: now, calendar: calendar) ?? 7
         let todayIndex = min(max(todayOffset - 7, 0), 6)
 
-        // Bucket by midpoint: a time-zone change shifts a segment's edges but not its day.
+        // Bucket by midpoint: a time-zone change of under 12 h shifts a segment's edges but not
+        // its day (exactly 12 h is ambiguous for any rule: the midpoint lands on midnight).
         var buckets = [TimeInterval?](repeating: nil, count: 14)
         for sample in samples {
             let mid = sample.interval.start.addingTimeInterval(sample.interval.duration / 2)

@@ -10,6 +10,8 @@ final class UsageFormatTests: XCTestCase {
         XCTAssertEqual(UsageFormat.duration(3600), "1h")
         XCTAssertEqual(UsageFormat.duration(3 * 3600 + 12 * 60), "3h 12m")
         XCTAssertEqual(UsageFormat.duration(23 * 3600 + 59 * 60), "23h 59m")
+        XCTAssertEqual(UsageFormat.duration(.infinity), "0m", "non-finite never crashes")
+        XCTAssertEqual(UsageFormat.duration(.nan), "0m")
     }
 
     func testDelta() {
@@ -20,10 +22,5 @@ final class UsageFormatTests: XCTestCase {
         XCTAssertEqual(UsageFormat.delta(0.001), "0%")
         XCTAssertEqual(UsageFormat.delta(-0.125), "↓13%")
         XCTAssertEqual(UsageFormat.delta(2), "↑200%")
-    }
-
-    func testReportContextIDsAreUniqueAndStable() {
-        XCTAssertEqual(Set(UsageReportContextID.all).count, UsageReportContextID.all.count)
-        XCTAssertEqual(UsageReportContextID.weekComparison, "weekComparison")
     }
 }

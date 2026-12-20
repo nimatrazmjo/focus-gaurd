@@ -18,6 +18,14 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-20 — F013 pure usage core — IN PROGRESS (Evaluator pending)
+Branch/commit: feat/F013 @ 333934b   PR: (not yet)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 210 tests, 9 skipped, 0 failures; check-architecture clean
+  - new tests: UsageWindowTests (6), UsageComparisonTests (11), UsageFormatTests (3)
+  - e2e: N/A — not user-facing (sprint-F013 §3)
+Notes: Phase 08 opened (DECISIONS 2026-12-20), F012 gate waived by user.
+
 ## 2026-12-09 — Release 1.0 (build 4) uploaded after entitlement rejection
 Branch/commit: main @ 6517a8a   PRs: #37 build 3 → 4 (merged); #36 closed (stale base, superseded)
 Evidence:

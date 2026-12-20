@@ -4,8 +4,8 @@
 
 ## Where we are
 - **Phase**: 08 — Usage insights (F012/Phase 07 gate waived by user 2026-12-20; 01–06 COMPLETE). **Release 1.0: build 3 rejected 2026-12-09 (missing Family Controls distribution entitlement); build 4 uploaded 2026-12-09 with entitlement — awaiting user to attach + resubmit.**
-- **Active feature(s)**: F014 — IN PROGRESS (feat/F014, stacked on chore/harness-phase-08 #40 → feat/F013 #39). F012 still IN REVIEW.
-- **Overall progress**: 12 / 18 features COMPLETE (67%)
+- **Active feature(s)**: F014 COMPLETE (feat/F014, Evaluator PASS 4.2). PRs: #39 F013, #40 harness, F014 PR next. Next F015. F012 still IN REVIEW.
+- **Overall progress**: 13 / 18 features COMPLETE (72%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)

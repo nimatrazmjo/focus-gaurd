@@ -22,15 +22,15 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] Unit tests for all above (firstWeekday 1/2, DST spring/fall, year boundary); check-architecture clean; full verify green.
 
 ## F014 — report extension target + usage screen
-**Status**: IN PROGRESS · **Depends on**: F013 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F013 · `par: solo`
 
 ### Acceptance criteria
-- [ ] New ExtensionKit target `UsageReportExtension` (`extensionkit-extension`, bundle `$(BUNDLE_ID_ROOT).usagereport`, point `com.apple.deviceactivityui.report-extension`), entitlements family-controls only — NO App Group; embedded in `FocusGuard.app/Extensions/`.
-- [ ] Layer rules amended + enforced: rule 2 exception (report extension must use SwiftUI; allow-list), rule 3 covers the new target, rule 4 `FocusGuard/Reports/` carve-out, rule 7 (extension never touches AppGroupStore/UserDefaults/URLSession/FileManager; Charts only there).
-- [ ] check-entitlements covers the 5th file and asserts the App Group is absent.
-- [ ] Home row "Screen time" pushes a Usage screen that hosts the report (fixed height, loading placeholder behind it, refresh on foreground + day change); footer says data stays on this iPhone.
-- [ ] Views never import DeviceActivity (report injected from the composition root).
-- [ ] README: 5th bundle id + distribution entitlement request.
+- [x] New ExtensionKit target `UsageReportExtension` (`extensionkit-extension`, bundle `$(BUNDLE_ID_ROOT).usagereport`, point `com.apple.deviceactivityui.report-extension`), entitlements family-controls only — NO App Group; embedded in `FocusGuard.app/Extensions/`.
+- [x] Layer rules amended + enforced: rule 2 exception (report extension must use SwiftUI; allow-list), rule 3 covers the new target, rule 4 `FocusGuard/Reports/` carve-out, rule 7 (extension never touches AppGroupStore/UserDefaults/URLSession/FileManager; Charts only there).
+- [x] check-entitlements covers the 5th file and asserts the App Group is absent.
+- [x] Home row "Screen time" pushes a Usage screen that hosts the report (fixed height, loading placeholder behind it, refresh on foreground + day change); footer says data stays on this iPhone.
+- [x] Views never import DeviceActivity (report injected from the composition root).
+- [x] README: 5th bundle id + distribution entitlement request.
 
 ## F015 — week comparison chart
 **Status**: NOT STARTED · **Depends on**: F014 · `par: solo`

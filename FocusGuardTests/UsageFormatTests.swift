@@ -23,4 +23,13 @@ final class UsageFormatTests: XCTestCase {
         XCTAssertEqual(UsageFormat.delta(-0.125), "↓13%")
         XCTAssertEqual(UsageFormat.delta(2), "↑200%")
     }
+
+    func testFlatAndSpokenDelta() {
+        XCTAssertTrue(UsageFormat.isFlat(0.0025))
+        XCTAssertTrue(UsageFormat.isFlat(0))
+        XCTAssertFalse(UsageFormat.isFlat(0.006))
+        XCTAssertEqual(UsageFormat.spokenDelta(-0.28), "down 28 percent")
+        XCTAssertEqual(UsageFormat.spokenDelta(0.12), "up 12 percent")
+        XCTAssertEqual(UsageFormat.spokenDelta(0.001), "no change")
+    }
 }

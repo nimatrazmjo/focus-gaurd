@@ -12,7 +12,7 @@ struct WeekComparisonView: View {
                 WeekHeadline(comparison: comparison)
                 WeekChart(comparison: comparison)
                     .frame(height: 240)
-                Text("Lighter bar: today so far.")
+                Text(caption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             } else {
@@ -26,16 +26,26 @@ struct WeekComparisonView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding()
         .background(.background)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // the host frame is fixed: keep it from clipping
+    }
+
+    private var caption: String {
+        var parts = ["Lighter bar: today so far."]
+        if let average = comparison.lastWeekAverage {
+            parts.insert("Dashed line: last week's daily average (\(UsageFormat.duration(average))).", at: 0)
+        }
+        return parts.joined(separator: " ")
     }
 }
 
-/// "Daily average this week 3h ↓25%" (like for like) + today so far vs the same day last week.
+/// "Daily average this week 3h" (all completed days) + like-for-like change vs last week
+/// + today so far vs the same day last week.
 struct WeekHeadline: View {
     let comparison: UsageComparison
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            if let average = comparison.delta != nil ? comparison.thisWeekAverage : comparison.thisWeekCompletedAverage {
+            if let average = comparison.thisWeekCompletedAverage {
                 Text("Daily average this week")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -43,21 +53,17 @@ struct WeekHeadline: View {
                     Text(UsageFormat.duration(average))
                         .font(.largeTitle.bold())
                     if let delta = comparison.delta {
-                        // Less screen time is the goal: down is good.
                         Text(UsageFormat.delta(delta))
                             .font(.headline)
-                            .foregroundStyle(delta > 0 ? Color.orange : Color.green)
+                            .foregroundStyle(Self.color(for: delta))
+                            .accessibilityLabel(UsageFormat.spokenDelta(delta))
                     }
                 }
-                if comparison.delta != nil, let before = comparison.lastWeekSameSpanAverage {
-                    Text("vs \(UsageFormat.duration(before)) on the same days last week")
+                if let line = comparisonLine {
+                    Text(line)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                Text(todayLine)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 4)
             } else {
                 // First day of the week (or no completed day with data): today is all there is.
                 Text("Today so far")
@@ -65,21 +71,42 @@ struct WeekHeadline: View {
                     .foregroundStyle(.secondary)
                 Text(UsageFormat.duration(comparison.today.thisWeek ?? 0))
                     .font(.largeTitle.bold())
-                if let last = comparison.today.lastWeek {
-                    Text("Last \(comparison.today.symbol): \(UsageFormat.duration(last))")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
             }
+            Text(todayLine)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
         }
         .accessibilityElement(children: .combine)
     }
 
-    private var todayLine: String {
-        let today = "Today so far \(UsageFormat.duration(comparison.today.thisWeek ?? 0))"
-        guard let last = comparison.today.lastWeek else { return today }
-        return today + " · last \(comparison.today.symbol) \(UsageFormat.duration(last))"
+    /// Less screen time is the goal: down is good, up is a warning, ~0% is neutral.
+    static func color(for delta: Double) -> Color {
+        UsageFormat.isFlat(delta) ? .secondary : delta > 0 ? .orange : .green
     }
+
+    /// The change compares only days with data in both weeks; say so when that isn't every day.
+    private var comparisonLine: String? {
+        guard comparison.delta != nil, let before = comparison.lastWeekSameSpanAverage,
+              let now = comparison.thisWeekAverage else { return nil }
+        if comparison.pairedDayCount == comparison.completedDayCount {
+            return "vs \(UsageFormat.duration(before)) on the same days last week"
+        }
+        let days = comparison.pairedDayCount == 1 ? "1 day" : "\(comparison.pairedDayCount) days"
+        return "\(UsageFormat.duration(now)) vs \(UsageFormat.duration(before)) on the \(days) both weeks have data"
+    }
+
+    private var todayLine: String {
+        let hasAverage = comparison.thisWeekCompletedAverage != nil
+        var parts: [String] = []
+        if hasAverage { parts.append("Today so far \(UsageFormat.duration(comparison.today.thisWeek ?? 0))") }
+        if let last = comparison.today.lastWeek { parts.append("last \(comparison.today.symbol) \(UsageFormat.duration(last))") }
+        return parts.joined(separator: " · ").capitalizedFirst
+    }
+}
+
+private extension String {
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }
 
 /// Grouped bars per weekday (locale order): last week gray, this week accent, today lighter
@@ -129,11 +156,6 @@ struct WeekChart: View {
                 RuleMark(y: .value("Last week's daily average", average / 3600))
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     .foregroundStyle(Color.secondary)
-                    .annotation(position: .top, alignment: .leading) {
-                        Text("Last week avg \(UsageFormat.duration(average))")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
                     .accessibilityLabel("Last week's daily average")
                     .accessibilityValue(UsageFormat.duration(average))
             }

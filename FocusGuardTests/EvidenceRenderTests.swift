@@ -146,7 +146,8 @@ final class EvidenceRenderTests: XCTestCase {
             return UsageSample(interval: DateInterval(start: start, end: c.date(byAdding: .day, value: 1, to: start)!),
                                duration: hours * 3600)
         }
-        let last = (lastWeek ?? []).enumerated().map { sample(7 + $0.offset, $0.element) }
+        // A negative value means "no data that day" (no sample).
+        let last = (lastWeek ?? []).enumerated().filter { $0.element >= 0 }.map { sample(7 + $0.offset, $0.element) }
         let this = thisWeek.enumerated().map { sample(14 + $0.offset, $0.element) }
         return UsageComparison(samples: last + this, now: UsageWindowTests.date(c, 2026, 12, nowDay, nowHour), calendar: c)
     }
@@ -182,5 +183,7 @@ final class EvidenceRenderTests: XCTestCase {
         try render("06-light-minutes", report(Self.usageFixture(lastWeek: [0.3, 0.2, 0.4, 0.25, 0.1, 0.5, 0.2],
                                                                 thisWeek: [0.2, 0.1, 0.35, 0.05])), feature: "F015")
         try render("07-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F015")
+        try render("08-partial-last-week", report(Self.usageFixture(lastWeek: [0, 0, 3].enumerated().map { $0.offset == 2 ? $0.element : -1 },
+                                                                    thisWeek: [2, 4, 9, 0.5])), feature: "F015")
     }
 }

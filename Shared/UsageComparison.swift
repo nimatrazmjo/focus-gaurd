@@ -27,6 +27,8 @@ struct UsageComparison: Equatable {
 
     /// Completed days (before today) with data in BOTH weeks: like for like, so a day missing
     /// from one week (phone off, new device) can't flip the comparison.
+    var pairedDayCount: Int { pairedDays.count }
+    var completedDayCount: Int { days[..<todayIndex].filter { $0.thisWeek != nil }.count }
     private var pairedDays: [Day] { days[..<todayIndex].filter { $0.thisWeek != nil && $0.lastWeek != nil } }
     /// This week's daily average over `pairedDays`.
     var thisWeekAverage: TimeInterval? { Self.mean(pairedDays.compactMap(\.thisWeek)) }

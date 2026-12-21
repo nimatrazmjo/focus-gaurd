@@ -58,7 +58,7 @@ these tags + `LANES.md`.
 ## Phase 08 — Usage insights (post-MVP, user request 2026-12-20; F012 gate waived)
 - [x] **F013** — pure usage core: UsageWindow, UsageComparison, UsageFormat, UsageReportContextID + tests — `deps: F012 (waived)` · `par: solo` — `COMPLETE`
 - [x] **F014** — UsageReportExtension (ExtensionKit) target, layer/entitlement checks, Home → Usage screen hosting the report — `deps: F013` · `par: solo` — `COMPLETE`
-- [ ] **F015** — week-comparison chart (this vs last week per weekday, avg delta headline) — `deps: F014` · `par: solo` — `NOT STARTED`
+- [ ] **F015** — week-comparison chart (this vs last week per weekday, avg delta headline) — `deps: F014` · `par: solo` — `IN PROGRESS`
 - [ ] **F016** — today-by-hour chart — `deps: F015` · `par: solo` — `NOT STARTED`
 - [ ] **F017** — top 5 apps this vs last week — `deps: F015` · `par: solo` — `NOT STARTED`
 - [ ] **F018** — release 1.1 (distribution entitlement for .usagereport, build ≥5, codesign Extensions/) — `deps: F015` · `par: solo` — `NOT STARTED`

@@ -32,6 +32,9 @@ struct UsageComparison: Equatable {
     var thisWeekAverage: TimeInterval? { Self.mean(pairedDays.compactMap(\.thisWeek)) }
     /// Last week's daily average over the same weekdays.
     var lastWeekSameSpanAverage: TimeInterval? { Self.mean(pairedDays.compactMap(\.lastWeek)) }
+    /// This week's completed days with data, paired or not: the headline when last week has no
+    /// data to compare with (new device, Screen Time just turned on).
+    var thisWeekCompletedAverage: TimeInterval? { Self.mean(days[..<todayIndex].compactMap(\.thisWeek)) }
     /// All of last week's days with data (the chart's reference line).
     var lastWeekAverage: TimeInterval? { Self.mean(days.compactMap(\.lastWeek)) }
 

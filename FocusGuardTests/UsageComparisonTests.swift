@@ -146,4 +146,11 @@ final class UsageComparisonTests: XCTestCase {
         XCTAssertEqual(u.days.map(\.symbol), ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"])
         XCTAssertEqual(u.todayIndex, 4)
     }
+
+    func testCompletedAverageWithoutLastWeek() {
+        let u = UsageComparison(samples: [sample(14, 2), sample(15, 4), sample(17, 9)], now: thursday, calendar: c)
+        XCTAssertNil(u.thisWeekAverage, "no pairs")
+        XCTAssertNil(u.delta)
+        XCTAssertEqual(u.thisWeekCompletedAverage, 3 * h, "Mon + Tue; Wed missing; today excluded")
+    }
 }

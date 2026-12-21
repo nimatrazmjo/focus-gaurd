@@ -33,7 +33,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] README: 5th bundle id + distribution entitlement request.
 
 ## F015 — week comparison chart
-**Status**: NOT STARTED · **Depends on**: F014 · `par: solo`
+**Status**: IN PROGRESS · **Depends on**: F014 · `par: solo`
 
 ### Acceptance criteria
 - [ ] Grouped bars per weekday: last week (gray) vs this week (accent); today marked "so far"; future days empty; dashed rule at last week's daily average; y axis hours.

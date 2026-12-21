@@ -139,7 +139,7 @@ final class EvidenceRenderTests: XCTestCase {
 
     /// Thursday 2026-12-17 14:00 UTC; last week 4 h/day, this week 3 h/day, today `today` h so far.
     static func usageFixture(lastWeek: [Double]? = Array(repeating: 4, count: 7),
-                             thisWeek: [Double] = [3, 3, 3, 1]) -> UsageComparison {
+                             thisWeek: [Double] = [3, 3, 3, 1], nowDay: Int = 17, nowHour: Int = 14) -> UsageComparison {
         let c = UsageWindowTests.calendar()
         func sample(_ day: Int, _ hours: Double) -> UsageSample {
             let start = UsageWindowTests.date(c, 2026, 12, day)
@@ -148,7 +148,7 @@ final class EvidenceRenderTests: XCTestCase {
         }
         let last = (lastWeek ?? []).enumerated().map { sample(7 + $0.offset, $0.element) }
         let this = thisWeek.enumerated().map { sample(14 + $0.offset, $0.element) }
-        return UsageComparison(samples: last + this, now: UsageWindowTests.date(c, 2026, 12, 17, 14), calendar: c)
+        return UsageComparison(samples: last + this, now: UsageWindowTests.date(c, 2026, 12, nowDay, nowHour), calendar: c)
     }
 
     func testRenderUsageScreenF014() throws {
@@ -164,5 +164,23 @@ final class EvidenceRenderTests: XCTestCase {
         try render("04-usage-screen", UsagePanel(report: AnyView(WeekComparisonView(comparison: Self.usageFixture())),
                                                  showHint: true).padding(24).frame(maxHeight: .infinity, alignment: .top),
                    feature: "F014")
+    }
+
+    func testRenderWeekChartF015() throws {
+        func report(_ u: UsageComparison) -> some View {
+            WeekComparisonView(comparison: u).frame(height: 460).padding(24)
+                .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-full-week", report(Self.usageFixture(lastWeek: [4, 5, 3.5, 4, 6, 7, 5],
+                                                            thisWeek: [3, 4.2, 2.5, 3, 3.5, 5, 1.2], nowDay: 20, nowHour: 18)),
+                   feature: "F015")
+        try render("02-partial-week", report(Self.usageFixture()), feature: "F015")
+        try render("03-first-day", report(Self.usageFixture(thisWeek: [0.75], nowDay: 14, nowHour: 11)), feature: "F015")
+        try render("04-no-last-week", report(Self.usageFixture(lastWeek: nil, thisWeek: [2, 1.5, 3, 0.5])), feature: "F015")
+        try render("05-heavy", report(Self.usageFixture(lastWeek: [13, 14, 12, 15, 16, 11, 13], thisWeek: [14, 15.5, 13, 6])),
+                   feature: "F015")
+        try render("06-light-minutes", report(Self.usageFixture(lastWeek: [0.3, 0.2, 0.4, 0.25, 0.1, 0.5, 0.2],
+                                                                thisWeek: [0.2, 0.1, 0.35, 0.05])), feature: "F015")
+        try render("07-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F015")
     }
 }

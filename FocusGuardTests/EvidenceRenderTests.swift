@@ -154,7 +154,7 @@ final class EvidenceRenderTests: XCTestCase {
 
     func testRenderUsageScreenF014() throws {
         func report(_ u: UsageComparison) -> some View {
-            WeekComparisonView(comparison: u).frame(height: 460).padding(24)
+            WeekComparisonView(comparison: u).frame(height: 500).padding(24)
                 .frame(maxHeight: .infinity, alignment: .top)
         }
         try render("01-home-row", VStack(alignment: .leading) { UsageSection(report: AnyView(EmptyView())) }
@@ -169,7 +169,7 @@ final class EvidenceRenderTests: XCTestCase {
 
     func testRenderWeekChartF015() throws {
         func report(_ u: UsageComparison) -> some View {
-            WeekComparisonView(comparison: u).frame(height: 460).padding(24)
+            WeekComparisonView(comparison: u).frame(height: 500).padding(24)
                 .frame(maxHeight: .infinity, alignment: .top)
         }
         try render("01-full-week", report(Self.usageFixture(lastWeek: [4, 5, 3.5, 4, 6, 7, 5],
@@ -183,7 +183,7 @@ final class EvidenceRenderTests: XCTestCase {
         try render("06-light-minutes", report(Self.usageFixture(lastWeek: [0.3, 0.2, 0.4, 0.25, 0.1, 0.5, 0.2],
                                                                 thisWeek: [0.2, 0.1, 0.35, 0.05])), feature: "F015")
         try render("07-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F015")
-        try render("08-partial-last-week", report(Self.usageFixture(lastWeek: [0, 0, 3].enumerated().map { $0.offset == 2 ? $0.element : -1 },
+        try render("08-partial-last-week", report(Self.usageFixture(lastWeek: [-1, -1, 3],
                                                                     thisWeek: [2, 4, 9, 0.5])), feature: "F015")
     }
 }

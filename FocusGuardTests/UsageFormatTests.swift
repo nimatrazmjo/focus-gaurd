@@ -28,6 +28,7 @@ final class UsageFormatTests: XCTestCase {
         XCTAssertTrue(UsageFormat.isFlat(0.0025))
         XCTAssertTrue(UsageFormat.isFlat(0))
         XCTAssertFalse(UsageFormat.isFlat(0.006))
+        XCTAssertFalse(UsageFormat.isFlat(.nan), "never crashes")
         XCTAssertEqual(UsageFormat.spokenDelta(-0.28), "down 28 percent")
         XCTAssertEqual(UsageFormat.spokenDelta(0.12), "up 12 percent")
         XCTAssertEqual(UsageFormat.spokenDelta(0.001), "no change")

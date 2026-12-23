@@ -12,7 +12,7 @@ enum UsageFormat {
     }
 
     /// Rounds to 0% (shown neutral, neither up nor down).
-    static func isFlat(_ fraction: Double) -> Bool { Int((abs(fraction) * 100).rounded()) == 0 }
+    static func isFlat(_ fraction: Double) -> Bool { fraction.isFinite && Int((abs(fraction) * 100).rounded()) == 0 }
 
     /// VoiceOver: "down 28 percent", "up 12 percent", "no change".
     static func spokenDelta(_ fraction: Double) -> String {

@@ -11,10 +11,11 @@ struct WeekComparisonView: View {
             if comparison.hasData {
                 WeekHeadline(comparison: comparison)
                 WeekChart(comparison: comparison)
-                    .frame(height: 240)
+                    .frame(minHeight: 160, maxHeight: 240)   // gives way to text, never the reverse
                 Text(caption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text("No Screen Time data yet")
                     .font(.headline)
@@ -52,7 +53,9 @@ struct WeekHeadline: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(UsageFormat.duration(average))
                         .font(.largeTitle.bold())
-                    if let delta = comparison.delta {
+                    // Only beside the number when it compares every completed day; otherwise the
+                    // subline carries it, so "5h ↑200%" can't read as "5h is +200%".
+                    if let delta = comparison.delta, isFullyPaired {
                         Text(UsageFormat.delta(delta))
                             .font(.headline)
                             .foregroundStyle(Self.color(for: delta))
@@ -60,9 +63,10 @@ struct WeekHeadline: View {
                     }
                 }
                 if let line = comparisonLine {
-                    Text(line)
+                    sublineText(line)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(subline(line, spoken: true))
                 }
             } else {
                 // First day of the week (or no completed day with data): today is all there is.
@@ -72,10 +76,12 @@ struct WeekHeadline: View {
                 Text(UsageFormat.duration(comparison.today.thisWeek ?? 0))
                     .font(.largeTitle.bold())
             }
-            Text(todayLine)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .padding(.top, 4)
+            if !todayLine.isEmpty {
+                Text(todayLine)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
+            }
         }
         .accessibilityElement(children: .combine)
     }
@@ -89,12 +95,26 @@ struct WeekHeadline: View {
     private var comparisonLine: String? {
         guard comparison.delta != nil, let before = comparison.lastWeekSameSpanAverage,
               let now = comparison.thisWeekAverage else { return nil }
-        if comparison.pairedDayCount == comparison.completedDayCount {
+        if isFullyPaired {
             return "vs \(UsageFormat.duration(before)) on the same days last week"
         }
         let days = comparison.pairedDayCount == 1 ? "1 day" : "\(comparison.pairedDayCount) days"
         return "\(UsageFormat.duration(now)) vs \(UsageFormat.duration(before)) on the \(days) both weeks have data"
     }
+
+    /// Delta (colored) + explanation as one wrapping Text when the delta isn't beside the number.
+    private func sublineText(_ line: String) -> Text {
+        let rest = Text(line).foregroundColor(.secondary)
+        guard let delta = comparison.delta, !isFullyPaired else { return rest }
+        return Text(UsageFormat.delta(delta) + " ").foregroundColor(Self.color(for: delta)) + rest
+    }
+
+    private func subline(_ line: String, spoken: Bool) -> String {
+        guard let delta = comparison.delta, !isFullyPaired else { return line }
+        return UsageFormat.spokenDelta(delta) + ", " + line
+    }
+
+    private var isFullyPaired: Bool { comparison.pairedDayCount == comparison.completedDayCount }
 
     private var todayLine: String {
         let hasAverage = comparison.thisWeekCompletedAverage != nil

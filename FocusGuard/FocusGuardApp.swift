@@ -35,7 +35,8 @@ struct FocusGuardApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(auth: auth, selection: selection, webDomains: webDomains, blockNow: blockNow, schedule: schedule)
+            RootView(auth: auth, selection: selection, webDomains: webDomains, blockNow: blockNow, schedule: schedule,
+                     usageReport: AnyView(UsageReportHost()))
         }
     }
 }

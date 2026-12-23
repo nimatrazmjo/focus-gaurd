@@ -18,6 +18,18 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-20 — F014 report extension target + usage screen — COMPLETE
+Branch/commit: feat/F014 @ 2546821   PR: (see PROJECT_STATE; base chore/harness-phase-08)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 213 tests, 10 skipped, 0 failures; check-architecture clean
+  - built app: FocusGuard.app/Extensions/UsageReportExtension.appex, CFBundleIdentifier com.nimat.focusguard.usagereport, EXExtensionPointIdentifier com.apple.deviceactivityui.report-extension; entitlements family-controls only (check-entitlements asserts no App Group)
+  - planted violations (rule 2 UIKit, rule 4 ManagedSettings in Reports, rule 7 UserDefaults) -> check-architecture exit 1; removed -> clean (also re-run by Evaluator incl. App Group plant)
+  - renders: .harness/evidence/F014/01-home-row.png, 02-report-summary.png, 03-report-empty.png, 04-usage-screen.png
+  - e2e: report is blank in the simulator -> PHASE 08 DEVICE CHECKLIST (BLOCKERS)
+  - edge cases: blank/slow report (spinner + 10 s hint), stale report (refresh after background + day change), no data (empty state), revoke (RootView)
+Evaluator: acceptance=4 correctness=3 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.2 (PASS); non-blocking findings fixed in 2546821 (error hint, inactive→active refresh, screen render)
+Notes: distribution entitlement for .usagereport is a user action (BLOCKERS) before F018.
+
 ## 2026-12-20 — F013 pure usage core — COMPLETE
 Branch/commit: feat/F013 @ 9932c83   PR: (see PROJECT_STATE)
 Evidence:

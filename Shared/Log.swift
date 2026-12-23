@@ -8,4 +8,6 @@ enum Log {
     static let block = Logger(subsystem: subsystem, category: "block")
     static let monitor = Logger(subsystem: subsystem, category: "monitor")
     static let shield = Logger(subsystem: subsystem, category: "shield")
+    /// Usage report: counts only — never durations or app names.
+    static let usage = Logger(subsystem: subsystem, category: "usage")
 }

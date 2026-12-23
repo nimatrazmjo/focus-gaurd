@@ -75,14 +75,16 @@ create (or let Xcode's automatic signing create) an App ID for each target:
 | DeviceActivityMonitorExtension | `com.nimat.focusguard.monitor` |
 | ShieldConfigurationExtension | `com.nimat.focusguard.shieldconfig` |
 | ShieldActionExtension | `com.nimat.focusguard.shieldaction` |
+| UsageReportExtension | `com.nimat.focusguard.usagereport` |
 
-On **every** one of the four, enable:
-- **Family Controls** (development).
-- **App Groups**, with the group `group.com.nimat.focusguard`. Create the group under
-  Identifiers → App Groups first.
+On **every** one of the five, enable **Family Controls** (development). On the first four also
+enable **App Groups**, with the group `group.com.nimat.focusguard` (create the group under
+Identifiers → App Groups first). `UsageReportExtension` gets **no** App Group: it draws the
+usage chart in a sandboxed process and must not store or share the numbers
+(`check-entitlements.sh` fails if it has one).
 
 The entitlements are declared in `project.yml` (each target's `entitlements.properties`). Run
-`./scripts/check-entitlements.sh` to confirm the generated `.entitlements` files contain both.
+`./scripts/check-entitlements.sh` to confirm the generated `.entitlements` files are right.
 
 **Using your own IDs** (the `com.nimat` ones belong to the original team):
 1. In `project.yml` change `BUNDLE_ID_ROOT` (one place) and the App Group string in the four
@@ -99,10 +101,11 @@ builds need the distribution entitlement**, which Apple grants on request:
 
 1. Open the [Family Controls (Distribution) request form](https://developer.apple.com/contact/request/family-controls-distribution)
    while signed in as the Account Holder.
-2. Submit **one request per bundle ID**: the app *and* each of the three extensions (4 in total).
+2. Submit **one request per bundle ID**: the app *and* each of the four extensions (5 in total;
+   `.usagereport` was added in 1.1 and needs its own request).
    Describe the use: personal focus / self-blocking of distracting apps and sites, individual
    authorization only, no data leaves the device.
-3. When approved, enable the granted Family Controls (Distribution) capability on each of the 4
+3. When approved, enable the granted Family Controls (Distribution) capability on each of the 5
    App IDs (in the portal's App ID capabilities; check the current wording there), then
    regenerate the distribution provisioning profiles so they include it. Automatic signing may
    not pick it up; use manual distribution profiles if the archive lacks the entitlement.

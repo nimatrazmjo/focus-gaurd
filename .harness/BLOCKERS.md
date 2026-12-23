@@ -4,6 +4,18 @@ Open blockers first. Close a blocker by moving it to Resolved with the fix + dat
 out-of-scope temptation (scope-guard) also lands here until it becomes a real ROADMAP feature.
 
 ## Open
+- 2026-12-20 — USER ACTION (blocks F018 upload): request Family Controls (Distribution) for
+  `com.nimat.focusguard.usagereport` (README §2), then enable it on that App ID + regenerate
+  distribution profiles. Without it App Review rejects 1.1 (same as build 3).
+- 2026-12-20 — PHASE 08 DEVICE CHECKLIST (F014–F017; simulator always shows a blank report):
+  Home → "Screen time this week" opens Usage screen; report appears within seconds (spinner
+  until then); today's total ≈ Settings › Screen Time (small differences expected); weekday bars
+  match Screen Time week view; background + foreground refreshes; past midnight with the screen
+  open the new day appears; first weekday rolls last week correctly; change time zone in
+  Settings → no day doubled/lost; Screen Time off / fresh device → "No Screen Time data yet";
+  revoke access → auth screen, report hidden; kill + relaunch → no permanently blank report;
+  Console subsystem com.nimat.focusguard category usage shows "week report: N segments" and
+  refresh lines (no durations/app names); debugger: attach by name UsageReportExtension.
 - 2026-12-01 — DEVICE CHECKLIST (unblocked 2026-12-03: team set, app installed on device; not yet run/recorded): F002 fresh install → Allow →
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";

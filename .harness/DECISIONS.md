@@ -10,6 +10,11 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 
 <!-- decisions go below -->
 
+- 2026-12-20 — Phase 08 "Usage insights" (user request: daily usage chart compared with last week). On-device Screen Time insights are IN scope; telemetry/analytics that leave the device stay banned (requirement.md "analytics" = data collection). Gate waiver: user said "continue one by one to finish all of this" while F012 is IN REVIEW → Phase 08 starts with F012 open.
+- 2026-12-20 — Usage data via a DeviceActivityReport extension (ExtensionKit, `com.apple.deviceactivityui.report-extension`), not the iOS 26.4 `DeviceActivityData.activityData` API (26.4+ only, region-gated, extra entitlement) — deferred. The extension has NO App Group and never writes data (sandbox; nothing leaves the report process). Charts = Swift Charts (Apple, iOS 16).
+- 2026-12-20 — Week comparison: locale week (`Calendar.firstWeekday`); filter window = first day of last week → start of tomorrow (day-stable so the report doesn't re-query all day); segments bucketed by midpoint with calendar-day arithmetic (DST/time-zone safe); like-for-like average = completed days (before today) with data in BOTH weeks (evaluator F013 r1: separate nil-dropping flipped the arrow); first day of week → no delta; nil = no data ≠ 0. Time-zone shift supported under 12 h (exactly 12 h+ is ambiguous for midpoint bucketing). `todayFilter` moved to F016 (no seam ahead of its user).
+- 2026-12-20 — Report extension bundle id `com.nimat.focusguard.usagereport` needs its own Family Controls (Distribution) request (per bundle id) before 1.1 upload — user action. ExtensionKit embeds into `FocusGuard.app/Extensions/`; the release codesign check covers `PlugIns/` AND `Extensions/`.
+
 - 2026-12-09 — Before every App Store upload, export with method app-store-connect and check each bundle's signed entitlements (`codesign -d --entitlements`) for `com.apple.developer.family-controls` — App Review rejects automatically without it (build 3). The development entitlement alone does not cover distribution.
 
 - 2026-12-07 — Release: iPhone-only. TARGETED_DEVICE_FAMILY must be set per target in project.yml (XcodeGen target presets override the project-level value with "1,2"). Shipping 1.0 iPhone-only means iPad can be added later but, once shipped with iPad, never removed.

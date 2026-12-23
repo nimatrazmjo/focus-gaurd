@@ -21,6 +21,17 @@ enum UsageWindow {
         return calendar.date(byAdding: .day, value: 1, to: today) ?? today.addingTimeInterval(86_400)
     }
 
+    /// Start of today → start of tomorrow.
+    static func todayInterval(now: Date, calendar: Calendar) -> DateInterval {
+        DateInterval(start: calendar.startOfDay(for: now), end: startOfTomorrow(now: now, calendar: calendar))
+    }
+
+    /// Hourly segments for today, this iPhone only (day-stable like `filter`).
+    static func todayFilter(now: Date, calendar: Calendar) -> DeviceActivityFilter {
+        DeviceActivityFilter(segment: .hourly(during: todayInterval(now: now, calendar: calendar)),
+                             users: .all, devices: .init([.iPhone]))
+    }
+
     /// Daily segments for both weeks, this iPhone only. `.individual` auth: `.children` is empty.
     static func filter(now: Date, calendar: Calendar) -> DeviceActivityFilter {
         DeviceActivityFilter(segment: .daily(during: comparisonInterval(now: now, calendar: calendar)),

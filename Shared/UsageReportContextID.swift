@@ -3,6 +3,7 @@
 /// `DeviceActivityReport.Context` is a SwiftUI-overlay type, so each side wraps these raw ids.
 enum UsageReportContextID {
     static let weekComparison = "weekComparison"
+    static let todayHourly = "todayHourly"
 
-    static let all = [weekComparison]
+    static let all = [weekComparison, todayHourly]
 }

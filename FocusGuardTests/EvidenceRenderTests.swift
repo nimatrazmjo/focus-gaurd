@@ -162,7 +162,7 @@ final class EvidenceRenderTests: XCTestCase {
         try render("02-report-summary", report(Self.usageFixture()), feature: "F014")
         try render("03-report-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F014")
         // Spinner draws as a placeholder in ImageRenderer; the report stands in with the fixture.
-        try render("04-usage-screen", UsagePanel(report: AnyView(WeekComparisonView(comparison: Self.usageFixture())),
+        try render("04-usage-screen", UsagePanel(report: AnyView(WeekComparisonView(comparison: Self.usageFixture()).frame(height: 500)),
                                                  showHint: true).padding(24).frame(maxHeight: .infinity, alignment: .top),
                    feature: "F014")
     }
@@ -185,5 +185,29 @@ final class EvidenceRenderTests: XCTestCase {
         try render("07-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F015")
         try render("08-partial-last-week", report(Self.usageFixture(lastWeek: [-1, -1, 3],
                                                                     thisWeek: [2, 4, 9, 0.5])), feature: "F015")
+    }
+
+    /// Thursday 2026-12-17, now = `hour`:30 UTC; minutes per hour from 00:00.
+    static func hoursFixture(_ minutes: [Double], hour: Int = 14) -> UsageHours {
+        let c = UsageWindowTests.calendar()
+        let samples = minutes.enumerated().map { h, m in
+            UsageSample(interval: DateInterval(start: UsageWindowTests.date(c, 2026, 12, 17, h), duration: 3600), duration: m * 60)
+        }
+        return UsageHours(samples: samples, now: UsageWindowTests.date(c, 2026, 12, 17, hour, 30), calendar: c)
+    }
+
+    func testRenderTodayHourlyF016() throws {
+        func report(_ u: UsageHours) -> some View {
+            TodayHourlyView(hours: u).frame(height: 260).padding(24).frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-today", report(Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 12, 35, 20, 5, 8, 42, 15, 10])), feature: "F016")
+        try render("02-late-evening", report(Self.hoursFixture([2, 0, 0, 0, 0, 0, 5, 20, 30, 10, 0, 15, 25, 18, 9, 6, 22, 40, 55, 60, 48, 35, 20],
+                                                               hour: 22)), feature: "F016")
+        try render("03-early-morning", report(Self.hoursFixture([4, 0, 0, 0, 0, 0, 0, 3], hour: 7)), feature: "F016")
+        try render("04-empty", report(Self.hoursFixture([])), feature: "F016")
+        try render("05-screen-both-cards", UsagePanel(report: AnyView(VStack(spacing: 16) {
+            WeekComparisonView(comparison: Self.usageFixture()).frame(height: 500)
+            TodayHourlyView(hours: Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 12, 35, 20, 5, 8, 42, 15, 10])).frame(height: 260)
+        }), showHint: false).padding(24).frame(height: 900, alignment: .top), feature: "F016")
     }
 }

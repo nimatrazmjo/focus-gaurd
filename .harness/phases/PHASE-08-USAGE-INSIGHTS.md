@@ -43,7 +43,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] Evidence renders: full week, partial week, empty, heavy (>12 h).
 
 ## F016 — today by hour
-**Status**: NOT STARTED · **Depends on**: F015 · `par: solo`
+**Status**: IN PROGRESS · **Depends on**: F015 · `par: solo`
 
 ### Acceptance criteria
 - [ ] `UsageWindow.todayFilter` = `.hourly(during: today)` (moved from F013, evaluator round 1); 24 hourly bars for today, current hour highlighted; empty state; pure bucketing in Shared with tests; evidence renders.

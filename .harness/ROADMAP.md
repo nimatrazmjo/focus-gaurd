@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 14 / 18 COMPLETE (78%)
+**Progress**: 15 / 18 COMPLETE (83%)
 
 > Source: `/requirement.md`. Requirement phases 1–6 map 1:1 to harness phases 01–06.
 
@@ -59,7 +59,7 @@ these tags + `LANES.md`.
 - [x] **F013** — pure usage core: UsageWindow, UsageComparison, UsageFormat, UsageReportContextID + tests — `deps: F012 (waived)` · `par: solo` — `COMPLETE`
 - [x] **F014** — UsageReportExtension (ExtensionKit) target, layer/entitlement checks, Home → Usage screen hosting the report — `deps: F013` · `par: solo` — `COMPLETE`
 - [x] **F015** — week-comparison chart (this vs last week per weekday, avg delta headline) — `deps: F014` · `par: solo` — `COMPLETE`
-- [ ] **F016** — today-by-hour chart — `deps: F015` · `par: solo` — `IN PROGRESS`
+- [x] **F016** — today-by-hour chart — `deps: F015` · `par: solo` — `COMPLETE`
 - [ ] **F017** — top 5 apps this vs last week — `deps: F015` · `par: solo` — `NOT STARTED`
 - [ ] **F018** — release 1.1 (distribution entitlement for .usagereport, build ≥5, codesign Extensions/) — `deps: F015` · `par: solo` — `NOT STARTED`
 

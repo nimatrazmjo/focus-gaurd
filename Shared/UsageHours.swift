@@ -17,7 +17,12 @@ struct UsageHours: Equatable {
     var hasData: Bool { hours.contains { $0.duration != nil } }
     /// Busiest past/current hour, earliest on ties; nil without usage.
     var peak: Hour? {
-        hours.filter { ($0.duration ?? 0) > 0 }.max { ($0.duration!, $1.hour) < ($1.duration!, $0.hour) }
+        var best: Hour?
+        for hour in hours {
+            guard let duration = hour.duration, duration > 0 else { continue }
+            if duration > (best?.duration ?? 0) { best = hour }   // strict: earliest hour keeps a tie
+        }
+        return best
     }
 
     /// Buckets by the hour a segment starts, on `calendar`. Only segments starting today count.

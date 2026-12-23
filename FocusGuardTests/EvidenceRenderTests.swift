@@ -207,7 +207,8 @@ final class EvidenceRenderTests: XCTestCase {
         try render("04-empty", report(Self.hoursFixture([])), feature: "F016")
         try render("05-screen-both-cards", UsagePanel(report: AnyView(VStack(spacing: 16) {
             WeekComparisonView(comparison: Self.usageFixture()).frame(height: 500)
-            TodayHourlyView(hours: Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 12, 35, 20, 5, 8, 42, 15, 10])).frame(height: 260)
+            // Same day as the week card's "today so far 1h": hours sum to 60 min.
+            TodayHourlyView(hours: Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 10, 20, 5, 10, 5, 5, 3, 2])).frame(height: 260)
         }), showHint: false).padding(24).frame(height: 900, alignment: .top), feature: "F016")
     }
 }

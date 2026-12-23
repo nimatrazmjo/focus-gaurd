@@ -31,7 +31,7 @@ struct WeekComparisonView: View {
     }
 
     private var caption: String {
-        var parts = ["Lighter bar: today so far."]
+        var parts = ["Faded bar: today so far."]
         if let average = comparison.lastWeekAverage {
             parts.insert("Dashed line: last week's daily average (\(UsageFormat.duration(average))).", at: 0)
         }
@@ -129,7 +129,7 @@ private extension String {
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }
 
-/// Grouped bars per weekday (locale order): last week gray, this week accent, today lighter
+/// Grouped bars per weekday (locale order): last week gray, this week accent, today faded
 /// ("so far"), future days empty; dashed line = last week's daily average.
 struct WeekChart: View {
     let comparison: UsageComparison

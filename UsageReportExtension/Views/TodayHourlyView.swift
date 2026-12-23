@@ -1,7 +1,7 @@
 import Charts
 import SwiftUI
 
-/// Today by hour: 24 bars, past hours accent, current hour lighter ("so far"), future empty.
+/// Today by hour: 24 bars, past hours accent, current hour faded ("so far"), future empty.
 struct TodayHourlyView: View {
     let hours: UsageHours
 
@@ -21,9 +21,11 @@ struct TodayHourlyView: View {
             if hours.hasData {
                 HourChart(hours: hours)
                     .frame(minHeight: 110, maxHeight: 160)
-                Text("Lighter bar: this hour so far.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                if hours.hours[hours.currentHour].duration != nil {
+                    Text("Faded bar: this hour so far.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             } else {
                 Text("No usage recorded today yet.")
                     .font(.subheadline)
@@ -70,7 +72,7 @@ struct HourChart: View {
         .chartXAxis {
             AxisMarks(values: [0, 6, 12, 18]) { value in
                 AxisGridLine()
-                AxisValueLabel(anchor: .top) {
+                AxisValueLabel {
                     if let hour = value.as(Int.self) { Text(Self.label(hour)) }
                 }
             }

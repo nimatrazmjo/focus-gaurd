@@ -62,4 +62,18 @@ final class UsageHoursTests: XCTestCase {
         XCTAssertEqual(u.hours[1].duration, 15 * m)
         XCTAssertEqual(u.hours.count, 24)
     }
+
+    func testSpringForwardDayHasOneEmptyHour() {
+        let ny = UsageWindowTests.calendar("America/New_York")
+        // 2026-03-08: 02:00 never happens; 23 real hours.
+        let day = UsageWindowTests.date(ny, 2026, 3, 8)
+        let samples = (0..<23).map { i in
+            UsageSample(interval: DateInterval(start: day.addingTimeInterval(Double(i) * 3600), duration: 3600), duration: m)
+        }
+        let u = UsageHours(samples: samples, now: UsageWindowTests.date(ny, 2026, 3, 8, 23, 30), calendar: ny)
+        XCTAssertNil(u.hours[2].duration)
+        XCTAssertEqual(u.hours.compactMap(\.duration).count, 23)
+        XCTAssertEqual(u.total, 23 * m)
+        XCTAssertEqual(u.currentHour, 23)
+    }
 }

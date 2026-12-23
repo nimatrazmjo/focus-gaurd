@@ -28,7 +28,9 @@ Shared → tests → scene + view → host cards → renders → verify.
 Top apps (F017); hour selection (iOS 17).
 
 ## 6. Budget & fit
-~6 files, ~250 lines. Two report scenes share the sample-collecting loop (2 copies; rule of three).
+~6 files, ~250 lines planned; actual 10 files +281/−24 (prod 190, tests ~110): the host had to
+become two framed cards, which moved the spinner/frame out of `UsagePanel` (Views) and touched
+the F014 render. Two report scenes share the sample-collecting loop (2 copies; rule of three).
 
 ## 7. Risks
 Two remote reports on one screen: double extension work (each tiny).

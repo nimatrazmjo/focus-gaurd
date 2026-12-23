@@ -18,6 +18,10 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   refresh lines (no durations/app names); debugger: attach by name UsageReportExtension.
   Accessibility: VoiceOver reads each bar ("Tue, This week, 3h") and the delta ("down 28 percent");
   largest Dynamic Type (capped at xxLarge in the report) — nothing clipped in the 500 pt frame; dark mode readable.
+  F016: "Today by hour" card under the week card: bars ≈ Screen Time's hourly view; current hour
+  faded; total + busiest hour right; both cards reload on foreground and at midnight; Console
+  "hourly report: N segments"; screen left open past the hour → reopen/foreground updates the
+  current hour; VoiceOver reads "<hour>, <duration>"; xxLarge fits the 260 pt card.
 - 2026-12-01 — DEVICE CHECKLIST (unblocked 2026-12-03: team set, app installed on device; not yet run/recorded): F002 fresh install → Allow →
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";

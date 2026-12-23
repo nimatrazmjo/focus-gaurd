@@ -9,10 +9,10 @@ struct UsageSection: View {
             NavigationLink {
                 UsageScreen(report: report)
             } label: {
-                Label("Screen time this week", systemImage: "chart.bar.xaxis")
+                Label("Screen time", systemImage: "chart.bar.xaxis")
             }
         } footer: {
-            Text("Daily usage compared with last week.")
+            Text("This week vs last week, and today by hour.")
         }
     }
 }

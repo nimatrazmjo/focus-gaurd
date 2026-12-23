@@ -60,7 +60,7 @@ these tags + `LANES.md`.
 - [x] **F014** — UsageReportExtension (ExtensionKit) target, layer/entitlement checks, Home → Usage screen hosting the report — `deps: F013` · `par: solo` — `COMPLETE`
 - [x] **F015** — week-comparison chart (this vs last week per weekday, avg delta headline) — `deps: F014` · `par: solo` — `COMPLETE`
 - [x] **F016** — today-by-hour chart — `deps: F015` · `par: solo` — `COMPLETE`
-- [ ] **F017** — top 5 apps this vs last week — `deps: F015` · `par: solo` — `NOT STARTED`
+- [ ] **F017** — top 5 apps this vs last week — `deps: F015` · `par: solo` — `IN PROGRESS`
 - [ ] **F018** — release 1.1 (distribution entitlement for .usagereport, build ≥5, codesign Extensions/) — `deps: F015` · `par: solo` — `NOT STARTED`
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)

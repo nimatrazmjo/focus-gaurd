@@ -4,6 +4,7 @@
 enum UsageReportContextID {
     static let weekComparison = "weekComparison"
     static let todayHourly = "todayHourly"
+    static let topApps = "topApps"
 
-    static let all = [weekComparison, todayHourly]
+    static let all = [weekComparison, todayHourly, topApps]
 }

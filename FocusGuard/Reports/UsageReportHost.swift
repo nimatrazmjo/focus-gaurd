@@ -4,6 +4,7 @@ import SwiftUI
 extension DeviceActivityReport.Context {
     static let weekComparison = Self(UsageReportContextID.weekComparison)
     static let todayHourly = Self(UsageReportContextID.todayHourly)
+    static let topApps = Self(UsageReportContextID.topApps)
 }
 
 /// Hosts the sandboxed usage reports (layer rule 4: only `FocusGuard/Reports` builds
@@ -21,6 +22,8 @@ struct UsageReportHost: View {
                  height: 500)
             card(DeviceActivityReport(.todayHourly, filter: UsageWindow.todayFilter(now: now, calendar: .autoupdatingCurrent)),
                  height: 260)
+            card(DeviceActivityReport(.topApps, filter: UsageWindow.filter(now: now, calendar: .autoupdatingCurrent)),
+                 height: 380)
         }
         .id(refreshKey)
         .onChange(of: scenePhase) { phase in

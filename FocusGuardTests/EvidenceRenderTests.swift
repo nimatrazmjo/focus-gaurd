@@ -211,4 +211,25 @@ final class EvidenceRenderTests: XCTestCase {
             TodayHourlyView(hours: Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 10, 20, 5, 10, 5, 5, 3, 2])).frame(height: 260)
         }), showHint: false).padding(24).frame(height: 900, alignment: .top), feature: "F016")
     }
+
+    func testRenderTopAppsF017() throws {
+        let c = UsageWindowTests.calendar()
+        func s(_ key: String, _ day: Int, _ hours: Double) -> (key: String, sample: UsageSample) {
+            let start = UsageWindowTests.date(c, 2026, 12, day)
+            return (key, UsageSample(interval: DateInterval(start: start, duration: 86_400), duration: hours * 3600))
+        }
+        let now = UsageWindowTests.date(c, 2026, 12, 17, 14)
+        func report(_ samples: [(key: String, sample: UsageSample)]) -> some View {
+            TopAppsView(top: TopUsage(samples: samples, now: now, calendar: c)) { name in
+                Label(name, systemImage: "app.fill")
+            }
+            .frame(height: 380).padding(24).frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-top-five", report([s("Instagram", 14, 2), s("Instagram", 15, 1.5), s("Instagram", 7, 3),
+                                          s("Instagram", 8, 2), s("YouTube", 16, 3), s("YouTube", 9, 2.5),
+                                          s("Safari", 15, 1), s("Safari", 8, 1), s("Messages", 14, 0.4),
+                                          s("Facebook", 17, 0.2), s("Facebook", 7, 1.5), s("Maps", 14, 0.1)]), feature: "F017")
+        try render("02-new-this-week", report([s("Duolingo", 15, 0.5), s("Notes", 16, 0.25)]), feature: "F017")
+        try render("03-empty", report([s("Instagram", 9, 2)]), feature: "F017")
+    }
 }

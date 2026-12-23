@@ -11,10 +11,18 @@ enum UsageFormat {
         return m == 0 ? "\(h)h" : "\(h)h \(m)m"
     }
 
+    /// Rounds to 0% (shown neutral, neither up nor down).
+    static func isFlat(_ fraction: Double) -> Bool { fraction.isFinite && Int((abs(fraction) * 100).rounded()) == 0 }
+
+    /// VoiceOver: "down 28 percent", "up 12 percent", "no change".
+    static func spokenDelta(_ fraction: Double) -> String {
+        guard fraction.isFinite, !isFlat(fraction) else { return "no change" }
+        return (fraction > 0 ? "up " : "down ") + "\(Int((abs(fraction) * 100).rounded())) percent"
+    }
+
     static func delta(_ fraction: Double?) -> String {
         guard let fraction, fraction.isFinite else { return "—" }
-        let percent = Int((abs(fraction) * 100).rounded())
-        if percent == 0 { return "0%" }
-        return (fraction > 0 ? "↑" : "↓") + "\(percent)%"
+        if isFlat(fraction) { return "0%" }
+        return (fraction > 0 ? "↑" : "↓") + "\(Int((abs(fraction) * 100).rounded()))%"
     }
 }

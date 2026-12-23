@@ -47,7 +47,7 @@ struct UsagePanel: View {
                 ProgressView("Loading usage…")
                 report
             }
-            .frame(height: 460)
+            .frame(height: 500)
             .clipShape(RoundedRectangle(cornerRadius: 12))
             if showHint {
                 Label("Still blank? Check that Screen Time is on in Settings, then reopen this screen.",

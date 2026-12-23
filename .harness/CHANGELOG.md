@@ -18,6 +18,16 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-21 — F015 week comparison chart — COMPLETE
+Branch/commit: feat/F015 @ 42f4744   PR: (see PROJECT_STATE; base feat/F014)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 217 tests, 11 skipped, 0 failures; check-architecture clean
+  - tests: UsageComparisonTests.testCompletedAverageWithoutLastWeek, testPartialLastWeekKeepsThisWeekAverage; UsageFormatTests.testFlatAndSpokenDelta
+  - renders: .harness/evidence/F015/01-full-week … 08-partial-last-week (full, partial, first day, no last week, heavy >12 h, minutes, empty, partial last week)
+  - e2e: report blank in simulator -> PHASE 08 DEVICE CHECKLIST (BLOCKERS; incl. VoiceOver/Dynamic Type/dark mode)
+  - edge cases: empty, first day, partial/missing weeks, heavy, tiny values, ~0% delta, non-finite
+Evaluator: r1 REVISE (headline number depended on last week; avg label covered by bars; 0% colour; a11y evidence) -> fixed. r2: acceptance=4 correctness=4 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.3 (PASS); r2 nits fixed in 42f4744.
+
 ## 2026-12-20 — F014 report extension target + usage screen — COMPLETE
 Branch/commit: feat/F014 @ 2546821   PR: (see PROJECT_STATE; base chore/harness-phase-08)
 Evidence:

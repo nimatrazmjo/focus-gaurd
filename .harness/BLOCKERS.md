@@ -16,6 +16,8 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   revoke access → auth screen, report hidden; kill + relaunch → no permanently blank report;
   Console subsystem com.nimat.focusguard category usage shows "week report: N segments" and
   refresh lines (no durations/app names); debugger: attach by name UsageReportExtension.
+  Accessibility: VoiceOver reads each bar ("Tue, This week, 3h") and the delta ("down 28 percent");
+  largest Dynamic Type (capped at xxLarge in the report) — nothing clipped in the 500 pt frame; dark mode readable.
 - 2026-12-01 — DEVICE CHECKLIST (unblocked 2026-12-03: team set, app installed on device; not yet run/recorded): F002 fresh install → Allow →
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";

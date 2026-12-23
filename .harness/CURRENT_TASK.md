@@ -4,15 +4,14 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F014 — report extension target + usage screen
+**Feature**: F015 — week comparison chart
 **Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
-**Depends on**: F013 (COMPLETE, PR #39) + chore/harness-phase-08 (PR #40)
-**Status**: IN PROGRESS (feat/F014)
+**Depends on**: F014 (COMPLETE, PR #41)
+**Status**: IN PROGRESS (feat/F015)
 
 ## Exact next step
-Evaluator on F014 → fix → COMPLETE + CHANGELOG → push + PR (base chore/harness-phase-08).
-Then F015 chart (handle "no pair" headline: last week empty → this-week-only average) → F016 →
-F017 → F018 (blocked: user Family Controls distribution request for .usagereport, BLOCKERS).
+Evaluator on F015 → fix → COMPLETE + CHANGELOG → push + PR (base feat/F014). Then F016
+(todayFilter + hourly chart) → F017 (top apps) → F018 (blocked on user distribution request).
 Parked: F012 close-out; 1.0 (4) resubmit.
 
 ## Acceptance (summary)

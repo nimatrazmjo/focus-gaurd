@@ -33,14 +33,14 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] README: 5th bundle id + distribution entitlement request.
 
 ## F015 — week comparison chart
-**Status**: NOT STARTED · **Depends on**: F014 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F014 · `par: solo`
 
 ### Acceptance criteria
-- [ ] Grouped bars per weekday: last week (gray) vs this week (accent); today marked "so far"; future days empty; dashed rule at last week's daily average; y axis hours.
-- [ ] Headline: this week's daily average with ↑/↓ % vs last week (like-for-like) + "Today so far X · last <weekday> Y".
-- [ ] Empty state "No Screen Time data yet" when all values are nil.
-- [ ] VoiceOver label per weekday.
-- [ ] Evidence renders: full week, partial week, empty, heavy (>12 h).
+- [x] Grouped bars per weekday: last week (gray) vs this week (accent); today marked "so far"; future days empty; dashed rule at last week's daily average; y axis hours.
+- [x] Headline: this week's daily average with ↑/↓ % vs last week (like-for-like) + "Today so far X · last <weekday> Y".
+- [x] Empty state "No Screen Time data yet" when all values are nil.
+- [x] VoiceOver label per weekday.
+- [x] Evidence renders: full week, partial week, empty, heavy (>12 h).
 
 ## F016 — today by hour
 **Status**: NOT STARTED · **Depends on**: F015 · `par: solo`

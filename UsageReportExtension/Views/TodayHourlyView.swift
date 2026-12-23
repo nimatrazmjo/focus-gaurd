@@ -21,7 +21,7 @@ struct TodayHourlyView: View {
             if hours.hasData {
                 HourChart(hours: hours)
                     .frame(minHeight: 110, maxHeight: 160)
-                if hours.hours[hours.currentHour].duration != nil {
+                if (hours.hours[hours.currentHour].duration ?? 0) > 0 {
                     Text("Faded bar: this hour so far.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -56,24 +56,34 @@ struct HourChart: View {
         return date.formatted(.dateTime.hour())
     }
 
+    /// Each bar spans its hour slot (with a gap), so the label at a tick sits under that hour's bar.
+    private func bar(_ hour: UsageHours.Hour) -> some ChartContent {
+        let start: Double = Double(hour.hour) + 0.12
+        let end: Double = Double(hour.hour) + 0.88
+        let minutes: Double = (hour.duration ?? 0) / 60
+        let spoken: String = UsageFormat.duration(hour.duration ?? 0) + (hour.isCurrent ? " so far" : "")
+        return RectangleMark(xStart: .value("Hour", start), xEnd: .value("Hour", end),
+                             yStart: .value("Minutes", 0.0), yEnd: .value("Minutes", minutes))
+            .foregroundStyle(Color.accentColor)
+            .opacity(hour.isCurrent ? 0.55 : 1)
+            .accessibilityLabel(Self.label(hour.hour))
+            .accessibilityValue(spoken)
+    }
+
     var body: some View {
         Chart {
             ForEach(hours.hours.filter { $0.duration != nil }, id: \.hour) { hour in
-                BarMark(x: .value("Hour", hour.hour), y: .value("Minutes", (hour.duration ?? 0) / 60))
-                    .foregroundStyle(Color.accentColor)
-                    .opacity(hour.isCurrent ? 0.55 : 1)
-                    .accessibilityLabel(Self.label(hour.hour))
-                    .accessibilityValue(UsageFormat.duration(hour.duration ?? 0) + (hour.isCurrent ? " so far" : ""))
+                bar(hour)
             }
         }
-        .chartXScale(domain: -0.5...23.5)
+        .chartXScale(domain: 0...24)
         // An hour holds at most 60 min; a fixed scale makes hours comparable day to day.
         .chartYScale(domain: 0...max(60, (hours.peak?.duration ?? 0) / 60))
         .chartXAxis {
-            AxisMarks(values: [0, 6, 12, 18]) { value in
+            AxisMarks(values: [0.0, 6, 12, 18]) { value in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let hour = value.as(Int.self) { Text(Self.label(hour)) }
+                    if let hour = value.as(Double.self) { Text(Self.label(Int(hour))) }
                 }
             }
         }

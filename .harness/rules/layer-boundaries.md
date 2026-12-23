@@ -14,6 +14,7 @@ import-direction rules — dependencies point one way only.
 ## Allowed dependency direction
 
     FocusGuard/Views -> FocusGuard/ViewModels -> Shared -> Apple frameworks
+    FocusGuard/Reports (report host, injected into Views by the composition root) -> Shared
     <Extension>/      -> Shared -> Apple frameworks
     Shared            -> Foundation, FamilyControls, ManagedSettings, DeviceActivity, os (nothing else)
 
@@ -21,14 +22,22 @@ import-direction rules — dependencies point one way only.
 
 1. `Shared/**/*.swift` imports only: Foundation, FamilyControls, ManagedSettings, DeviceActivity, os.
    No SwiftUI/UIKit/ManagedSettingsUI.
-2. Extension dirs never import SwiftUI (memory limits). Only `ShieldConfigurationExtension/` may
-   import UIKit / ManagedSettingsUI.
+2. Extension dirs never import SwiftUI (memory limits), except `UsageReportExtension/`, which
+   must (a `DeviceActivityReportScene`'s content is a SwiftUI view hosted by ExtensionKit).
+   `UsageReportExtension/` imports only Foundation, SwiftUI, Charts, DeviceActivity, ExtensionKit,
+   FamilyControls, ManagedSettings, os. Only `ShieldConfigurationExtension/` may import UIKit /
+   ManagedSettingsUI.
 3. `project.yml`: extension targets' sources are only their own dir + `Shared`; never `FocusGuard`.
 4. `FocusGuard/Views/**` never imports ManagedSettings or DeviceActivity (side effects go through
-   ViewModels → Shared). FamilyControls allowed (FamilyActivityPicker).
+   ViewModels → Shared). FamilyControls allowed (FamilyActivityPicker). `FocusGuard/Reports/**`
+   may import SwiftUI + DeviceActivity (only to build `DeviceActivityReport` + its filter) and
+   never ManagedSettings, `AppGroupStore` or `BlockManager`; Views get the report as an injected view.
 5. No singletons: `static let shared` appears only in `Shared/AppGroupStore.swift`.
 6. The App Group id string `group.com.nimat.focusguard` appears in non-test Swift only in
    `Shared/AppGroupStore.swift` (`FocusGuardTests/` may assert it).
+7. `UsageReportExtension/**` never references `AppGroupStore`, `UserDefaults`, `URLSession` or
+   `FileManager` (usage data must not leave the report process), and its entitlements carry no
+   App Group. `Charts` is imported only in `UsageReportExtension/`.
 
 ## Rationale
 The one boundary that matters most: **the domain is pure and shared.** It is the single

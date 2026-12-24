@@ -4,15 +4,16 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F017 — top apps this week vs last week
+**Feature**: F018 — release 1.1
 **Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
-**Depends on**: F016 (COMPLETE, PR #43)
-**Status**: IN PROGRESS (feat/F017)
+**Depends on**: F015–F017 (COMPLETE, PRs #42–#44)
+**Status**: BLOCKED (feat/F018) — user must request Family Controls (Distribution) for
+`com.nimat.focusguard.usagereport`.
 
 ## Exact next step
-Evaluator on F017 → fix → COMPLETE + CHANGELOG → push + PR (base feat/F016). Then F018 prep
-(version 1.1 / build 5, release check covers Extensions/) — upload BLOCKED on user's Family
-Controls distribution request for .usagereport. Parked: F012 close-out; 1.0 (4) resubmit.
+User: request entitlement (docs/RELEASE.md §1); review/merge PR stack #39→#45. After approval:
+Archive → Export → `./scripts/check-release.sh FocusGuard.ipa` → upload 1.1 (5) → F018 COMPLETE.
+Also: run PHASE 08 DEVICE CHECKLIST (BLOCKERS). Parked: F012 close-out; 1.0 (4) resubmit.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

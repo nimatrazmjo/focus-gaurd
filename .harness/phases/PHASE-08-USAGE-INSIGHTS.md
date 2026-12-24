@@ -55,13 +55,13 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] Top 5 apps by this week's duration so far; delta = this week's completed days vs the same days last week (no delta on the first day; evaluator F017 r1); "new this week" only when unused all last week; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
 
 ## F018 — release 1.1
-**Status**: NOT STARTED · **Depends on**: F015 (+F016/F017) · `par: solo`
+**Status**: BLOCKED (prep done; waits on user: distribution entitlement for .usagereport) · **Depends on**: F015 (+F016/F017) · `par: solo`
 
 ### Acceptance criteria
 - [ ] Family Controls (Distribution) granted for `com.nimat.focusguard.usagereport` (user, Apple portal).
-- [ ] MARKETING_VERSION 1.1, CURRENT_PROJECT_VERSION ≥ 5.
-- [ ] Exported IPA: `codesign -d --entitlements` on app, `PlugIns/*` AND `Extensions/*` → family-controls true on all 5.
-- [ ] Privacy manifest re-checked; nutrition label stays "Data Not Collected".
+- [x] MARKETING_VERSION 1.1, CURRENT_PROJECT_VERSION ≥ 5.
+- [ ] Exported IPA: `codesign -d --entitlements` on app, `PlugIns/*` AND `Extensions/*` → family-controls true on all 5. (`scripts/check-release.sh` ready + proven on ad-hoc build; run on the real IPA.)
+- [x] Privacy manifest re-checked (in all 5 bundles; docs updated); nutrition label stays "Data Not Collected".
 
 ## Phase completion criteria
 F013–F017 COMPLETE with evidence; device checklist (BLOCKERS) run; F018 uploaded.

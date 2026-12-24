@@ -7,6 +7,8 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
 - 2026-12-20 — USER ACTION (blocks F018 upload): request Family Controls (Distribution) for
   `com.nimat.focusguard.usagereport` (README §2), then enable it on that App ID + regenerate
   distribution profiles. Without it App Review rejects 1.1 (same as build 3).
+  F018 prep done (1.1/5, check-release.sh, docs). After approval: Archive → Export →
+  `./scripts/check-release.sh FocusGuard.ipa` → upload → F018 COMPLETE.
 - 2026-12-20 — PHASE 08 DEVICE CHECKLIST (F014–F017; simulator always shows a blank report):
   Home → "Screen time this week" opens Usage screen; report appears within seconds (spinner
   until then); today's total ≈ Settings › Screen Time (small differences expected); weekday bars

@@ -10,9 +10,11 @@
 **Status**: IN REVIEW — 1.1 (5) submitted to App Review 2026-12-24 (auto-release on approval).
 
 ## Exact next step
+PR #50 (feat/F014-scroll, draft): user confirms on iPhone that Home scrolls when dragging on a report →
+mark ready, merge, then decide on replacing 1.1 (5) with build 6. Fails → Week/Today/Apps tabs (91fad95).
 Wait for App Review on 1.1 (5). Approved → mark F018 COMPLETE (CHANGELOG) + Phase 08 done once
 the PHASE 08 DEVICE CHECKLIST (BLOCKERS) is run. Rejected → read notes, fix, bump build to 6.
-F012 close-out: Evaluator REVISE 3.3 (2026-12-24); code fixes on feat/F012-closeout. Now needs the
+F012 close-out: Evaluator REVISE 3.3 (2026-12-24); code fixes merged (#49). Now needs the
 F012 DEVICE CHECKLIST (BLOCKERS, human), then Evaluator round 2.
 
 ## Acceptance (summary)

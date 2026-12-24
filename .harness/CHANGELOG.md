@@ -27,8 +27,11 @@ Home under a host layer that takes the touches (device check pending; a tab vers
 UX review applied: slow-load hint sits behind the report, Today leads with the total, clearer Apps
 changes, uncapped text size (charts still capped), only arrows colored, last week always left.
 Evidence:
-  - signed device build ok + installed; full suite with renders -> 237 tests, 2 skipped, 0 failures; check-architecture clean
-  - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone, as are F014/01 and 04)
+  - signed device build ok; full suite with renders -> 239 tests, 2 skipped, 0 failures; check-architecture clean
+  - PR #50 review (separate agent): 3 must-fix, all fixed: top apps cut off at accessibility sizes (new
+    UsageReportPageTests check every report fits its row), arrow contradicting the total, VoiceOver reading
+    covered loading text. Its probe: a 2% host layer over another remote view let a List scroll in the simulator
+  - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone, as are the F014 renders)
   - next release: update the "Home › Screen time" review note in docs/APP_STORE_METADATA.md
 NOT in 1.1 (5), which is in App Review with the scroll bug.
 

@@ -1,7 +1,7 @@
 import DeviceActivity
 import Foundation
 
-/// Date ranges + report filter for the usage screen. Day-granular on purpose: the filter stays
+/// Date ranges + report filter for the usage reports. Day-granular on purpose: the filter stays
 /// equal all day, so the report isn't re-queried on every render.
 enum UsageWindow {
     /// First moment of the locale week (`calendar.firstWeekday`) containing `date`.

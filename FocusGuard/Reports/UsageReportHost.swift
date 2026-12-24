@@ -13,30 +13,10 @@ extension DeviceActivityReport.Context {
 /// Display only: iOS gives the remote view every touch in its area, which would stop Home from
 /// scrolling, so a barely visible host layer on top takes the touches instead.
 struct UsageReportHost: View {
-    enum Page: String, CaseIterable {
-        case week, today, apps
-
-        var title: String {
-            switch self {
-            case .week: return "Screen time this week"
-            case .today: return "Screen time today"
-            case .apps: return "Most used apps"
-            }
-        }
-
-        /// The remote view has no intrinsic size. Fits the fullest report at the default text size.
-        var height: CGFloat {
-            switch self {
-            case .week: return 470
-            case .today: return 400
-            case .apps: return 380
-            }
-        }
-    }
-
-    let page: Page
+    let page: UsageReportPage
     @Environment(\.scenePhase) private var scenePhase
-    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
+    @ScaledMetric(relativeTo: .body) private var scaled100: CGFloat = 100
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var now = Date()
     @State private var refreshKey = 0
     @State private var wasBackgrounded = false
@@ -54,6 +34,7 @@ struct UsageReportHost: View {
                         .multilineTextAlignment(.center)
                 }
             }
+            .accessibilityHidden(true)   // covered only visually: VoiceOver would still read it
             report
                 .id(refreshKey)
             // Not Color.clear: a fully transparent layer may not be hit-tested above a remote view.
@@ -63,7 +44,7 @@ struct UsageReportHost: View {
                 .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: page.height * max(textScale, 1))
+        .frame(height: page.height(textScale: scaled100 / 100, isAccessibilitySize: typeSize.isAccessibilitySize))
         .task(id: refreshKey) {
             isSlow = false
             do { try await Task.sleep(for: .seconds(10)) } catch { return }   // cancelled by a refresh

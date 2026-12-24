@@ -9,15 +9,11 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Top apps this week")
-                    .font(.headline)
-                if top.entries.contains(where: { showsDelta($0) }) {
-                    Text("Arrows compare full days only, not today.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+            if top.entries.contains(where: { showsDelta($0) }) {
+                Text("Arrows compare full days only, not today.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if top.entries.isEmpty {
                 Text("No app usage recorded this week yet.")
@@ -52,6 +48,8 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                     comparison(entry)
                         .font(.caption)
+                        .multilineTextAlignment(large ? .leading : .trailing)
+                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel(spokenComparison(entry))
                 }
             }
@@ -59,15 +57,15 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Used only today: "↓100%" beside today's time would contradict itself.
+    /// Under a minute before today: "↓100%" beside today's time would contradict itself.
     private func showsDelta(_ entry: TopUsage<Key>.Entry) -> Bool {
-        entry.delta != nil && entry.thisWeekCompleted > 0
+        entry.delta != nil && entry.thisWeekCompleted >= 60
     }
 
     private func comparison(_ entry: TopUsage<Key>.Entry) -> Text {
         if showsDelta(entry), let delta = entry.delta, let before = entry.lastWeekSameDays {
             return WeekHeadline.deltaText(delta).fontWeight(.semibold)
-                + Text(" · was \(UsageFormat.duration(before))").foregroundColor(.secondary)
+                + Text(" · \(UsageFormat.duration(entry.thisWeekCompleted)) vs \(UsageFormat.duration(before))").foregroundColor(.secondary)
         }
         return Text(plainComparison(entry)).foregroundColor(.secondary)
     }

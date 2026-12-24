@@ -18,6 +18,15 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F017 top apps this week vs last week — COMPLETE
+Branch/commit: feat/F017 @ b07a8d4   PR: (see PROJECT_STATE; base feat/F016)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 232 tests, 13 skipped, 0 failures; check-architecture clean
+  - tests: TopUsageTests (7: ranking incl today vs finished-days delta, Monday morning no delta, used-later-last-week not new, limit + stable ties, unused/future/out-of-window excluded, zero last week, dayIndex/todayIndex); UsageComparisonTests still green after day-index extraction
+  - renders: .harness/evidence/F017/01-top-five, 02-new-this-week, 03-empty
+  - e2e: report blank in simulator; app labels (Label(token)) device-only -> PHASE 08 DEVICE CHECKLIST (BLOCKERS, F017 steps)
+Evaluator: r1 REVISE (today-partial vs full-day delta; "new" for apps used later last week; double VoiceOver) -> fixed. r2: acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.5 (PASS); r2 follow-ups fixed in b07a8d4.
+
 ## 2026-12-22 — F016 today by hour — COMPLETE
 Branch/commit: feat/F016 @ 8ea0765   PR: (see PROJECT_STATE; base feat/F015)
 Evidence:

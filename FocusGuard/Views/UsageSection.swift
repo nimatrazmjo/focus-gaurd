@@ -12,7 +12,7 @@ struct UsageSection: View {
                 Label("Screen time", systemImage: "chart.bar.xaxis")
             }
         } footer: {
-            Text("This week vs last week, and today by hour.")
+            Text("This week vs last week, today by hour, and top apps.")
         }
     }
 }

@@ -4,14 +4,15 @@
 > worktree carries its own `CURRENT_TASK.md` on its branch. `LANES.md` indexes all lanes.
 
 **Lane**: single
-**Feature**: F016 — today by hour
+**Feature**: F017 — top apps this week vs last week
 **Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
-**Depends on**: F015 (COMPLETE, PR #42)
-**Status**: IN PROGRESS (feat/F016)
+**Depends on**: F016 (COMPLETE, PR #43)
+**Status**: IN PROGRESS (feat/F017)
 
 ## Exact next step
-Evaluator on F016 → fix → COMPLETE + CHANGELOG → push + PR (base feat/F015). Then F017 (top
-apps) → F018 (blocked on user distribution request). Parked: F012 close-out; 1.0 (4) resubmit.
+Evaluator on F017 → fix → COMPLETE + CHANGELOG → push + PR (base feat/F016). Then F018 prep
+(version 1.1 / build 5, release check covers Extensions/) — upload BLOCKED on user's Family
+Controls distribution request for .usagereport. Parked: F012 close-out; 1.0 (4) resubmit.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

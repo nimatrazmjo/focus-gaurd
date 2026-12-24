@@ -49,20 +49,11 @@ struct UsageComparison: Equatable {
     var hasData: Bool { days.contains { $0.thisWeek != nil || $0.lastWeek != nil } }
 
     init(samples: [UsageSample], now: Date, calendar: Calendar) {
-        let window = UsageWindow.comparisonInterval(now: now, calendar: calendar)
-        let lastWeekStart = window.start
-        let todayOffset = Self.dayOffset(from: lastWeekStart, to: now, calendar: calendar) ?? 7
-        let todayIndex = min(max(todayOffset - 7, 0), 6)
-
-        // Bucket by midpoint: a time-zone change of under 12 h shifts a segment's edges but not
-        // its day (exactly 12 h is ambiguous for any rule: the midpoint lands on midnight).
+        let todayIndex = UsageWindow.todayIndex(now: now, calendar: calendar)
         var buckets = [TimeInterval?](repeating: nil, count: 14)
         for sample in samples {
-            let mid = sample.interval.start.addingTimeInterval(sample.interval.duration / 2)
-            guard window.contains(mid), mid < window.end,
-                  let offset = Self.dayOffset(from: lastWeekStart, to: mid, calendar: calendar),
-                  (0..<14).contains(offset) else { continue }
-            buckets[offset] = (buckets[offset] ?? 0) + max(sample.duration, 0)
+            guard let day = UsageWindow.dayIndex(of: sample.interval, now: now, calendar: calendar) else { continue }
+            buckets[day] = (buckets[day] ?? 0) + max(sample.duration, 0)
         }
 
         let symbols = calendar.shortWeekdaySymbols
@@ -74,12 +65,6 @@ struct UsageComparison: Equatable {
                        isToday: i == todayIndex, isFuture: isFuture)
         }
         self.todayIndex = todayIndex
-    }
-
-    /// Whole calendar days between two days' starts (never ±86 400 s: DST days are 23/25 h).
-    private static func dayOffset(from start: Date, to date: Date, calendar: Calendar) -> Int? {
-        calendar.dateComponents([.day], from: calendar.startOfDay(for: start),
-                                to: calendar.startOfDay(for: date)).day
     }
 
     private static func mean(_ values: [TimeInterval]) -> TimeInterval? {

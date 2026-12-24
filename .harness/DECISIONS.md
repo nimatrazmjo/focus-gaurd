@@ -10,6 +10,8 @@ DEC-00N (<YYYY-MM-DD>): <decision, stated plainly>. — <why> [ADR-XXXX if appli
 
 <!-- decisions go below -->
 
+- 2026-12-24 — F017 top apps: rank by this week so far (today included); the delta compares this week's finished days with the same days last week (no delta on the week's first day), as in F015 (evaluator F017 r1: today-partial vs full day leaned green). "New this week" only when the app had no use at all last week (0 and missing read the same).
+
 - 2026-12-20 — F015 headline: the big number is ALWAYS this week's completed-day average; the ↑/↓ % is the paired like-for-like change, and its subline names the paired days when fewer than all (evaluator r1: number changed with last week's data). ~0% shown neutral (gray). Report caps Dynamic Type at xxLarge (fixed host frame).
 
 - 2026-12-20 — Phase 08 "Usage insights" (user request: daily usage chart compared with last week). On-device Screen Time insights are IN scope; telemetry/analytics that leave the device stay banned (requirement.md "analytics" = data collection). Gate waiver: user said "continue one by one to finish all of this" while F012 is IN REVIEW → Phase 08 starts with F012 open.

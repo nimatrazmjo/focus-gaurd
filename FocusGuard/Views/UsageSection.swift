@@ -17,40 +17,27 @@ struct UsageSection: View {
     }
 }
 
-/// The report is drawn by a separate system process; the spinner shows until it arrives.
-/// If it never does (extension failed, Screen Time off), a hint appears after a few seconds.
+/// The report is drawn by a separate system process and takes every touch in its area, so it
+/// can't sit in a ScrollView here; it fills the screen and scrolls inside itself.
 struct UsageScreen: View {
     let report: AnyView
-    @State private var showHint = false
 
     var body: some View {
-        ScrollView {
-            UsagePanel(report: report, showHint: showHint)
-                .padding()
-        }
-        .navigationTitle("Screen time")
-        .task {
-            try? await Task.sleep(for: .seconds(10))
-            showHint = true
-        }
+        UsagePanel(report: report)
+            .padding()
+            .navigationTitle("Screen time")
+            .navigationBarTitleDisplayMode(.inline)   // nothing scrolls here to collapse a large title
     }
 }
 
-/// Report cards (framed by the host) + notes (split from the ScrollView so evidence renders can draw it).
+/// Report (fills the free space) + privacy note.
 struct UsagePanel: View {
     let report: AnyView
-    let showHint: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             report
-            if showHint {
-                Label("Still blank? Check that Screen Time is on in Settings, then reopen this screen.",
-                      systemImage: "info.circle")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            Text("Usage data stays on this iPhone. FocusGuard can't read or send it.")
+            Text("Stays on this iPhone. FocusGuard can't see it.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

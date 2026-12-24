@@ -12,7 +12,10 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   F018 prep done (1.1/5, check-release.sh, docs). After approval: Archive → Export →
   `./scripts/check-release.sh FocusGuard.ipa` → upload → F018 COMPLETE.
 - 2026-12-20 — PHASE 08 DEVICE CHECKLIST (F014–F017; simulator always shows a blank report):
-  Home → "Screen time this week" opens Usage screen; report appears within seconds (spinner
+  (layout changed 2026-12-24: Week / Today / Apps switch, one report at a time, scrolls inside the report)
+  Drag from the middle of each chart scrolls/bounces first try, 5×; edge swipe goes back; loaded report shows
+  no "Taking longer" text after 15 s; VoiceOver does not read "Loading usage…" once loaded.
+  Home → "Screen time" opens Usage screen; report appears within seconds (spinner
   until then); today's total ≈ Settings › Screen Time (small differences expected); weekday bars
   match Screen Time week view; background + foreground refreshes; past midnight with the screen
   open the new day appears; first weekday rolls last week correctly; change time zone in
@@ -21,15 +24,15 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   Console subsystem com.nimat.focusguard category usage shows "week report: N segments" and
   refresh lines (no durations/app names); debugger: attach by name UsageReportExtension.
   Accessibility: VoiceOver reads each bar ("Tue, This week, 3h") and the delta ("down 28 percent");
-  largest Dynamic Type (capped at xxLarge in the report) — nothing clipped in the 500 pt frame; dark mode readable.
-  F016: "Today by hour" card under the week card: bars ≈ Screen Time's hourly view; current hour
-  faded; total + busiest hour right; both cards reload on foreground and at midnight; Console
+  largest Dynamic Type — text grows, report scrolls, nothing cut off; dark mode readable.
+  F016: "Today" tab: bars ≈ Screen Time's hourly view; current hour
+  faded; total + busiest hour right; the open tab reloads on foreground and at midnight; Console
   "hourly report: N segments"; screen left open past the hour → reopen/foreground updates the
-  current hour; VoiceOver reads "<hour>, <duration>"; xxLarge fits the 260 pt card.
-  F017: "Top apps this week" card shows real app names + icons (Label(token)); order ≈ Screen
+  current hour; VoiceOver reads "<hour>, <duration>"; largest text scrolls.
+  F017: "Apps" tab shows real app names + icons (Label(token)); order ≈ Screen
   Time's "Most used" for this week; deltas vs last week's same days plausible; "new this week"
   for apps not used at all last week; no duplicate rows for one app; Console "top apps report: N
-  app-days"; xxLarge fits 380 pt.
+  app-days"; largest text scrolls.
 - 2026-12-24 — F012 DEVICE CHECKLIST (blocks F012 COMPLETE; save dated results + screenshots/Console
   lines in `.harness/evidence/F012/`). Shortest lock is 1 day: expiry needs a real 24 h wait.
   WARNING: starting a lock really blocks the picked apps for ≥1 day and stops deleting ANY app.

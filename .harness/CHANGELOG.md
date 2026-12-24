@@ -18,6 +18,18 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F014–F017 Screen time scrolling + UX — device check pending
+Branch: feat/F014-scroll. User report: Screen time wouldn't scroll. Cause: the remote report view takes
+every touch in its area, so a host ScrollView can't scroll over it (allowsHitTesting(false) on the
+report did not help on device; Apple forums 835517, unanswered).
+Changed: Week / Today / Apps switch, one report at a time, ScrollView inside the extension; separate
+UX review applied: slow-load hint sits behind the report, Today leads with the total, clearer Apps
+changes, inline title, uncapped text size (charts still capped), only arrows colored, last week always left.
+Evidence:
+  - signed device build ok + installed; full suite with renders -> 237 tests, 2 skipped, 0 failures; check-architecture clean
+  - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone)
+NOT in 1.1 (5), which is in App Review with the scroll bug.
+
 ## 2026-12-24 — F012 Evaluator round 1 REVISE + fixes — still IN REVIEW
 Branch: feat/F012-closeout. Evaluator on main @ c721249: acceptance=1 correctness=3 boundaries=5
 modularity=5 evidence=2 simplicity=4 => avg 3.3 REVISE (no device proof is the hard blocker).

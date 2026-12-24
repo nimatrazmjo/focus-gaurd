@@ -8,19 +8,28 @@ struct TodayHourlyView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Today by hour")
-                    .font(.headline)
                 if hours.hasData {
-                    Text(summary)
+                    Text("Today so far")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Text(UsageFormat.duration(hours.total))
+                        .font(.largeTitle.bold())
+                    if let busiest {
+                        Text(busiest)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } else {
+                    Text("Today by hour")
+                        .font(.headline)
                 }
             }
             .accessibilityElement(children: .combine)
             if hours.hasData {
                 HourChart(hours: hours)
-                    .frame(minHeight: 110, maxHeight: 160)
+                    .frame(minHeight: 160, idealHeight: 240, maxHeight: 240)   // ideal: used inside the ScrollView
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // axis labels would collide beyond this
                 if (hours.hours[hours.currentHour].duration ?? 0) > 0 {
                     Text("Faded bar: this hour so far.")
                         .font(.caption)
@@ -33,17 +42,13 @@ struct TodayHourlyView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding()
+        .padding(.vertical, 8)   // the host adds the side margins
         .background(.background)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // the host frame is fixed: keep it from clipping
     }
 
-    private var summary: String {
-        var text = "\(UsageFormat.duration(hours.total)) so far"
-        if let peak = hours.peak, let duration = peak.duration {
-            text += " · busiest \(HourChart.label(peak.hour)) (\(UsageFormat.duration(duration)))"
-        }
-        return text
+    private var busiest: String? {
+        guard let peak = hours.peak, let duration = peak.duration else { return nil }
+        return "Busiest hour: \(HourChart.label(peak.hour)) (\(UsageFormat.duration(duration)))"
     }
 }
 
@@ -88,7 +93,7 @@ struct HourChart: View {
             }
         }
         .chartYAxis {
-            AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
+            AxisMarks(position: .leading, values: [0.0, 30, 60]) { value in
                 AxisGridLine()
                 AxisValueLabel {
                     if let minutes = value.as(Double.self) { Text(UsageFormat.duration(minutes * 60)) }

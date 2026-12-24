@@ -15,16 +15,26 @@ extension DeviceActivityReport.Context {
 @main
 struct UsageReport: DeviceActivityReportExtension {
     var body: some DeviceActivityReportScene {
-        WeekComparisonReport { WeekComparisonView(comparison: $0) }
-        TodayHourlyReport { TodayHourlyView(hours: $0) }
-        TopAppsReport { TopAppsView(top: $0, name: AppName.init) }
+        WeekComparisonReport { data in ReportPage { WeekComparisonView(comparison: data) } }
+        TodayHourlyReport { data in ReportPage { TodayHourlyView(hours: data) } }
+        TopAppsReport { data in ReportPage { TopAppsView(top: data, name: AppName.init) } }
+    }
+}
+
+/// Scrolls inside the report process: the host never sees touches that start on the report.
+struct ReportPage<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView { content }
+            .background(.background)
     }
 }
 
 /// Daily segments for last week + this week → `UsageComparison` (all logic lives in Shared).
 struct WeekComparisonReport: DeviceActivityReportScene {
     let context: DeviceActivityReport.Context = .weekComparison
-    let content: (UsageComparison) -> WeekComparisonView
+    let content: (UsageComparison) -> ReportPage<WeekComparisonView>
 
     func makeConfiguration(representing data: DeviceActivityResults<DeviceActivityData>) async -> UsageComparison {
         var samples: [UsageSample] = []
@@ -41,7 +51,7 @@ struct WeekComparisonReport: DeviceActivityReportScene {
 /// Hourly segments for today → `UsageHours`.
 struct TodayHourlyReport: DeviceActivityReportScene {
     let context: DeviceActivityReport.Context = .todayHourly
-    let content: (UsageHours) -> TodayHourlyView
+    let content: (UsageHours) -> ReportPage<TodayHourlyView>
 
     func makeConfiguration(representing data: DeviceActivityResults<DeviceActivityData>) async -> UsageHours {
         var samples: [UsageSample] = []
@@ -58,7 +68,7 @@ struct TodayHourlyReport: DeviceActivityReportScene {
 /// Per-app daily usage for both weeks → top 5 this week vs the same days last week.
 struct TopAppsReport: DeviceActivityReportScene {
     let context: DeviceActivityReport.Context = .topApps
-    let content: (TopUsage<Application>) -> TopAppsView<Application, AppName>
+    let content: (TopUsage<Application>) -> ReportPage<TopAppsView<Application, AppName>>
 
     func makeConfiguration(representing data: DeviceActivityResults<DeviceActivityData>) async -> TopUsage<Application> {
         var samples: [(key: Application, sample: UsageSample)] = []

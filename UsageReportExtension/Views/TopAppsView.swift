@@ -11,9 +11,10 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Top apps this week")
                     .font(.headline)
-                Text("So far · change: finished days vs the same days last week")
+                Text("Change: finished days vs the same days last week")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if top.entries.isEmpty {
                 Text("No app usage recorded this week yet.")
@@ -54,14 +55,14 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
 
     private func comparison(_ entry: TopUsage<Key>.Entry) -> String {
         if let delta = entry.delta, let before = entry.lastWeekSameDays {
-            return "\(UsageFormat.delta(delta)) vs \(UsageFormat.duration(before))"
+            return "\(UsageFormat.delta(delta)) · \(UsageFormat.duration(entry.thisWeekCompleted)) vs \(UsageFormat.duration(before))"
         }
         return entry.isNewThisWeek ? "new this week" : "last week \(UsageFormat.duration(entry.lastWeekTotal))"
     }
 
     private func spokenComparison(_ entry: TopUsage<Key>.Entry) -> String {
         if let delta = entry.delta, let before = entry.lastWeekSameDays {
-            return "\(UsageFormat.spokenDelta(delta)) versus \(UsageFormat.duration(before)) on the same days last week"
+            return "\(UsageFormat.spokenDelta(delta)): \(UsageFormat.duration(entry.thisWeekCompleted)) on finished days versus \(UsageFormat.duration(before)) on the same days last week"
         }
         return comparison(entry)
     }

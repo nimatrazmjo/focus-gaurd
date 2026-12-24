@@ -18,6 +18,11 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F018: .usagereport App ID + distribution entitlement
+Evidence:
+  - Apple Developer › Identifiers: com.nimat.focusguard.usagereport (explicit) registered with Family Controls (Development + Distribution), no App Group; Capability Requests shows Family Controls (Distribution) "Assigned" (team already held it).
+F018 still BLOCKED on user: Archive → Export → check-release.sh → upload 1.1 (5).
+
 ## 2026-12-24 — Phase 08 integration: F014–F018 prep landed on main
 Stacked PRs #40–#45 merged into their base branches (only #39 reached main), so feat/F018 (holds
 the whole stack) merged origin/main (tree-identical to F013) and went to main in one PR.

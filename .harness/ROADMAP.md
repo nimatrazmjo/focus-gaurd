@@ -61,7 +61,7 @@ these tags + `LANES.md`.
 - [x] **F015** — week-comparison chart (this vs last week per weekday, avg delta headline) — `deps: F014` · `par: solo` — `COMPLETE`
 - [x] **F016** — today-by-hour chart — `deps: F015` · `par: solo` — `COMPLETE`
 - [x] **F017** — top 5 apps this vs last week — `deps: F015` · `par: solo` — `COMPLETE`
-- [ ] **F018** — release 1.1 (distribution entitlement for .usagereport, build ≥5, codesign Extensions/) — `deps: F015` · `par: solo` — `BLOCKED` (user: .usagereport entitlement)
+- [ ] **F018** — release 1.1 (distribution entitlement for .usagereport, build ≥5, codesign Extensions/) — `deps: F015` · `par: solo` — `BLOCKED` (user: archive + upload 1.1; entitlement Assigned)
 
 ## Parallel plan (the explicit schedule — derive from the tags, keep in sync)
 MAX_LANES=1 → build order: F001 → F002 → {F003, F004} → F005 → F006 → {F007, F008} → F009 → F010 → F011.

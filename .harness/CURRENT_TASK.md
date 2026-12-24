@@ -7,12 +7,11 @@
 **Feature**: F018 — release 1.1
 **Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
 **Depends on**: F015–F017 (COMPLETE, PRs #42–#44)
-**Status**: BLOCKED (feat/F018) — user must request Family Controls (Distribution) for
-`com.nimat.focusguard.usagereport`.
+**Status**: BLOCKED — entitlement for `com.nimat.focusguard.usagereport` Assigned 2026-12-24;
+waits on user archive + upload.
 
 ## Exact next step
-User: request entitlement (docs/RELEASE.md §1). Stack merged to main 2026-12-24. After approval:
-Archive → Export → `./scripts/check-release.sh FocusGuard.ipa` → upload 1.1 (5) → F018 COMPLETE.
+User (entitlement done 2026-12-24; stack on main): Archive → Export → `./scripts/check-release.sh FocusGuard.ipa` → upload 1.1 (5) → F018 COMPLETE.
 Also: run PHASE 08 DEVICE CHECKLIST (BLOCKERS). Parked: F012 close-out; 1.0 (4) resubmit.
 
 ## Acceptance (summary)

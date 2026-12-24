@@ -4,7 +4,9 @@ Open blockers first. Close a blocker by moving it to Resolved with the fix + dat
 out-of-scope temptation (scope-guard) also lands here until it becomes a real ROADMAP feature.
 
 ## Open
-- 2026-12-20 — USER ACTION (blocks F018 upload): request Family Controls (Distribution) for
+- 2026-12-20 — USER ACTION (blocks F018 upload): [entitlement DONE 2026-12-24: App ID
+  com.nimat.focusguard.usagereport registered, Family Controls (Distribution) Assigned; remaining:
+  archive/export/upload] request Family Controls (Distribution) for
   `com.nimat.focusguard.usagereport` (README §2), then enable it on that App ID + regenerate
   distribution profiles. Without it App Review rejects 1.1 (same as build 3).
   F018 prep done (1.1/5, check-release.sh, docs). After approval: Archive → Export →

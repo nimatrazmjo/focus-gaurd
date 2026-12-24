@@ -22,46 +22,46 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] Unit tests for all above (firstWeekday 1/2, DST spring/fall, year boundary); check-architecture clean; full verify green.
 
 ## F014 — report extension target + usage screen
-**Status**: NOT STARTED · **Depends on**: F013 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F013 · `par: solo`
 
 ### Acceptance criteria
-- [ ] New ExtensionKit target `UsageReportExtension` (`extensionkit-extension`, bundle `$(BUNDLE_ID_ROOT).usagereport`, point `com.apple.deviceactivityui.report-extension`), entitlements family-controls only — NO App Group; embedded in `FocusGuard.app/Extensions/`.
-- [ ] Layer rules amended + enforced: rule 2 exception (report extension must use SwiftUI; allow-list), rule 3 covers the new target, rule 4 `FocusGuard/Reports/` carve-out, rule 7 (extension never touches AppGroupStore/UserDefaults/URLSession/FileManager; Charts only there).
-- [ ] check-entitlements covers the 5th file and asserts the App Group is absent.
-- [ ] Home row "Screen time" pushes a Usage screen that hosts the report (fixed height, loading placeholder behind it, refresh on foreground + day change); footer says data stays on this iPhone.
-- [ ] Views never import DeviceActivity (report injected from the composition root).
-- [ ] README: 5th bundle id + distribution entitlement request.
+- [x] New ExtensionKit target `UsageReportExtension` (`extensionkit-extension`, bundle `$(BUNDLE_ID_ROOT).usagereport`, point `com.apple.deviceactivityui.report-extension`), entitlements family-controls only — NO App Group; embedded in `FocusGuard.app/Extensions/`.
+- [x] Layer rules amended + enforced: rule 2 exception (report extension must use SwiftUI; allow-list), rule 3 covers the new target, rule 4 `FocusGuard/Reports/` carve-out, rule 7 (extension never touches AppGroupStore/UserDefaults/URLSession/FileManager; Charts only there).
+- [x] check-entitlements covers the 5th file and asserts the App Group is absent.
+- [x] Home row "Screen time" pushes a Usage screen that hosts the report (fixed height, loading placeholder behind it, refresh on foreground + day change); footer says data stays on this iPhone.
+- [x] Views never import DeviceActivity (report injected from the composition root).
+- [x] README: 5th bundle id + distribution entitlement request.
 
 ## F015 — week comparison chart
-**Status**: NOT STARTED · **Depends on**: F014 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F014 · `par: solo`
 
 ### Acceptance criteria
-- [ ] Grouped bars per weekday: last week (gray) vs this week (accent); today marked "so far"; future days empty; dashed rule at last week's daily average; y axis hours.
-- [ ] Headline: this week's daily average with ↑/↓ % vs last week (like-for-like) + "Today so far X · last <weekday> Y".
-- [ ] Empty state "No Screen Time data yet" when all values are nil.
-- [ ] VoiceOver label per weekday.
-- [ ] Evidence renders: full week, partial week, empty, heavy (>12 h).
+- [x] Grouped bars per weekday: last week (gray) vs this week (accent); today marked "so far"; future days empty; dashed rule at last week's daily average; y axis hours.
+- [x] Headline: this week's daily average with ↑/↓ % vs last week (like-for-like) + "Today so far X · last <weekday> Y".
+- [x] Empty state "No Screen Time data yet" when all values are nil.
+- [x] VoiceOver label per weekday.
+- [x] Evidence renders: full week, partial week, empty, heavy (>12 h).
 
 ## F016 — today by hour
-**Status**: NOT STARTED · **Depends on**: F015 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F015 · `par: solo`
 
 ### Acceptance criteria
-- [ ] `UsageWindow.todayFilter` = `.hourly(during: today)` (moved from F013, evaluator round 1); 24 hourly bars for today, current hour highlighted; empty state; pure bucketing in Shared with tests; evidence renders.
+- [x] `UsageWindow.todayFilter` = `.hourly(during: today)` (moved from F013, evaluator round 1); 24 hourly bars for today, current hour highlighted; empty state; pure bucketing in Shared with tests; evidence renders.
 
 ## F017 — top apps this week vs last week
-**Status**: NOT STARTED · **Depends on**: F015 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F015 · `par: solo`
 
 ### Acceptance criteria
-- [ ] Top 5 apps by this week's duration (same elapsed span), each with last week's value and delta; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
+- [x] Top 5 apps by this week's duration so far; delta = this week's completed days vs the same days last week (no delta on the first day; evaluator F017 r1); "new this week" only when unused all last week; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
 
 ## F018 — release 1.1
-**Status**: NOT STARTED · **Depends on**: F015 (+F016/F017) · `par: solo`
+**Status**: BLOCKED (prep done; waits on user: distribution entitlement for .usagereport) · **Depends on**: F015 (+F016/F017) · `par: solo`
 
 ### Acceptance criteria
 - [ ] Family Controls (Distribution) granted for `com.nimat.focusguard.usagereport` (user, Apple portal).
-- [ ] MARKETING_VERSION 1.1, CURRENT_PROJECT_VERSION ≥ 5.
-- [ ] Exported IPA: `codesign -d --entitlements` on app, `PlugIns/*` AND `Extensions/*` → family-controls true on all 5.
-- [ ] Privacy manifest re-checked; nutrition label stays "Data Not Collected".
+- [x] MARKETING_VERSION 1.1, CURRENT_PROJECT_VERSION ≥ 5.
+- [ ] Exported IPA: `codesign -d --entitlements` on app, `PlugIns/*` AND `Extensions/*` → family-controls true on all 5. (`scripts/check-release.sh` ready + proven on ad-hoc build; run on the real IPA.)
+- [x] Privacy manifest re-checked (in all 5 bundles; docs updated); nutrition label stays "Data Not Collected".
 
 ## Phase completion criteria
 F013–F017 COMPLETE with evidence; device checklist (BLOCKERS) run; F018 uploaded.

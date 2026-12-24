@@ -134,5 +134,102 @@ final class EvidenceRenderTests: XCTestCase {
         try render("04-denied", AccessDeniedView(isRevoked: false, isRequesting: false, errorMessage: nil, onRetry: {}), feature: "F002")
         try render("05-denied-revoked", AccessDeniedView(isRevoked: true, isRequesting: false, errorMessage: nil, onRetry: {}), feature: "F002")
     }
-}
 
+    // MARK: usage (Phase 08) — the real report is blank in the simulator; fixtures stand in.
+
+    /// Thursday 2026-12-17 14:00 UTC; last week 4 h/day, this week 3 h/day, today `today` h so far.
+    static func usageFixture(lastWeek: [Double]? = Array(repeating: 4, count: 7),
+                             thisWeek: [Double] = [3, 3, 3, 1], nowDay: Int = 17, nowHour: Int = 14) -> UsageComparison {
+        let c = UsageWindowTests.calendar()
+        func sample(_ day: Int, _ hours: Double) -> UsageSample {
+            let start = UsageWindowTests.date(c, 2026, 12, day)
+            return UsageSample(interval: DateInterval(start: start, end: c.date(byAdding: .day, value: 1, to: start)!),
+                               duration: hours * 3600)
+        }
+        // A negative value means "no data that day" (no sample).
+        let last = (lastWeek ?? []).enumerated().filter { $0.element >= 0 }.map { sample(7 + $0.offset, $0.element) }
+        let this = thisWeek.enumerated().map { sample(14 + $0.offset, $0.element) }
+        return UsageComparison(samples: last + this, now: UsageWindowTests.date(c, 2026, 12, nowDay, nowHour), calendar: c)
+    }
+
+    func testRenderUsageScreenF014() throws {
+        func report(_ u: UsageComparison) -> some View {
+            WeekComparisonView(comparison: u).frame(height: 500).padding(24)
+                .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-home-row", VStack(alignment: .leading) { UsageSection(report: AnyView(EmptyView())) }
+            .padding(24).frame(maxHeight: .infinity, alignment: .top), feature: "F014")
+        try render("02-report-summary", report(Self.usageFixture()), feature: "F014")
+        try render("03-report-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F014")
+        // Spinner draws as a placeholder in ImageRenderer; the report stands in with the fixture.
+        try render("04-usage-screen", UsagePanel(report: AnyView(WeekComparisonView(comparison: Self.usageFixture()).frame(height: 500)),
+                                                 showHint: true).padding(24).frame(maxHeight: .infinity, alignment: .top),
+                   feature: "F014")
+    }
+
+    func testRenderWeekChartF015() throws {
+        func report(_ u: UsageComparison) -> some View {
+            WeekComparisonView(comparison: u).frame(height: 500).padding(24)
+                .frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-full-week", report(Self.usageFixture(lastWeek: [4, 5, 3.5, 4, 6, 7, 5],
+                                                            thisWeek: [3, 4.2, 2.5, 3, 3.5, 5, 1.2], nowDay: 20, nowHour: 18)),
+                   feature: "F015")
+        try render("02-partial-week", report(Self.usageFixture()), feature: "F015")
+        try render("03-first-day", report(Self.usageFixture(thisWeek: [0.75], nowDay: 14, nowHour: 11)), feature: "F015")
+        try render("04-no-last-week", report(Self.usageFixture(lastWeek: nil, thisWeek: [2, 1.5, 3, 0.5])), feature: "F015")
+        try render("05-heavy", report(Self.usageFixture(lastWeek: [13, 14, 12, 15, 16, 11, 13], thisWeek: [14, 15.5, 13, 6])),
+                   feature: "F015")
+        try render("06-light-minutes", report(Self.usageFixture(lastWeek: [0.3, 0.2, 0.4, 0.25, 0.1, 0.5, 0.2],
+                                                                thisWeek: [0.2, 0.1, 0.35, 0.05])), feature: "F015")
+        try render("07-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F015")
+        try render("08-partial-last-week", report(Self.usageFixture(lastWeek: [-1, -1, 3],
+                                                                    thisWeek: [2, 4, 9, 0.5])), feature: "F015")
+    }
+
+    /// Thursday 2026-12-17, now = `hour`:30 UTC; minutes per hour from 00:00.
+    static func hoursFixture(_ minutes: [Double], hour: Int = 14) -> UsageHours {
+        let c = UsageWindowTests.calendar()
+        let samples = minutes.enumerated().map { h, m in
+            UsageSample(interval: DateInterval(start: UsageWindowTests.date(c, 2026, 12, 17, h), duration: 3600), duration: m * 60)
+        }
+        return UsageHours(samples: samples, now: UsageWindowTests.date(c, 2026, 12, 17, hour, 30), calendar: c)
+    }
+
+    func testRenderTodayHourlyF016() throws {
+        func report(_ u: UsageHours) -> some View {
+            TodayHourlyView(hours: u).frame(height: 260).padding(24).frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-today", report(Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 12, 35, 20, 5, 8, 42, 15, 10])), feature: "F016")
+        try render("02-late-evening", report(Self.hoursFixture([2, 0, 0, 0, 0, 0, 5, 20, 30, 10, 0, 15, 25, 18, 9, 6, 22, 40, 55, 60, 48, 35, 20],
+                                                               hour: 22)), feature: "F016")
+        try render("03-early-morning", report(Self.hoursFixture([4, 0, 0, 0, 0, 0, 0, 3], hour: 7)), feature: "F016")
+        try render("04-empty", report(Self.hoursFixture([])), feature: "F016")
+        try render("05-screen-both-cards", UsagePanel(report: AnyView(VStack(spacing: 16) {
+            WeekComparisonView(comparison: Self.usageFixture()).frame(height: 500)
+            // Same day as the week card's "today so far 1h": hours sum to 60 min.
+            TodayHourlyView(hours: Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 10, 20, 5, 10, 5, 5, 3, 2])).frame(height: 260)
+        }), showHint: false).padding(24).frame(height: 900, alignment: .top), feature: "F016")
+    }
+
+    func testRenderTopAppsF017() throws {
+        let c = UsageWindowTests.calendar()
+        func s(_ key: String, _ day: Int, _ hours: Double) -> (key: String, sample: UsageSample) {
+            let start = UsageWindowTests.date(c, 2026, 12, day)
+            return (key, UsageSample(interval: DateInterval(start: start, duration: 86_400), duration: hours * 3600))
+        }
+        let now = UsageWindowTests.date(c, 2026, 12, 17, 14)
+        func report(_ samples: [(key: String, sample: UsageSample)]) -> some View {
+            TopAppsView(top: TopUsage(samples: samples, now: now, calendar: c)) { name in
+                Label(name, systemImage: "app.fill")
+            }
+            .frame(height: 380).padding(24).frame(maxHeight: .infinity, alignment: .top)
+        }
+        try render("01-top-five", report([s("Instagram", 14, 2), s("Instagram", 15, 1.5), s("Instagram", 7, 3),
+                                          s("Instagram", 8, 2), s("YouTube", 16, 3), s("YouTube", 9, 2.5),
+                                          s("Safari", 15, 1), s("Safari", 8, 1), s("Messages", 14, 0.4),
+                                          s("Facebook", 17, 0.2), s("Facebook", 7, 1.5), s("Maps", 14, 0.1)]), feature: "F017")
+        try render("02-new-this-week", report([s("Duolingo", 15, 0.5), s("Notes", 16, 0.25)]), feature: "F017")
+        try render("03-empty", report([s("Instagram", 9, 2)]), feature: "F017")
+    }
+}

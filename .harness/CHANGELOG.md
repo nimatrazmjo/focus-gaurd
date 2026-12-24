@@ -18,6 +18,63 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — Phase 08 integration: F014–F018 prep landed on main
+Stacked PRs #40–#45 merged into their base branches (only #39 reached main), so feat/F018 (holds
+the whole stack) merged origin/main (tree-identical to F013) and went to main in one PR.
+Evidence:
+  - integrated feat/F018 @ merge of origin/main -> ./scripts/verify.sh: entitlements ok; 232 tests, 13 skipped, 0 failures; check-architecture clean
+
+## 2026-12-24 — F018 release 1.1 — BLOCKED (prep done)
+Branch: feat/F018. Version 1.1 / build 5; new scripts/check-release.sh (app + PlugIns + Extensions:
+signed entitlements, privacy manifest, one version); docs (RELEASE 5 bundle IDs + gate, PRIVACY
+usage-chart paragraph, metadata 1.1 copy + review note).
+Evidence:
+  - ./scripts/verify.sh -> entitlements ok; 232 tests, 13 skipped, 0 failures; check-architecture clean
+  - check-release.sh on ad-hoc signed device build -> "release: ok (5 bundles, version 1.1 5)";
+    report ext signed with App Group -> fails; unsigned build -> fails (5 bundles listed)
+  - PrivacyInfo.xcprivacy present in all 5 bundles (no tracking, no collected data)
+Blocked on: user Family Controls (Distribution) request for com.nimat.focusguard.usagereport.
+
+## 2026-12-24 — F017 top apps this week vs last week — COMPLETE
+Branch/commit: feat/F017 @ b07a8d4   PR: (see PROJECT_STATE; base feat/F016)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 232 tests, 13 skipped, 0 failures; check-architecture clean
+  - tests: TopUsageTests (7: ranking incl today vs finished-days delta, Monday morning no delta, used-later-last-week not new, limit + stable ties, unused/future/out-of-window excluded, zero last week, dayIndex/todayIndex); UsageComparisonTests still green after day-index extraction
+  - renders: .harness/evidence/F017/01-top-five, 02-new-this-week, 03-empty
+  - e2e: report blank in simulator; app labels (Label(token)) device-only -> PHASE 08 DEVICE CHECKLIST (BLOCKERS, F017 steps)
+Evaluator: r1 REVISE (today-partial vs full-day delta; "new" for apps used later last week; double VoiceOver) -> fixed. r2: acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.5 (PASS); r2 follow-ups fixed in b07a8d4.
+
+## 2026-12-22 — F016 today by hour — COMPLETE
+Branch/commit: feat/F016 @ 8ea0765   PR: (see PROJECT_STATE; base feat/F015)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 224 tests, 12 skipped, 0 failures; check-architecture clean
+  - tests: UsageHoursTests (6: todayFilter shape + day-stable, buckets/nil≠0/sum, other days + future ignored, empty + peak tie, fall-back repeated hour summed, spring-forward empty hour); UsageReportContextIDTests (todayHourly)
+  - renders: .harness/evidence/F016/01-today, 02-late-evening, 03-early-morning, 04-empty, 05-screen-both-cards
+  - e2e: report blank in simulator -> PHASE 08 DEVICE CHECKLIST (BLOCKERS, F016 steps)
+Evaluator: r1 REVISE (midnight label cut, "lighter" wrong in dark mode, no 23 h test, budget, checklist) -> fixed. r2: acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=5 simplicity=4 => avg 4.7 (PASS); r2 should-fix (labels offset one hour) fixed in 8ea0765 with slot-spanning RectangleMark.
+
+## 2026-12-21 — F015 week comparison chart — COMPLETE
+Branch/commit: feat/F015 @ 42f4744   PR: (see PROJECT_STATE; base feat/F014)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 217 tests, 11 skipped, 0 failures; check-architecture clean
+  - tests: UsageComparisonTests.testCompletedAverageWithoutLastWeek, testPartialLastWeekKeepsThisWeekAverage; UsageFormatTests.testFlatAndSpokenDelta
+  - renders: .harness/evidence/F015/01-full-week … 08-partial-last-week (full, partial, first day, no last week, heavy >12 h, minutes, empty, partial last week)
+  - e2e: report blank in simulator -> PHASE 08 DEVICE CHECKLIST (BLOCKERS; incl. VoiceOver/Dynamic Type/dark mode)
+  - edge cases: empty, first day, partial/missing weeks, heavy, tiny values, ~0% delta, non-finite
+Evaluator: r1 REVISE (headline number depended on last week; avg label covered by bars; 0% colour; a11y evidence) -> fixed. r2: acceptance=4 correctness=4 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.3 (PASS); r2 nits fixed in 42f4744.
+
+## 2026-12-20 — F014 report extension target + usage screen — COMPLETE
+Branch/commit: feat/F014 @ 2546821   PR: (see PROJECT_STATE; base chore/harness-phase-08)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 213 tests, 10 skipped, 0 failures; check-architecture clean
+  - built app: FocusGuard.app/Extensions/UsageReportExtension.appex, CFBundleIdentifier com.nimat.focusguard.usagereport, EXExtensionPointIdentifier com.apple.deviceactivityui.report-extension; entitlements family-controls only (check-entitlements asserts no App Group)
+  - planted violations (rule 2 UIKit, rule 4 ManagedSettings in Reports, rule 7 UserDefaults) -> check-architecture exit 1; removed -> clean (also re-run by Evaluator incl. App Group plant)
+  - renders: .harness/evidence/F014/01-home-row.png, 02-report-summary.png, 03-report-empty.png, 04-usage-screen.png
+  - e2e: report is blank in the simulator -> PHASE 08 DEVICE CHECKLIST (BLOCKERS)
+  - edge cases: blank/slow report (spinner + 10 s hint), stale report (refresh after background + day change), no data (empty state), revoke (RootView)
+Evaluator: acceptance=4 correctness=3 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.2 (PASS); non-blocking findings fixed in 2546821 (error hint, inactive→active refresh, screen render)
+Notes: distribution entitlement for .usagereport is a user action (BLOCKERS) before F018.
+
 ## 2026-12-20 — F013 pure usage core — COMPLETE
 Branch/commit: feat/F013 @ 9932c83   PR: (see PROJECT_STATE)
 Evidence:

@@ -30,8 +30,12 @@ NO SHORTCUTS
 • During a lock, apps can't be deleted and the date & time can't be changed to cheat the timer.
 • Blocked apps show a simple screen with one Close button. No "just five more minutes".
 
+SEE YOUR SCREEN TIME
+• This week vs last week, day by day, with your daily average and the change.
+• Today by hour, and your top apps this week compared with last week.
+
 PRIVATE BY DESIGN
-FocusGuard uses Apple's Screen Time framework. Your choices stay on your iPhone: no account, no tracking, no data collection, nothing leaves your device.
+FocusGuard uses Apple's Screen Time framework. Your choices stay on your iPhone: no account, no tracking, no data collection, nothing leaves your device. Screen time charts are drawn by iOS in a sandbox; FocusGuard never receives your usage data.
 
 Requires iOS 16 or later and Screen Time access, which you grant on first launch and can turn off at any time in Settings › Screen Time.
 
@@ -48,7 +52,10 @@ https://github.com/nimatrazmjo/focus-gaurd
 https://github.com/nimatrazmjo/focus-gaurd/blob/main/docs/PRIVACY.md
 
 ## Version
-1.0
+1.1
+
+## What's New in This Version (1.1)
+New Screen time screen: this week vs last week, today by hour, and your top apps. Drawn privately on your iPhone; FocusGuard never receives your usage data.
 
 ## Copyright (≤200)
 2026 Nimat Razmjo
@@ -58,4 +65,6 @@ https://github.com/nimatrazmjo/focus-gaurd/blob/main/docs/PRIVACY.md
 - Please test Block now with the shortest lock (1 day).
 - While a lock runs, deleting apps is intentionally blocked. Turning off FocusGuard's access in
   Settings › Screen Time removes all blocks at any time.
+- Home › Screen time shows charts drawn by the DeviceActivityReport extension; they need some
+  Screen Time history on the device (may be blank on a fresh device).
 - No account or login.

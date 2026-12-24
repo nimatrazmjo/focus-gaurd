@@ -4,6 +4,7 @@ import SwiftUI
 
 extension DeviceActivityReport.Context {
     static let weekComparison = Self(UsageReportContextID.weekComparison)
+    static let todayHourly = Self(UsageReportContextID.todayHourly)
 }
 
 /// Draws FocusGuard's usage report in a sandboxed process: the app only shows these pixels and
@@ -12,6 +13,7 @@ extension DeviceActivityReport.Context {
 struct UsageReport: DeviceActivityReportExtension {
     var body: some DeviceActivityReportScene {
         WeekComparisonReport { WeekComparisonView(comparison: $0) }
+        TodayHourlyReport { TodayHourlyView(hours: $0) }
     }
 }
 
@@ -29,5 +31,22 @@ struct WeekComparisonReport: DeviceActivityReportScene {
         }
         Log.usage.info("week report: \(samples.count, privacy: .public) segments")
         return UsageComparison(samples: samples, now: Date(), calendar: .autoupdatingCurrent)
+    }
+}
+
+/// Hourly segments for today → `UsageHours`.
+struct TodayHourlyReport: DeviceActivityReportScene {
+    let context: DeviceActivityReport.Context = .todayHourly
+    let content: (UsageHours) -> TodayHourlyView
+
+    func makeConfiguration(representing data: DeviceActivityResults<DeviceActivityData>) async -> UsageHours {
+        var samples: [UsageSample] = []
+        for await item in data {
+            for await segment in item.activitySegments {
+                samples.append(UsageSample(interval: segment.dateInterval, duration: segment.totalActivityDuration))
+            }
+        }
+        Log.usage.info("hourly report: \(samples.count, privacy: .public) segments")
+        return UsageHours(samples: samples, now: Date(), calendar: .autoupdatingCurrent)
     }
 }

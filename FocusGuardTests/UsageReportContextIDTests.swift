@@ -5,5 +5,6 @@ final class UsageReportContextIDTests: XCTestCase {
     func testIDsAreUniqueAndStable() {
         XCTAssertEqual(Set(UsageReportContextID.all).count, UsageReportContextID.all.count)
         XCTAssertEqual(UsageReportContextID.weekComparison, "weekComparison")
+        XCTAssertEqual(UsageReportContextID.todayHourly, "todayHourly")
     }
 }

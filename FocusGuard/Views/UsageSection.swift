@@ -9,10 +9,10 @@ struct UsageSection: View {
             NavigationLink {
                 UsageScreen(report: report)
             } label: {
-                Label("Screen time this week", systemImage: "chart.bar.xaxis")
+                Label("Screen time", systemImage: "chart.bar.xaxis")
             }
         } footer: {
-            Text("Daily usage compared with last week.")
+            Text("This week vs last week, and today by hour.")
         }
     }
 }
@@ -36,19 +36,14 @@ struct UsageScreen: View {
     }
 }
 
-/// Report frame + notes (split from the ScrollView so evidence renders can draw it).
+/// Report cards (framed by the host) + notes (split from the ScrollView so evidence renders can draw it).
 struct UsagePanel: View {
     let report: AnyView
     let showHint: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ZStack {
-                ProgressView("Loading usage…")
-                report
-            }
-            .frame(height: 500)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            report
             if showHint {
                 Label("Still blank? Check that Screen Time is on in Settings, then reopen this screen.",
                       systemImage: "info.circle")

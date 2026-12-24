@@ -4,14 +4,14 @@
 
 ## Where we are
 - **Phase**: 08 — Usage insights (F012/Phase 07 gate waived by user 2026-12-20; 01–06 COMPLETE). **Release 1.0: build 3 rejected 2026-12-09 (missing Family Controls distribution entitlement); build 4 uploaded 2026-12-09 with entitlement — awaiting user to attach + resubmit.**
-- **Active feature(s)**: F015 COMPLETE (Evaluator PASS 4.3). PRs #39 F013, #40 harness, #41 F014, F015 PR next. Next F016. F012 still IN REVIEW.
-- **Overall progress**: 14 / 18 features COMPLETE (78%)
+- **Active feature(s)**: F016 COMPLETE (Evaluator PASS 4.7). PRs #39–#42 + F016 PR. Next F017. F012 still IN REVIEW.
+- **Overall progress**: 15 / 18 features COMPLETE (83%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)
 | Lane | Feature | Status | Owned modules | Runtime | Queue |
 |---|---|---|---|---|---|
-| single | F015 | IN PROGRESS | UsageReportExtension/Views, Shared/UsageComparison | claude | — |
+| single | F016 | IN PROGRESS | Shared (UsageHours, UsageWindow), UsageReportExtension, FocusGuard/Reports | claude | — |
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified

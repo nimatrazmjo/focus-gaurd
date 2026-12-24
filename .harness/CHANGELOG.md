@@ -18,6 +18,15 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-22 — F016 today by hour — COMPLETE
+Branch/commit: feat/F016 @ 8ea0765   PR: (see PROJECT_STATE; base feat/F015)
+Evidence:
+  - ./scripts/verify.sh -> BUILD SUCCEEDED; Executed 224 tests, 12 skipped, 0 failures; check-architecture clean
+  - tests: UsageHoursTests (6: todayFilter shape + day-stable, buckets/nil≠0/sum, other days + future ignored, empty + peak tie, fall-back repeated hour summed, spring-forward empty hour); UsageReportContextIDTests (todayHourly)
+  - renders: .harness/evidence/F016/01-today, 02-late-evening, 03-early-morning, 04-empty, 05-screen-both-cards
+  - e2e: report blank in simulator -> PHASE 08 DEVICE CHECKLIST (BLOCKERS, F016 steps)
+Evaluator: r1 REVISE (midnight label cut, "lighter" wrong in dark mode, no 23 h test, budget, checklist) -> fixed. r2: acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=5 simplicity=4 => avg 4.7 (PASS); r2 should-fix (labels offset one hour) fixed in 8ea0765 with slot-spanning RectangleMark.
+
 ## 2026-12-21 — F015 week comparison chart — COMPLETE
 Branch/commit: feat/F015 @ 42f4744   PR: (see PROJECT_STATE; base feat/F014)
 Evidence:

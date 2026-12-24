@@ -18,6 +18,17 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F018 release 1.1 — BLOCKED (prep done)
+Branch: feat/F018. Version 1.1 / build 5; new scripts/check-release.sh (app + PlugIns + Extensions:
+signed entitlements, privacy manifest, one version); docs (RELEASE 5 bundle IDs + gate, PRIVACY
+usage-chart paragraph, metadata 1.1 copy + review note).
+Evidence:
+  - ./scripts/verify.sh -> entitlements ok; 232 tests, 13 skipped, 0 failures; check-architecture clean
+  - check-release.sh on ad-hoc signed device build -> "release: ok (5 bundles, version 1.1 5)";
+    report ext signed with App Group -> fails; unsigned build -> fails (5 bundles listed)
+  - PrivacyInfo.xcprivacy present in all 5 bundles (no tracking, no collected data)
+Blocked on: user Family Controls (Distribution) request for com.nimat.focusguard.usagereport.
+
 ## 2026-12-24 — F017 top apps this week vs last week — COMPLETE
 Branch/commit: feat/F017 @ b07a8d4   PR: (see PROJECT_STATE; base feat/F016)
 Evidence:

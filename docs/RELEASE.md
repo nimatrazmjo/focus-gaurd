@@ -13,6 +13,7 @@ The current entitlement only works for development builds.
    - `com.nimat.focusguard.monitor` (DeviceActivityMonitor extension)
    - `com.nimat.focusguard.shieldconfig` (ShieldConfiguration extension)
    - `com.nimat.focusguard.shieldaction` (ShieldAction extension)
+   - `com.nimat.focusguard.usagereport` (DeviceActivityReport extension, since 1.1)
 3. Approval takes days to weeks. After approval, confirm each ID shows **Family Controls
    (Distribution)** under Certificates, Identifiers & Profiles › Identifiers.
 
@@ -31,11 +32,14 @@ The current entitlement only works for development builds.
 2. `xcodegen generate` → open `FocusGuard.xcodeproj` → destination **Any iOS Device** →
    **Product › Archive**.
 3. Organizer › **Distribute App › App Store Connect › Upload** (automatic signing creates the
-   distribution profiles once the entitlement is approved).
+   distribution profiles once the entitlement is approved). To gate it first, **Export** the
+   App Store build and run `./scripts/check-release.sh path/to/FocusGuard.ipa`: it checks the
+   signed entitlements, privacy manifest and version of the app, `PlugIns/*` and `Extensions/*`
+   (5 bundles; the usage report must have no App Group).
 
 ## 4. TestFlight (recommended)
 Once the build is processed, install it via TestFlight and re-run the device checklist in
-`README.md`. Distribution signing must work in all three extensions too.
+`README.md`. Distribution signing must work in all four extensions too.
 
 ## 5. Submit for review
 1. Attach the build to the version → **Add for Review › Submit**.
@@ -51,7 +55,8 @@ Once the build is processed, install it via TestFlight and re-run the device che
 After approval, release manually or automatically from App Store Connect.
 
 ## Pre-release checklist
-- [ ] Family Controls (Distribution) approved for all 4 bundle IDs
+- [ ] Family Controls (Distribution) approved for all 5 bundle IDs
+- [ ] `./scripts/check-release.sh` ok on the exported IPA
 - [ ] Privacy policy URL live
 - [ ] `PrivacyInfo.xcprivacy` privacy manifest added
 - [ ] Version/build numbers set in `project.yml`

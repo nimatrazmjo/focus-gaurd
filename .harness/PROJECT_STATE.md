@@ -4,8 +4,8 @@
 
 ## Where we are
 - **Phase**: 08 — Usage insights (F012/Phase 07 gate waived by user 2026-12-20; 01–06 COMPLETE). **Release 1.0: build 3 rejected 2026-12-09 (missing Family Controls distribution entitlement); build 4 uploaded 2026-12-09 with entitlement — awaiting user to attach + resubmit.**
-- **Active feature(s)**: F017 — IN PROGRESS (feat/F017, stacked on feat/F016 #43). F012 still IN REVIEW.
-- **Overall progress**: 15 / 18 features COMPLETE (83%)
+- **Active feature(s)**: F017 COMPLETE (Evaluator PASS 4.5). PRs #39–#43 + F017 PR. Next F018 (release prep; upload blocked on user entitlement request). F012 still IN REVIEW.
+- **Overall progress**: 16 / 18 features COMPLETE (89%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)

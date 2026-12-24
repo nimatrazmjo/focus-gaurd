@@ -49,10 +49,10 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] `UsageWindow.todayFilter` = `.hourly(during: today)` (moved from F013, evaluator round 1); 24 hourly bars for today, current hour highlighted; empty state; pure bucketing in Shared with tests; evidence renders.
 
 ## F017 — top apps this week vs last week
-**Status**: IN PROGRESS · **Depends on**: F015 · `par: solo`
+**Status**: COMPLETE · **Depends on**: F015 · `par: solo`
 
 ### Acceptance criteria
-- [ ] Top 5 apps by this week's duration so far; delta = this week's completed days vs the same days last week (no delta on the first day; evaluator F017 r1); "new this week" only when unused all last week; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
+- [x] Top 5 apps by this week's duration so far; delta = this week's completed days vs the same days last week (no delta on the first day; evaluator F017 r1); "new this week" only when unused all last week; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
 
 ## F018 — release 1.1
 **Status**: NOT STARTED · **Depends on**: F015 (+F016/F017) · `par: solo`

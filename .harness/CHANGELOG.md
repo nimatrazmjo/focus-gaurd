@@ -18,6 +18,12 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — Phase 08 integration: F014–F018 prep landed on main
+Stacked PRs #40–#45 merged into their base branches (only #39 reached main), so feat/F018 (holds
+the whole stack) merged origin/main (tree-identical to F013) and went to main in one PR.
+Evidence:
+  - integrated feat/F018 @ merge of origin/main -> ./scripts/verify.sh: entitlements ok; 232 tests, 13 skipped, 0 failures; check-architecture clean
+
 ## 2026-12-24 — F018 release 1.1 — BLOCKED (prep done)
 Branch: feat/F018. Version 1.1 / build 5; new scripts/check-release.sh (app + PlugIns + Extensions:
 signed entitlements, privacy manifest, one version); docs (RELEASE 5 bundle IDs + gate, PRIVACY

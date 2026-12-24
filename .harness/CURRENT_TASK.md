@@ -11,7 +11,7 @@
 `com.nimat.focusguard.usagereport`.
 
 ## Exact next step
-User: request entitlement (docs/RELEASE.md §1); review/merge PR stack #39→#45. After approval:
+User: request entitlement (docs/RELEASE.md §1). Stack merged to main 2026-12-24. After approval:
 Archive → Export → `./scripts/check-release.sh FocusGuard.ipa` → upload 1.1 (5) → F018 COMPLETE.
 Also: run PHASE 08 DEVICE CHECKLIST (BLOCKERS). Parked: F012 close-out; 1.0 (4) resubmit.
 

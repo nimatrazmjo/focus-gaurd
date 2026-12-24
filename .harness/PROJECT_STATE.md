@@ -3,15 +3,15 @@
 > Read this first, every session. Rewrite it for a cold reader before you stop.
 
 ## Where we are
-- **Phase**: 08 — Usage insights (F012/Phase 07 gate waived by user 2026-12-20; 01–06 COMPLETE). **Release 1.0: build 3 rejected 2026-12-09 (missing Family Controls distribution entitlement); build 4 uploaded 2026-12-09 with entitlement — awaiting user to attach + resubmit.**
-- **Active feature(s)**: F013–F017 COMPLETE and merged to main (stack #39–#45 landed via feat/F018 → main, full suite green on integrated main 2026-12-24). F018 BLOCKED (entitlement Assigned 2026-12-24; waits on user archive + upload 1.1 (5)). F012 still IN REVIEW.
+- **Phase**: 08 — Usage insights (F012/Phase 07 gate waived by user 2026-12-20; 01–06 COMPLETE). **Release: 1.0 (4) Ready for Distribution (approved). 1.1 (5) Waiting for Review (submitted 2026-12-24).**
+- **Active feature(s)**: F013–F017 COMPLETE and merged to main (stack #39–#45 landed via feat/F018 → main, full suite green on integrated main 2026-12-24). F018 IN REVIEW (1.1 (5) submitted to App Review 2026-12-24). F012 still IN REVIEW.
 - **Overall progress**: 16 / 18 features COMPLETE (89%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 
 ## Lanes (dashboard — authoritative detail in `LANES.md`)
 | Lane | Feature | Status | Owned modules | Runtime | Queue |
 |---|---|---|---|---|---|
-| single | F018 | BLOCKED | project.yml, scripts/check-release.sh, docs | claude | — |
+| single | F018 | IN REVIEW | project.yml, scripts/check-release.sh, docs | claude | — |
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified

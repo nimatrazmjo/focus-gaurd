@@ -7,12 +7,12 @@
 **Feature**: F018 — release 1.1
 **Phase**: 08 — `phases/PHASE-08-USAGE-INSIGHTS.md`
 **Depends on**: F015–F017 (COMPLETE, PRs #42–#44)
-**Status**: BLOCKED — entitlement for `com.nimat.focusguard.usagereport` Assigned 2026-12-24;
-waits on user archive + upload.
+**Status**: IN REVIEW — 1.1 (5) submitted to App Review 2026-12-24 (auto-release on approval).
 
 ## Exact next step
-User (entitlement done 2026-12-24; stack on main): Archive → Export → `./scripts/check-release.sh FocusGuard.ipa` → upload 1.1 (5) → F018 COMPLETE.
-Also: run PHASE 08 DEVICE CHECKLIST (BLOCKERS). Parked: F012 close-out; 1.0 (4) resubmit.
+Wait for App Review on 1.1 (5). Approved → mark F018 COMPLETE (CHANGELOG) + Phase 08 done once
+the PHASE 08 DEVICE CHECKLIST (BLOCKERS) is run. Rejected → read notes, fix, bump build to 6.
+Parked: F012 close-out.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

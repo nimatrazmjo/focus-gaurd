@@ -22,12 +22,14 @@ Notes: <anything the next agent should know>
 Branch: feat/F014-scroll. User report: Screen time wouldn't scroll. Cause: the remote report view takes
 every touch in its area, so a host ScrollView can't scroll over it (allowsHitTesting(false) on the
 report did not help on device; Apple forums 835517, unanswered).
-Changed: Week / Today / Apps switch, one report at a time, ScrollView inside the extension; separate
+Changed (user request): no separate Screen time page; week, today and apps reports sit at the end of
+Home under a host layer that takes the touches (device check pending; a tab version came first). Separate
 UX review applied: slow-load hint sits behind the report, Today leads with the total, clearer Apps
-changes, inline title, uncapped text size (charts still capped), only arrows colored, last week always left.
+changes, uncapped text size (charts still capped), only arrows colored, last week always left.
 Evidence:
   - signed device build ok + installed; full suite with renders -> 237 tests, 2 skipped, 0 failures; check-architecture clean
-  - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone)
+  - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone, as are F014/01 and 04)
+  - next release: update the "Home › Screen time" review note in docs/APP_STORE_METADATA.md
 NOT in 1.1 (5), which is in App Review with the scroll bug.
 
 ## 2026-12-24 — F012 Evaluator round 1 REVISE + fixes — still IN REVIEW

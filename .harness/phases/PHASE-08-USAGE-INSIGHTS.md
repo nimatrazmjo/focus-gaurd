@@ -28,7 +28,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] New ExtensionKit target `UsageReportExtension` (`extensionkit-extension`, bundle `$(BUNDLE_ID_ROOT).usagereport`, point `com.apple.deviceactivityui.report-extension`), entitlements family-controls only — NO App Group; embedded in `FocusGuard.app/Extensions/`.
 - [x] Layer rules amended + enforced: rule 2 exception (report extension must use SwiftUI; allow-list), rule 3 covers the new target, rule 4 `FocusGuard/Reports/` carve-out, rule 7 (extension never touches AppGroupStore/UserDefaults/URLSession/FileManager; Charts only there).
 - [x] check-entitlements covers the 5th file and asserts the App Group is absent.
-- [x] Home row "Screen time" pushes a Usage screen that hosts the report (fixed height, loading placeholder behind it, refresh on foreground + day change); footer says data stays on this iPhone.
+- [x] Home row "Screen time" pushes a Usage screen that hosts the report (fixed height, loading placeholder behind it, refresh on foreground + day change); footer says data stays on this iPhone. (2026-12-24, user request: reports now inline at the end of Home, no pushed screen.)
 - [x] Views never import DeviceActivity (report injected from the composition root).
 - [x] README: 5th bundle id + distribution entitlement request.
 

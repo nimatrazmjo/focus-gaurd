@@ -11,7 +11,7 @@ struct WeekComparisonView: View {
             if comparison.hasData {
                 WeekHeadline(comparison: comparison)
                 WeekChart(comparison: comparison)
-                    .frame(minHeight: 160, idealHeight: 240, maxHeight: 240)   // ideal: used inside the ScrollView
+                    .frame(minHeight: 160, maxHeight: 240)
                     .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // axis labels would collide beyond this
                 Text(caption)
                     .font(.caption)
@@ -27,7 +27,7 @@ struct WeekComparisonView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.vertical, 8)   // the host adds the side margins
-        .background(.background)
+        .background(Color(.secondarySystemGroupedBackground))   // same as Home's list rows
     }
 
     private var caption: String {

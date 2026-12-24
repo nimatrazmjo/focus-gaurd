@@ -154,21 +154,16 @@ final class EvidenceRenderTests: XCTestCase {
 
     func testRenderUsageScreenF014() throws {
         func report(_ u: UsageComparison) -> some View {
-            WeekComparisonView(comparison: u).frame(height: 500).padding(24)
+            WeekComparisonView(comparison: u).frame(width: 313, height: 470).padding(24)
                 .frame(maxHeight: .infinity, alignment: .top)
         }
-        try render("01-home-row", VStack(alignment: .leading) { UsageSection(report: AnyView(EmptyView())) }
-            .padding(24).frame(maxHeight: .infinity, alignment: .top), feature: "F014")
         try render("02-report-summary", report(Self.usageFixture()), feature: "F014")
         try render("03-report-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F014")
-        // The tab picker and spinner draw as placeholders in ImageRenderer; the report stands in with the fixture.
-        try render("04-usage-screen", UsagePanel(report: AnyView(WeekComparisonView(comparison: Self.usageFixture()).frame(height: 500))).padding(24).frame(maxHeight: .infinity, alignment: .top),
-                   feature: "F014")
     }
 
     func testRenderWeekChartF015() throws {
         func report(_ u: UsageComparison) -> some View {
-            WeekComparisonView(comparison: u).frame(height: 500).padding(24)
+            WeekComparisonView(comparison: u).frame(width: 313, height: 470).padding(24)
                 .frame(maxHeight: .infinity, alignment: .top)
         }
         try render("01-full-week", report(Self.usageFixture(lastWeek: [4, 5, 3.5, 4, 6, 7, 5],
@@ -182,7 +177,7 @@ final class EvidenceRenderTests: XCTestCase {
         try render("06-light-minutes", report(Self.usageFixture(lastWeek: [0.3, 0.2, 0.4, 0.25, 0.1, 0.5, 0.2],
                                                                 thisWeek: [0.2, 0.1, 0.35, 0.05])), feature: "F015")
         try render("07-empty", report(Self.usageFixture(lastWeek: nil, thisWeek: [])), feature: "F015")
-        try render("09-accessibility-size", WeekComparisonView(comparison: Self.usageFixture()).frame(height: 800).padding(24)
+        try render("09-accessibility-size", WeekComparisonView(comparison: Self.usageFixture()).frame(width: 313, height: 800).padding(24)
             .environment(\.dynamicTypeSize, .accessibility3), feature: "F015")
         try render("10-dark", report(Self.usageFixture()).environment(\.colorScheme, .dark), feature: "F015")
         try render("08-partial-last-week", report(Self.usageFixture(lastWeek: [-1, -1, 3],
@@ -200,7 +195,7 @@ final class EvidenceRenderTests: XCTestCase {
 
     func testRenderTodayHourlyF016() throws {
         func report(_ u: UsageHours) -> some View {
-            TodayHourlyView(hours: u).frame(height: 500).padding(24).frame(maxHeight: .infinity, alignment: .top)
+            TodayHourlyView(hours: u).frame(width: 313, height: 400).padding(24).frame(maxHeight: .infinity, alignment: .top)
         }
         try render("01-today", report(Self.hoursFixture([0, 0, 0, 0, 0, 0, 0, 12, 35, 20, 5, 8, 42, 15, 10])), feature: "F016")
         try render("02-late-evening", report(Self.hoursFixture([2, 0, 0, 0, 0, 0, 5, 20, 30, 10, 0, 15, 25, 18, 9, 6, 22, 40, 55, 60, 48, 35, 20],
@@ -222,7 +217,7 @@ final class EvidenceRenderTests: XCTestCase {
             TopAppsView(top: TopUsage(samples: samples, now: now, calendar: c)) { name in
                 Label(name, systemImage: "app.fill")
             }
-            .frame(height: 600).padding(24).frame(maxHeight: .infinity, alignment: .top)
+            .frame(width: 313, height: 380).padding(24).frame(maxHeight: .infinity, alignment: .top)
         }
         try render("01-top-five", report([s("Instagram", 14, 2), s("Instagram", 15, 1.5), s("Instagram", 7, 3),
                                           s("Instagram", 8, 2), s("YouTube", 16, 3), s("YouTube", 9, 2.5),

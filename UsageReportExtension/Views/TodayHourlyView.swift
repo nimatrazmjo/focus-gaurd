@@ -28,7 +28,7 @@ struct TodayHourlyView: View {
             .accessibilityElement(children: .combine)
             if hours.hasData {
                 HourChart(hours: hours)
-                    .frame(minHeight: 160, idealHeight: 240, maxHeight: 240)   // ideal: used inside the ScrollView
+                    .frame(minHeight: 160, maxHeight: 240)
                     .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // axis labels would collide beyond this
                 if (hours.hours[hours.currentHour].duration ?? 0) > 0 {
                     Text("Faded bar: this hour so far.")
@@ -43,7 +43,7 @@ struct TodayHourlyView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.vertical, 8)   // the host adds the side margins
-        .background(.background)
+        .background(Color(.secondarySystemGroupedBackground))   // same as Home's list rows
     }
 
     private var busiest: String? {

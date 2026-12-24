@@ -31,7 +31,7 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.vertical, 8)   // the host adds the side margins
-        .background(.background)
+        .background(Color(.secondarySystemGroupedBackground))   // same as Home's list rows
     }
 
     private func row(rank: Int, _ entry: TopUsage<Key>.Entry) -> some View {

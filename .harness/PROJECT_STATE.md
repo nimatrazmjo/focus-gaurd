@@ -4,7 +4,7 @@
 
 ## Where we are
 - **Phase**: 08 — Usage insights (F012/Phase 07 gate waived by user 2026-12-20; 01–06 COMPLETE). **Release: 1.0 (4) Ready for Distribution (approved). 1.1 (5) Waiting for Review (submitted 2026-12-24).**
-- **Active feature(s)**: F013–F017 COMPLETE and merged to main (stack #39–#45 landed via feat/F018 → main, full suite green on integrated main 2026-12-24). F018 IN REVIEW (1.1 (5) submitted to App Review 2026-12-24). F012 still IN REVIEW.
+- **Active feature(s)**: F013–F017 COMPLETE and merged to main (stack #39–#45 landed via feat/F018 → main, full suite green on integrated main 2026-12-24). F018 IN REVIEW (1.1 (5) submitted to App Review 2026-12-24). F012 still IN REVIEW (Evaluator round 1 REVISE 3.3; fixes on feat/F012-closeout; device checklist outstanding).
 - **Overall progress**: 16 / 18 features COMPLETE (89%)
 - **Parallel mode**: `MAX_LANES=1` (off) — see `LANES.md`. The lane dashboard below mirrors it.
 

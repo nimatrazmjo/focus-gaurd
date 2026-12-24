@@ -10,17 +10,17 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 
 ## Parameters (current feature)
 - Lane: single
-- Feature: F011 — README
+- Feature: F012 — commitment lock (close-out)
 - REQUIRED_PASSES: 2
 - MAX_ROUNDS: 6
 
 ## Current
-- Round: —
-- consecutivePasses: —
-- Last Maker change: F011 README
-- Last Checker verdict: PASS 4.7 (F011 round 2)
-- Standing defects: none
-- Next action: device checklist (human)
+- Round: 1
+- consecutivePasses: 0
+- Last Maker change: D5–D7 fixes, D4/D9 docs (feat/F012-closeout, 2026-12-24)
+- Last Checker verdict: REVISE 3.3 (F012 round 1)
+- Standing defects: D1–D3 (no device proof: auto-unlock, escape hatches, smoke test)
+- Next action: F012 device checklist (human, BLOCKERS), then Evaluator round 2
 
 ## History
 ```

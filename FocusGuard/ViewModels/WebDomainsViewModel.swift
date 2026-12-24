@@ -36,6 +36,7 @@ final class WebDomainsViewModel: ObservableObject {
     func remove(atOffsets offsets: IndexSet) {
         guard allowsRemoval() else { return }
         commit(domains.enumerated().filter { !offsets.contains($0.offset) }.map(\.element))
+        errorMessage = nil
     }
 
     /// While locked, only a reset that drops nothing (it re-adds removed defaults) is allowed.

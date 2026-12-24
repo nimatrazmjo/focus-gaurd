@@ -256,6 +256,41 @@ final class BlockNowViewModelTests: XCTestCase {
         if case .apply = blocker.calls.last {} else { XCTFail("block must still apply") }
     }
 
+    func testRefreshClearsWarningOnceLockEndIsRegistered() throws {
+        scheduler.failNextStart = DeviceActivityCenter.MonitoringError.excessiveActivities
+        let vm = makeVM()
+        vm.start(days: 1, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        scheduler.failStarts = [.lockEnd]
+        vm.refresh()
+        XCTAssertEqual(vm.errorMessage, BlockNowViewModel.autoUnblockMessage, "still failing: keep warning")
+        scheduler.failStarts = []
+        vm.refresh()
+        XCTAssertNil(vm.errorMessage)
+    }
+
+    func testRefreshClearsWarningAfterLockEnded() throws {
+        scheduler.failNextStart = DeviceActivityCenter.MonitoringError.excessiveActivities
+        let vm = makeVM()
+        vm.start(days: 1, selection: try SelectionFixtures.selection(apps: 1), webDomains: [])
+        clock = clock.addingTimeInterval(86_400)
+        vm.refresh()
+        XCTAssertFalse(vm.isBlocking)
+        XCTAssertNil(vm.errorMessage)
+    }
+
+    func testStartWhileLockedKeepsExistingEnd() throws {
+        let vm = makeVM()
+        let selection = try SelectionFixtures.selection(apps: 1)
+        vm.start(days: 30, selection: selection, webDomains: [])
+        let end = vm.lockedUntil
+        let calls = scheduler.calls
+        vm.start(days: 1, selection: selection, webDomains: [])
+        XCTAssertEqual(vm.lockedUntil, end)
+        XCTAssertEqual(store.read(Date.self, for: .manualBlockUntil), end)
+        XCTAssertEqual(scheduler.calls, calls)
+        XCTAssertEqual(vm.errorMessage?.hasPrefix("Locked until"), true)
+    }
+
     func testExactEndFailureStillKeepsDailyFallbackSilently() throws {
         let vm = makeVM()
         scheduler.failStarts = [.lockEndExact]

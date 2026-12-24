@@ -12,7 +12,8 @@
 ## Exact next step
 Wait for App Review on 1.1 (5). Approved → mark F018 COMPLETE (CHANGELOG) + Phase 08 done once
 the PHASE 08 DEVICE CHECKLIST (BLOCKERS) is run. Rejected → read notes, fix, bump build to 6.
-Parked: F012 close-out.
+F012 close-out: Evaluator REVISE 3.3 (2026-12-24); code fixes on feat/F012-closeout. Now needs the
+F012 DEVICE CHECKLIST (BLOCKERS, human), then Evaluator round 2.
 
 ## Acceptance (summary)
 See the phase file `phases/PHASE-XX-*.md` for the full criteria and the signed

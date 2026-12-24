@@ -30,6 +30,18 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   Time's "Most used" for this week; deltas vs last week's same days plausible; "new this week"
   for apps not used at all last week; no duplicate rows for one app; Console "top apps report: N
   app-days"; xxLarge fits 380 pt.
+- 2026-12-24 — F012 DEVICE CHECKLIST (blocks F012 COMPLETE; save dated results + screenshots/Console
+  lines in `.harness/evidence/F012/`). Shortest lock is 1 day: expiry needs a real 24 h wait.
+  WARNING: starting a lock really blocks the picked apps for ≥1 day and stops deleting ANY app.
+  1. Block now → duration sheet: stepper 1–365, quick picks, end date updates; Cancel leaves it off.
+  2. Start 1 day → toggle disabled, "Locked until …", Status "(locked)", apps shielded.
+  3. Remove app/site refused, adding works; FocusGuard can't be deleted; Settings › Date & Time
+     automatic switch can't be turned off.
+  4. Relaunch and revoke + re-grant Screen Time mid-lock → lock and shields return, same end.
+  5. Force-quit before the end → shields clear by themselves at the end; Console (subsystem
+     com.nimat.focusguard, category monitor) shows which of `lockEndExact` / `lockEnd` fired.
+  6. Afterwards: toggle off, apps deletable, automatic time editable.
+  7. Plain schedule window without Block now: deleting an app still works (#18).
 - 2026-12-01 — DEVICE CHECKLIST (unblocked 2026-12-03: team set, app installed on device; not yet run/recorded): F002 fresh install → Allow →
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";

@@ -46,6 +46,10 @@ final class BlockNowViewModel: ObservableObject {
     /// Turns Block now on, locked for `days` days.
     func start(days: Int, selection: FamilyActivitySelection, webDomains: [String]) {
         errorMessage = nil
+        if let end = shields.manualLockEnd(now: now()) {   // a new start must not shorten the lock
+            errorMessage = Self.lockedMessage(until: end, calendar: calendar())
+            return
+        }
         let plan = BlockPlan(selection: selection, webDomains: webDomains)
         guard !plan.isEmpty else {
             errorMessage = Self.nothingToBlockMessage
@@ -90,6 +94,7 @@ final class BlockNowViewModel: ObservableObject {
     /// On every approved launch / foreground: picks up a lock that ended while the app was away
     /// and re-registers the lock-end monitor (a revoke may have dropped it).
     func refresh() {
+        errorMessage = nil   // registering below warns again if it still fails
         shields.reconcile(now: now(), calendar: calendar())   // persists an ended lock as off
         isBlocking = store.read(Bool.self, for: .manualBlockActive) ?? false
         lockedUntil = shields.manualLockEnd(now: now())

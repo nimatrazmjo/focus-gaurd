@@ -17,9 +17,9 @@ the main tree. In parallel mode each worktree carries its own `loop-state.md` on
 ## Current
 - Round: 1
 - consecutivePasses: 0
-- Last Maker change: D5–D7 fixes, D4/D9 docs (feat/F012-closeout, 2026-12-24)
+- Last Maker change: stale lock errors + mid-lock start guard, budget note, renders (feat/F012-closeout, 2026-12-24)
 - Last Checker verdict: REVISE 3.3 (F012 round 1)
-- Standing defects: D1–D3 (no device proof: auto-unlock, escape hatches, smoke test)
+- Standing defects: no device proof of auto-unlock with app closed, escape hatches, or smoke test
 - Next action: F012 device checklist (human, BLOCKERS), then Evaluator round 2
 
 ## History

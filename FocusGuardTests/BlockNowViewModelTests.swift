@@ -278,6 +278,18 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertNil(vm.errorMessage)
     }
 
+    func testEditMidLockKeepsAutomaticEndWarning() throws {
+        scheduler.failNextStart = DeviceActivityCenter.MonitoringError.excessiveActivities
+        let vm = makeVM()
+        let selection = try SelectionFixtures.selection(apps: 1)
+        vm.start(days: 1, selection: selection, webDomains: [])
+        vm.targetsChanged(selection: selection, webDomains: ["fb.com"])
+        XCTAssertEqual(vm.errorMessage, BlockNowViewModel.autoUnblockMessage)
+        clock = clock.addingTimeInterval(86_400)
+        vm.targetsChanged(selection: selection, webDomains: [])
+        XCTAssertNil(vm.errorMessage, "stale once the lock has ended")
+    }
+
     func testStartWhileLockedKeepsExistingEnd() throws {
         let vm = makeVM()
         let selection = try SelectionFixtures.selection(apps: 1)
@@ -288,7 +300,6 @@ final class BlockNowViewModelTests: XCTestCase {
         XCTAssertEqual(vm.lockedUntil, end)
         XCTAssertEqual(store.read(Date.self, for: .manualBlockUntil), end)
         XCTAssertEqual(scheduler.calls, calls)
-        XCTAssertEqual(vm.errorMessage?.hasPrefix("Locked until"), true)
     }
 
     func testExactEndFailureStillKeepsDailyFallbackSilently() throws {

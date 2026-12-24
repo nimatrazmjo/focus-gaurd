@@ -28,7 +28,8 @@ over-budget reason recorded in sprint-F012; F012 device checklist added to BLOCK
 Not changed: unreadable lock end still counts as unlocked (fail open beats a lock with no end);
 BlockManager escape hatches stay device-checked per sprint-F012 §1.
 Evidence:
-  - device build (unsigned) -> exit 0; full simulator suite with renders on -> 236 tests, 2 skipped, 0 failures
+  - device build (unsigned) -> exit 0; full simulator suite -> 237 tests, 13 skipped, 0 failures
+  - PR #49 reviewed by a separate agent: CLEAN, 6 nits, 5 fixed (incl. editing targets mid-lock hid the automatic-end warning)
   - check-entitlements ok; check-architecture clean
 
 ## 2026-12-24 — F018 release 1.1 (5) — IN REVIEW (submitted)

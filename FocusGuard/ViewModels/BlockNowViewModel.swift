@@ -45,11 +45,8 @@ final class BlockNowViewModel: ObservableObject {
 
     /// Turns Block now on, locked for `days` days.
     func start(days: Int, selection: FamilyActivitySelection, webDomains: [String]) {
+        guard shields.manualLockEnd(now: now()) == nil else { return }   // never shorten a running lock
         errorMessage = nil
-        if let end = shields.manualLockEnd(now: now()) {   // a new start must not shorten the lock
-            errorMessage = Self.lockedMessage(until: end, calendar: calendar())
-            return
-        }
         let plan = BlockPlan(selection: selection, webDomains: webDomains)
         guard !plan.isEmpty else {
             errorMessage = Self.nothingToBlockMessage
@@ -82,7 +79,10 @@ final class BlockNowViewModel: ObservableObject {
     /// the schedule window) reflects the edit. An edit that leaves nothing to block turns an
     /// unlocked Block now off rather than leaving it on with nothing shielded.
     func targetsChanged(selection: FamilyActivitySelection, webDomains: [String]) {
-        errorMessage = nil   // a "nothing to block" hint is stale once targets change
+        // A "nothing to block" hint is stale once targets change; a failed automatic end isn't.
+        if errorMessage != Self.autoUnblockMessage || shields.manualLockEnd(now: now()) == nil {
+            errorMessage = nil
+        }
         let plan = BlockPlan(selection: selection, webDomains: webDomains)
         if isBlocking && plan.isEmpty && shields.manualLockEnd(now: now()) == nil {
             turnOff(plan: plan)

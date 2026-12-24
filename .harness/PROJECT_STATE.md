@@ -15,11 +15,11 @@
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified
-- **Date**: 2026-12-07 (main @ a860638 after #33/#34: 190 tests, 9 skipped, 0 fail, check-architecture clean)
+- **Date**: 2026-12-24 (feat/F012-closeout: 237 tests, 13 skipped, 0 fail, check-architecture clean)
 - **Full suite + check-architecture**: green — `./scripts/verify.sh`
-- **Release**: 1.0 (4) archived + exported (app-store-connect) + uploaded 2026-12-09; exported IPA verified: all 4 bundles signed with Team Store profiles, `com.apple.developer.family-controls` true, get-task-allow false. Builds 1–3 uploaded earlier; 3 rejected. Next upload needs build ≥ 5.
+- **Release**: 1.0 (4) archived + exported (app-store-connect) + uploaded 2026-12-09; exported IPA verified: all 4 bundles signed with Team Store profiles, `com.apple.developer.family-controls` true, get-task-allow false. Builds 1–3 uploaded earlier; 3 rejected. 1.1 (5) uploaded 2026-12-24. Next upload needs build ≥ 6.
 - **Device**: dev build installed on a physical iPhone (devicectl); Block now lock observed working by user. Full device checklist (BLOCKERS) not yet run/recorded.
-- **Git**: feat/F013 @ 333934b (off main @ 33d6840). F013 verify 2026-12-20: 210 tests, 9 skipped, 0 fail, check-architecture clean.
+- **Git**: feat/F012-closeout, PR #49 (off main @ c721249).
 
 ## Next step
 See CURRENT_TASK.md.

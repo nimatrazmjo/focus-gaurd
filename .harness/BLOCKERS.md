@@ -38,7 +38,9 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   3. Remove app/site refused, adding works; FocusGuard can't be deleted; Settings › Date & Time
      automatic switch can't be turned off.
   4. Relaunch and revoke + re-grant Screen Time mid-lock → lock and shields return, same end.
-  5. Force-quit before the end → shields clear by themselves at the end; Console (subsystem
+  5. BEFORE the end: connect the iPhone to the Mac, start streaming in Console with Action › Include
+     Info Messages on (info lines aren't kept, so they can't be read afterwards).
+     Force-quit before the end → shields clear by themselves at the end; Console (subsystem
      com.nimat.focusguard, category monitor) shows which of `lockEndExact` / `lockEnd` fired.
   6. Afterwards: toggle off, apps deletable, automatic time editable.
   7. Plain schedule window without Block now: deleting an app still works (#18).

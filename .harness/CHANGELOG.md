@@ -18,6 +18,20 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F012 Evaluator round 1 REVISE + fixes — still IN REVIEW
+Branch: feat/F012-closeout. Evaluator on main @ c721249: acceptance=1 correctness=3 boundaries=5
+modularity=5 evidence=2 simplicity=4 => avg 3.3 REVISE (no device proof is the hard blocker).
+Fixed (NOT in 1.1 (5), ships in the next build): stale "automatic end couldn't be scheduled" warning
+cleared on refresh; start() during a running lock refused (no UI path existed); stale "Can't remove
+websites" error cleared after a successful removal. F012 renders regenerated with current copy;
+over-budget reason recorded in sprint-F012; F012 device checklist added to BLOCKERS (was missing).
+Not changed: unreadable lock end still counts as unlocked (fail open beats a lock with no end);
+BlockManager escape hatches stay device-checked per sprint-F012 §1.
+Evidence:
+  - device build (unsigned) -> exit 0; full simulator suite -> 237 tests, 13 skipped, 0 failures
+  - PR #49 reviewed by a separate agent: CLEAN, 6 nits, 5 fixed (incl. editing targets mid-lock hid the automatic-end warning)
+  - check-entitlements ok; check-architecture clean
+
 ## 2026-12-24 — F018 release 1.1 (5) — IN REVIEW (submitted)
 Evidence:
   - xcodebuild archive (Release, automatic signing) -> ARCHIVE SUCCEEDED; exportArchive app-store-connect -> EXPORT SUCCEEDED

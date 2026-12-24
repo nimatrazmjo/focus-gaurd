@@ -53,7 +53,7 @@ these tags + `LANES.md`.
 - [x] **F011** — README: Apple developer/portal steps, distribution entitlement request, device test script — `deps: F010` · `par: solo` — `COMPLETE`
 
 ## Phase 07 — Commitment lock (post-MVP, user request 2026-12-01)
-- [ ] **F012** — lock Block now 1–365 days (auto-unblock at end), lock edits during locks/windows, deny app removal + manual clock — `deps: F010` · `par: solo` — `IN REVIEW` (merged #31, shipped in 1.0; Evaluator PASS + device checklist not yet recorded)
+- [ ] **F012** — lock Block now 1–365 days (auto-unblock at end), lock edits during locks/windows, deny app removal + manual clock — `deps: F010` · `par: solo` — `IN REVIEW` (merged #31, shipped in 1.0; Evaluator round 1 REVISE 3.3, needs device checklist)
 
 ## Phase 08 — Usage insights (post-MVP, user request 2026-12-20; F012 gate waived)
 - [x] **F013** — pure usage core: UsageWindow, UsageComparison, UsageFormat, UsageReportContextID + tests — `deps: F012 (waived)` · `par: solo` — `COMPLETE`

@@ -38,6 +38,8 @@ running lock, unlock codes.
 ## 6. Budget & fit
 ~20 files, ~600 lines (≈50% tests). Lock check is used by 3 VMs → one closure from the
 composition root (`lockedUntil`) over the shared handler (rule of three).
+Actual (recorded 2026-12-24): PR #31 = 25 Swift files, +879/−84. Over budget; the PR includes the
+review fixes #16–#22 (exact one-off lock end, locked picker merge, their tests), not in this plan.
 
 ## 7. Risks
 `denyAppRemoval` blocks deleting ANY app while a block is applied (accepted: it's the only way to

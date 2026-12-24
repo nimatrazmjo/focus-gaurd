@@ -122,6 +122,16 @@ final class WebDomainsViewModelTests: XCTestCase {
         XCTAssertTrue(vm.isLocked)
     }
 
+    func testRemovalAfterLockEndsClearsRefusal() {
+        var locked: Date? = ScheduleTests.at(18, 0)
+        let vm = WebDomainsViewModel(store: store, lockedUntil: { locked })
+        vm.remove(atOffsets: [0])
+        XCTAssertNotNil(vm.errorMessage)
+        locked = nil
+        vm.remove(atOffsets: [0])
+        XCTAssertNil(vm.errorMessage)
+    }
+
     func testLockedAllowsResetThatOnlyAddsBack() {
         var locked: Date? = nil
         let vm = WebDomainsViewModel(store: store, lockedUntil: { locked })

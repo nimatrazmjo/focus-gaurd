@@ -24,7 +24,8 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   current hour; VoiceOver reads "<hour>, <duration>"; xxLarge fits the 260 pt card.
   F017: "Top apps this week" card shows real app names + icons (Label(token)); order ≈ Screen
   Time's "Most used" for this week; deltas vs last week's same days plausible; "new this week"
-  for apps not used last week; Console "top apps report: N app-days"; xxLarge fits 380 pt.
+  for apps not used at all last week; no duplicate rows for one app; Console "top apps report: N
+  app-days"; xxLarge fits 380 pt.
 - 2026-12-01 — DEVICE CHECKLIST (unblocked 2026-12-03: team set, app installed on device; not yet run/recorded): F002 fresh install → Allow →
   home; Settings revoke → "Access Turned Off"; relaunch while approved shows no "turned off"
   flash; iOS 26.4+ approvedWithDataAccess routes to home. F003: pick FB + IG → "Apps 2";

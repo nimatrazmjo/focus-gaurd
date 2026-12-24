@@ -11,7 +11,7 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Top apps this week")
                     .font(.headline)
-                Text("So far, vs the same days last week")
+                Text("So far · change: finished days vs the same days last week")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -46,28 +46,29 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
                 Text(comparison(entry))
                     .font(.caption)
                     .foregroundStyle(color(entry))
+                    .accessibilityLabel(spokenComparison(entry))
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityValue(spoken(entry))
     }
 
     private func comparison(_ entry: TopUsage<Key>.Entry) -> String {
-        guard let last = entry.lastWeek else { return "new this week" }
-        guard let delta = entry.delta else { return "last week \(UsageFormat.duration(last))" }
-        return "\(UsageFormat.delta(delta)) vs \(UsageFormat.duration(last))"
+        if let delta = entry.delta, let before = entry.lastWeekSameDays {
+            return "\(UsageFormat.delta(delta)) vs \(UsageFormat.duration(before))"
+        }
+        return entry.isNewThisWeek ? "new this week" : "last week \(UsageFormat.duration(entry.lastWeekTotal))"
+    }
+
+    private func spokenComparison(_ entry: TopUsage<Key>.Entry) -> String {
+        if let delta = entry.delta, let before = entry.lastWeekSameDays {
+            return "\(UsageFormat.spokenDelta(delta)) versus \(UsageFormat.duration(before)) on the same days last week"
+        }
+        return comparison(entry)
     }
 
     /// Less screen time is the goal: down is good, up is a warning, ~0% is neutral.
     private func color(_ entry: TopUsage<Key>.Entry) -> Color {
         guard let delta = entry.delta, !UsageFormat.isFlat(delta) else { return .secondary }
         return delta > 0 ? .orange : .green
-    }
-
-    private func spoken(_ entry: TopUsage<Key>.Entry) -> String {
-        var text = UsageFormat.duration(entry.thisWeek)
-        if let last = entry.lastWeek { text += ", last week \(UsageFormat.duration(last))" }
-        if let delta = entry.delta { text += ", " + UsageFormat.spokenDelta(delta) }
-        return text
     }
 }

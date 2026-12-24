@@ -52,7 +52,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 **Status**: IN PROGRESS · **Depends on**: F015 · `par: solo`
 
 ### Acceptance criteria
-- [ ] Top 5 apps by this week's duration (same elapsed span), each with last week's value and delta; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
+- [ ] Top 5 apps by this week's duration so far; delta = this week's completed days vs the same days last week (no delta on the first day; evaluator F017 r1); "new this week" only when unused all last week; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
 
 ## F018 — release 1.1
 **Status**: NOT STARTED · **Depends on**: F015 (+F016/F017) · `par: solo`

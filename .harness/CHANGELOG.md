@@ -18,6 +18,14 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F018 release 1.1 (5) — IN REVIEW (submitted)
+Evidence:
+  - xcodebuild archive (Release, automatic signing) -> ARCHIVE SUCCEEDED; exportArchive app-store-connect -> EXPORT SUCCEEDED
+  - ./scripts/check-release.sh build/release/export/FocusGuard.ipa -> "release: ok (5 bundles, version 1.1 5)"
+  - all 5 embedded profiles: iOS Team Store, get-task-allow false, no devices, family-controls true
+  - upload -> "Upload succeeded"; App Store Connect: version 1.1 created, build 5 attached, export compliance "none of the algorithms", description (adds SEE YOUR SCREEN TIME; fixes 1.0's mid-word line breaks), What's New + review notes from docs/APP_STORE_METADATA.md; Submitted -> "1.1 Waiting for Review"
+  - 1.0 (4) observed "Ready for Distribution"
+
 ## 2026-12-24 — F018: .usagereport App ID + distribution entitlement
 Evidence:
   - Apple Developer › Identifiers: com.nimat.focusguard.usagereport (explicit) registered with Family Controls (Development + Distribution), no App Group; Capability Requests shows Family Controls (Distribution) "Assigned" (team already held it).

@@ -36,6 +36,7 @@ Evidence:
   - re-review of 8f248b8: 1 must-fix (top apps still cut off with realistic data: test data was too mild). Fixed:
     comparison on its own line, taller accessibility row, heavy-week fixture + xLarge/xxLarge in the fit test.
     Re-run: signed device build ok; 239 tests, 2 skipped (renders on), 0 failures; check-architecture clean
+  - re-review of 5c47888: CLEAN (250 data/width/text-size combinations fit; test fails on the old layout)
   - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone, as are the F014 renders)
   - next release: update the "Home › Screen time" review note in docs/APP_STORE_METADATA.md
 NOT in 1.1 (5), which is in App Review with the scroll bug.

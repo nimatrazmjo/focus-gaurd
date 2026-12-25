@@ -18,15 +18,17 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-24 — F014–F017 Screen time scrolling + UX — device check pending
+## 2026-12-24 — F014–F017 Screen time scrolling + UX — scrolling confirmed on device
 Branch: feat/F014-scroll. User report: Screen time wouldn't scroll. Cause: the remote report view takes
 every touch in its area, so a host ScrollView can't scroll over it (allowsHitTesting(false) on the
 report did not help on device; Apple forums 835517, unanswered).
 Changed (user request): no separate Screen time page; week, today and apps reports sit at the end of
-Home under a host layer that takes the touches (device check pending; a tab version came first). Separate
+Home under a host layer that takes the touches (a tab version came first). Separate
 UX review applied: slow-load hint sits behind the report, Today leads with the total, clearer Apps
 changes, uncapped text size (charts still capped), only arrows colored, last week always left.
 Evidence:
+  - device: user reports Home scrolls smoothly on their iPhone 17 Pro Max (2026-12-24, inline build with the same
+    touch layer; 8f248b8 installed right after). Rest of the PHASE 08 DEVICE CHECKLIST still open
   - signed device build ok; full suite with renders -> 239 tests, 2 skipped, 0 failures; check-architecture clean
   - PR #50 review (separate agent): 3 must-fix, all fixed: top apps cut off at accessibility sizes (new
     UsageReportPageTests check every report fits its row), arrow contradicting the total, VoiceOver reading

@@ -19,7 +19,7 @@
 - **Full suite + check-architecture**: green — `./scripts/verify.sh`
 - **Release**: 1.0 (4) archived + exported (app-store-connect) + uploaded 2026-12-09; exported IPA verified: all 4 bundles signed with Team Store profiles, `com.apple.developer.family-controls` true, get-task-allow false. Builds 1–3 uploaded earlier; 3 rejected. 1.1 (5) uploaded 2026-12-24. Next upload needs build ≥ 6.
 - **Device**: dev build installed on a physical iPhone (devicectl); Block now lock observed working by user. Full device checklist (BLOCKERS) not yet run/recorded.
-- **Git**: feat/F014-scroll, draft PR #50 (off main @ 0de0872); scrolling awaits a device check.
+- **Git**: feat/F014-scroll, draft PR #50 (off main @ 0de0872); scrolling confirmed on iPhone 2026-12-24.
 
 ## Next step
 See CURRENT_TASK.md.

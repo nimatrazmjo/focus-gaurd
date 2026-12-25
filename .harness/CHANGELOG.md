@@ -18,14 +18,16 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-24 — F018 release 1.1 build 6 — prepared, NOT uploaded
+## 2026-12-24 — F018 release 1.1 (6) — IN REVIEW (submitted)
 Branch: chore/build-6 (off main @ fe1fc14, PR #50 merged). Why: 1.1 (5) has the screen time scroll bug.
 Evidence:
   - integrated main @ fe1fc14 -> ./scripts/verify.sh: 239 tests, 12 skipped, 0 failures; check-architecture clean
   - build 6: verify.sh same result; xcodebuild archive (Release) + exportArchive app-store-connect ok
   - ./scripts/check-release.sh build/release-6/export/FocusGuard.ipa -> "release: ok (5 bundles, version 1.1 6)"
   - What's New + review note updated for reports on Home (docs/APP_STORE_METADATA.md)
-Next (user OK needed): upload build 6, pull 1.1 (5) from review, attach 6, paste new copy, resubmit.
+  - PR #51 merged; main @ 1f6a3c8 -> ./scripts/verify.sh: 239 tests, 12 skipped, 0 failures; check-architecture clean
+  - upload -> "Upload succeeded"; App Store Connect: 1.1 (5) removed from review, build 6 attached, new What's New +
+    review notes, export compliance "none of the algorithms" (user confirmed); submitted 22:06 -> "Waiting for Review"
 
 ## 2026-12-24 — F014–F017 Screen time scrolling + UX — scrolling confirmed on device
 Branch: feat/F014-scroll. User report: Screen time wouldn't scroll. Cause: the remote report view takes

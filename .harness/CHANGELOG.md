@@ -18,6 +18,29 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-24 — F014–F017 Screen time scrolling + UX — scrolling confirmed on device
+Branch: feat/F014-scroll. User report: Screen time wouldn't scroll. Cause: the remote report view takes
+every touch in its area, so a host ScrollView can't scroll over it (allowsHitTesting(false) on the
+report did not help on device; Apple forums 835517, unanswered).
+Changed (user request): no separate Screen time page; week, today and apps reports sit at the end of
+Home under a host layer that takes the touches (a tab version came first). Separate
+UX review applied: slow-load hint sits behind the report, Today leads with the total, clearer Apps
+changes, uncapped text size (charts still capped), only arrows colored, last week always left.
+Evidence:
+  - device: user reports Home scrolls smoothly on their iPhone 17 Pro Max (2026-12-24, inline build with the same
+    touch layer; 8f248b8 installed right after). Rest of the PHASE 08 DEVICE CHECKLIST still open
+  - signed device build ok; full suite with renders -> 239 tests, 2 skipped, 0 failures; check-architecture clean
+  - PR #50 review (separate agent): 3 must-fix, all fixed: top apps cut off at accessibility sizes (new
+    UsageReportPageTests check every report fits its row), arrow contradicting the total, VoiceOver reading
+    covered loading text. Its probe: a 2% host layer over another remote view let a List scroll in the simulator
+  - re-review of 8f248b8: 1 must-fix (top apps still cut off with realistic data: test data was too mild). Fixed:
+    comparison on its own line, taller accessibility row, heavy-week fixture + xLarge/xxLarge in the fit test.
+    Re-run: signed device build ok; 239 tests, 2 skipped (renders on), 0 failures; check-architecture clean
+  - re-review of 5c47888: CLEAN (250 data/width/text-size combinations fit; test fails on the old layout)
+  - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone, as are the F014 renders)
+  - next release: update the "Home › Screen time" review note in docs/APP_STORE_METADATA.md
+NOT in 1.1 (5), which is in App Review with the scroll bug.
+
 ## 2026-12-24 — F012 Evaluator round 1 REVISE + fixes — still IN REVIEW
 Branch: feat/F012-closeout. Evaluator on main @ c721249: acceptance=1 correctness=3 boundaries=5
 modularity=5 evidence=2 simplicity=4 => avg 3.3 REVISE (no device proof is the hard blocker).

@@ -10,8 +10,8 @@ FocusGuard does not collect, store on any server, share, or sell any personal da
 - **Screen Time.** FocusGuard uses Apple's Screen Time (Family Controls) framework. The apps you
   pick are given to the app as opaque tokens by iOS; FocusGuard cannot see which apps you open,
   and nothing is sent off the device.
-- **Screen time charts.** The "Screen time" screen (this week vs last week, today by hour, top
-  apps) is drawn by an iOS-sandboxed report extension. iOS gives the usage data only to that
+- **Screen time charts.** The screen time charts (this week vs last week, today by hour, top
+  apps) are drawn by an iOS-sandboxed report extension. iOS gives the usage data only to that
   extension, which only draws it: it cannot store it, share it with the rest of FocusGuard, or
   send it anywhere. FocusGuard itself never receives your usage numbers or app names.
 - **No third parties.** The app contains no third-party code or services.

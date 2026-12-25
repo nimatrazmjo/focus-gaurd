@@ -1,14 +1,14 @@
 import FamilyControls
 import SwiftUI
 
-/// Authorized home: status, Block now, usage, schedule, app selection, web domains.
+/// Authorized home: status, Block now, schedule, app selection, web domains, screen time.
 struct HomeView: View {
     @ObservedObject var selection: SelectionViewModel
     @ObservedObject var webDomains: WebDomainsViewModel
     @ObservedObject var blockNow: BlockNowViewModel
     @ObservedObject var schedule: ScheduleViewModel
     /// Injected by the composition root so Views never import DeviceActivity (layer rule 4).
-    let usageReport: AnyView
+    let usageReports: [UsageReportItem]
 
     var body: some View {
         NavigationStack {
@@ -37,7 +37,6 @@ struct HomeView: View {
                 },
                 onStop: { blockNow.stop(selection: selection.selection, webDomains: webDomains.domains) }
             )
-            UsageSection(report: usageReport)
             ScheduleSection(
                 isEnabled: $schedule.isEnabled,
                 start: $schedule.start,
@@ -66,6 +65,7 @@ struct HomeView: View {
                 onDelete: webDomains.remove(atOffsets:),
                 onReset: webDomains.resetToDefaults
             )
+            UsageSections(items: usageReports)
         }
     }
 

@@ -11,7 +11,8 @@ struct WeekComparisonView: View {
             if comparison.hasData {
                 WeekHeadline(comparison: comparison)
                 WeekChart(comparison: comparison)
-                    .frame(minHeight: 160, maxHeight: 240)   // gives way to text, never the reverse
+                    .frame(minHeight: 160, maxHeight: 240)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // axis labels would collide beyond this
                 Text(caption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -25,9 +26,8 @@ struct WeekComparisonView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .padding()
-        .background(.background)
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)   // the host frame is fixed: keep it from clipping
+        .padding(.vertical, 8)   // the host adds the side margins
+        .background(Color(.secondarySystemGroupedBackground))   // same as Home's list rows
     }
 
     private var caption: String {
@@ -50,17 +50,10 @@ struct WeekHeadline: View {
                 Text("Daily average this week")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(UsageFormat.duration(average))
-                        .font(.largeTitle.bold())
-                    // Only beside the number when it compares every completed day; otherwise the
-                    // subline carries it, so "5h ↑200%" can't read as "5h is +200%".
-                    if let delta = comparison.delta, isFullyPaired {
-                        Text(UsageFormat.delta(delta))
-                            .font(.headline)
-                            .foregroundStyle(Self.color(for: delta))
-                            .accessibilityLabel(UsageFormat.spokenDelta(delta))
-                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                ViewThatFits(in: .horizontal) {   // large text: the change goes under the number
+                    HStack(alignment: .firstTextBaseline, spacing: 8) { number(average) }
+                    VStack(alignment: .leading, spacing: 4) { number(average) }
                 }
                 if let line = comparisonLine {
                     sublineText(line)
@@ -80,10 +73,31 @@ struct WeekHeadline: View {
                 Text(todayLine)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 4)
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// The change is only beside the number when it compares every completed day; otherwise the
+    /// subline carries it, so "5h ↑200%" can't read as "5h is +200%".
+    @ViewBuilder private func number(_ average: TimeInterval) -> some View {
+        Text(UsageFormat.duration(average))
+            .font(.largeTitle.bold())
+        if let delta = comparison.delta, isFullyPaired {
+            Self.deltaText(delta)
+                .font(.headline)
+                .accessibilityLabel(UsageFormat.spokenDelta(delta))
+        }
+    }
+
+    /// Only the arrow is colored: green/orange text is too faint to read on white.
+    static func deltaText(_ delta: Double) -> Text {
+        let text = UsageFormat.delta(delta)
+        guard !UsageFormat.isFlat(delta) else { return Text(text).foregroundColor(.secondary) }
+        return Text(String(text.prefix(1))).foregroundColor(color(for: delta))
+            + Text(String(text.dropFirst())).foregroundColor(.primary)
     }
 
     /// Less screen time is the goal: down is good, up is a warning, ~0% is neutral.
@@ -106,7 +120,7 @@ struct WeekHeadline: View {
     private func sublineText(_ line: String) -> Text {
         let rest = Text(line).foregroundColor(.secondary)
         guard let delta = comparison.delta, !isFullyPaired else { return rest }
-        return Text(UsageFormat.delta(delta) + " ").foregroundColor(Self.color(for: delta)) + rest
+        return Self.deltaText(delta) + Text(" ") + rest
     }
 
     private func subline(_ line: String, spoken: Bool) -> String {
@@ -146,20 +160,26 @@ struct WeekChart: View {
         let spoken: String
     }
 
+    /// All of last week first: Charts orders grouped bars by first appearance, so a day missing
+    /// from last week would otherwise put this week on the left.
     private var bars: [Bar] {
-        comparison.days.flatMap { day -> [Bar] in
-            var bars: [Bar] = []
-            if let last = day.lastWeek {
-                bars.append(Bar(id: "\(day.weekday)-last", day: day.symbol, week: Self.lastWeek, hours: last / 3600,
-                                isTodaySoFar: false, spoken: UsageFormat.duration(last)))
-            }
-            if let this = day.thisWeek {
-                bars.append(Bar(id: "\(day.weekday)-this", day: day.symbol, week: Self.thisWeek, hours: this / 3600,
-                                isTodaySoFar: day.isToday,
-                                spoken: UsageFormat.duration(this) + (day.isToday ? " so far" : "")))
-            }
-            return bars
+        let last = comparison.days.compactMap { day in
+            day.lastWeek.map { Bar(id: "\(day.weekday)-last", day: day.symbol, week: Self.lastWeek, hours: $0 / 3600,
+                                   isTodaySoFar: false, spoken: UsageFormat.duration($0)) }
         }
+        let this = comparison.days.compactMap { day in
+            day.thisWeek.map { Bar(id: "\(day.weekday)-this", day: day.symbol, week: Self.thisWeek, hours: $0 / 3600,
+                                   isTodaySoFar: day.isToday,
+                                   spoken: UsageFormat.duration($0) + (day.isToday ? " so far" : "")) }
+        }
+        return last + this
+    }
+
+    /// Legend: no "Last week" entry when last week has no data.
+    private var legend: KeyValuePairs<String, Color> {
+        comparison.lastWeekAverage == nil
+            ? [Self.thisWeek: Color.accentColor]
+            : [Self.lastWeek: Color.gray.opacity(0.45), Self.thisWeek: Color.accentColor]
     }
 
     var body: some View {
@@ -180,7 +200,7 @@ struct WeekChart: View {
                     .accessibilityValue(UsageFormat.duration(average))
             }
         }
-        .chartForegroundStyleScale([Self.lastWeek: Color.gray.opacity(0.45), Self.thisWeek: Color.accentColor])
+        .chartForegroundStyleScale(legend)
         .chartXScale(domain: comparison.days.map(\.symbol))   // future days keep their slot
         .chartYAxis {
             AxisMarks(position: .leading) { value in

@@ -10,10 +10,11 @@
 **Status**: IN REVIEW — 1.1 (5) submitted to App Review 2026-12-24 (auto-release on approval).
 
 ## Exact next step
-PR #50 (feat/F014-scroll): scrolling confirmed on iPhone 2026-12-24. Review CLEAN, PR ready. Next:
-user OKs merge, then user decides on replacing 1.1 (5) with build 6.
-Wait for App Review on 1.1 (5). Approved → mark F018 COMPLETE (CHANGELOG) + Phase 08 done once
-the PHASE 08 DEVICE CHECKLIST (BLOCKERS) is run. Rejected → read notes, fix, bump build to 6.
+PR #50 merged. 1.1 (6) archived + exported + gated in build/release-6 (not uploaded). User OK →
+upload (exportArchive with build/release-6/export-upload.plist), remove 1.1 (5) from review, attach 6,
+paste What's New + review notes from docs/APP_STORE_METADATA.md, resubmit.
+Until then 1.1 (5) stays in App Review. Approved → mark F018 COMPLETE (CHANGELOG) + Phase 08 done once
+the PHASE 08 DEVICE CHECKLIST (BLOCKERS) is run. Rejected → read notes, fix, use build 6 (or bump to 7 if 6 is uploaded).
 F012 close-out: Evaluator REVISE 3.3 (2026-12-24); code fixes merged (#49). Now needs the
 F012 DEVICE CHECKLIST (BLOCKERS, human), then Evaluator round 2.
 

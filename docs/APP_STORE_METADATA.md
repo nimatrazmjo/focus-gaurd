@@ -1,6 +1,6 @@
-# App Store metadata (version 1.0)
+# App Store metadata (version 1.1)
 
-Copy into App Store Connect › FocusGuard › iOS App 1.0. Limits are App Store Connect's.
+Copy into App Store Connect › FocusGuard › iOS App 1.1. Limits are App Store Connect's.
 Avoid other companies' app names in keywords (App Review guideline 2.3.7).
 
 ## Name (≤30)

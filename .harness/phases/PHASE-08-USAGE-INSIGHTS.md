@@ -55,7 +55,7 @@ Gate waiver: F012 is still IN REVIEW (device checklist + Evaluator not recorded)
 - [x] Top 5 apps by this week's duration so far; delta = this week's completed days vs the same days last week (no delta on the first day; evaluator F017 r1); "new this week" only when unused all last week; stable tie order; app shown via `Label(token)`; pure ranking in Shared (generic key) with tests; evidence renders.
 
 ## F018 — release 1.1
-**Status**: IN REVIEW (1.1 (5) submitted to App Review 2026-12-24; COMPLETE on approval) · **Depends on**: F015 (+F016/F017) · `par: solo`
+**Status**: IN REVIEW (1.1 (6) submitted to App Review 2026-12-24; COMPLETE on approval) · **Depends on**: F015 (+F016/F017) · `par: solo`
 
 ### Acceptance criteria
 - [x] Family Controls (Distribution) granted for `com.nimat.focusguard.usagereport` (App ID registered 2026-12-24; capability Assigned).

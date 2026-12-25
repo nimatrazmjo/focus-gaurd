@@ -15,11 +15,11 @@
 <!-- one row per active lane when MAX_LANES>1; integration queue order in the Queue column -->
 
 ## Last verified
-- **Date**: 2026-12-24 (feat/F014-scroll: 239 tests, 2 skipped with renders on, 0 fail, check-architecture clean)
+- **Date**: 2026-12-24 (chore/build-6: 239 tests, 12 skipped, 0 fail, check-architecture clean)
 - **Full suite + check-architecture**: green — `./scripts/verify.sh`
-- **Release**: 1.0 (4) archived + exported (app-store-connect) + uploaded 2026-12-09; exported IPA verified: all 4 bundles signed with Team Store profiles, `com.apple.developer.family-controls` true, get-task-allow false. Builds 1–3 uploaded earlier; 3 rejected. 1.1 (5) uploaded 2026-12-24. Next upload needs build ≥ 6.
+- **Release**: 1.0 (4) archived + exported (app-store-connect) + uploaded 2026-12-09; exported IPA verified: all 4 bundles signed with Team Store profiles, `com.apple.developer.family-controls` true, get-task-allow false. Builds 1–3 uploaded earlier; 3 rejected. 1.1 (5) uploaded 2026-12-24. 1.1 (6) prepared 2026-12-24 in build/release-6, not uploaded.
 - **Device**: dev build installed on a physical iPhone (devicectl); Block now lock observed working by user. Full device checklist (BLOCKERS) not yet run/recorded.
-- **Git**: feat/F014-scroll, PR #50 (ready, review CLEAN) (off main @ 0de0872); scrolling confirmed on iPhone 2026-12-24.
+- **Git**: main @ fe1fc14 (PR #50 merged); chore/build-6 holds the build bump; scrolling confirmed on iPhone 2026-12-24.
 
 ## Next step
 See CURRENT_TASK.md.

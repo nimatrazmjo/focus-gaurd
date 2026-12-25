@@ -1,6 +1,6 @@
-# App Store metadata (version 1.0)
+# App Store metadata (version 1.1)
 
-Copy into App Store Connect › FocusGuard › iOS App 1.0. Limits are App Store Connect's.
+Copy into App Store Connect › FocusGuard › iOS App 1.1. Limits are App Store Connect's.
 Avoid other companies' app names in keywords (App Review guideline 2.3.7).
 
 ## Name (≤30)
@@ -55,7 +55,7 @@ https://github.com/nimatrazmjo/focus-gaurd/blob/main/docs/PRIVACY.md
 1.1
 
 ## What's New in This Version (1.1)
-New Screen time screen: this week vs last week, today by hour, and your top apps. Drawn privately on your iPhone; FocusGuard never receives your usage data.
+See your screen time on the home screen: this week vs last week, today by hour, and your top apps. Drawn privately on your iPhone; FocusGuard never receives your usage data.
 
 ## Copyright (≤200)
 2026 Nimat Razmjo
@@ -65,6 +65,6 @@ New Screen time screen: this week vs last week, today by hour, and your top apps
 - Please test Block now with the shortest lock (1 day).
 - While a lock runs, deleting apps is intentionally blocked. Turning off FocusGuard's access in
   Settings › Screen Time removes all blocks at any time.
-- Home › Screen time shows charts drawn by the DeviceActivityReport extension; they need some
+- Scroll to the bottom of the home screen for the screen time charts, drawn by the DeviceActivityReport extension; they need some
   Screen Time history on the device (may be blank on a fresh device).
 - No account or login.

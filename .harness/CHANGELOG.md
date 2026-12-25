@@ -33,6 +33,9 @@ Evidence:
   - PR #50 review (separate agent): 3 must-fix, all fixed: top apps cut off at accessibility sizes (new
     UsageReportPageTests check every report fits its row), arrow contradicting the total, VoiceOver reading
     covered loading text. Its probe: a 2% host layer over another remote view let a List scroll in the simulator
+  - re-review of 8f248b8: 1 must-fix (top apps still cut off with realistic data: test data was too mild). Fixed:
+    comparison on its own line, taller accessibility row, heavy-week fixture + xLarge/xxLarge in the fit test.
+    Re-run: signed device build ok; 239 tests, 2 skipped (renders on), 0 failures; check-architecture clean
   - renders: .harness/evidence/F014–F017 (F016/05-screen-both-cards removed: that layout is gone, as are the F014 renders)
   - next release: update the "Home › Screen time" review note in docs/APP_STORE_METADATA.md
 NOT in 1.1 (5), which is in App Review with the scroll bug.

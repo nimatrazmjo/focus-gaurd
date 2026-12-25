@@ -6,7 +6,7 @@ import XCTest
 @MainActor
 final class UsageReportPageTests: XCTestCase {
     private let sizes: [(DynamicTypeSize, UIContentSizeCategory)] = [
-        (.large, .large), (.xxxLarge, .extraExtraExtraLarge),
+        (.large, .large), (.xLarge, .extraLarge), (.xxLarge, .extraExtraLarge), (.xxxLarge, .extraExtraExtraLarge),
         (.accessibility1, .accessibilityMedium), (.accessibility2, .accessibilityLarge),
         (.accessibility3, .accessibilityExtraLarge), (.accessibility4, .accessibilityExtraExtraLarge),
         (.accessibility5, .accessibilityExtraExtraExtraLarge)]
@@ -37,5 +37,10 @@ final class UsageReportPageTests: XCTestCase {
 
     func testTopFiveAppsFit() {
         assertFits(.apps, TopAppsView(top: EvidenceRenderTests.topFiveFixture()) { Label($0, systemImage: "app.fill") })
+        // Late in a heavy week: five long names, every line at its longest.
+        let names = ["Instagram Threads", "YouTube Music", "Google Calendar", "Microsoft Outlook", "Facebook Messenger"]
+        let heavy = names.flatMap { [EvidenceRenderTests.appSample($0, 14, 12.8), EvidenceRenderTests.appSample($0, 15, 10.65),
+                                     EvidenceRenderTests.appSample($0, 7, 10.8)] }
+        assertFits(.apps, TopAppsView(top: EvidenceRenderTests.topFixture(heavy)) { Label($0, systemImage: "app.fill") })
     }
 }

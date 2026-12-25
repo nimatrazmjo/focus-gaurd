@@ -19,7 +19,7 @@ enum UsageReportPage: CaseIterable {
         switch self {
         case .week: base = isAccessibilitySize ? 520 : 470
         case .today: base = 400
-        case .apps: base = isAccessibilitySize ? 700 : 420
+        case .apps: base = isAccessibilitySize ? 840 : 420
         }
         return base * max(textScale, 1)
     }

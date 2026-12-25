@@ -31,7 +31,7 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
     }
 
     private func row(rank: Int, _ entry: TopUsage<Key>.Entry) -> some View {
-        let large = typeSize.isAccessibilitySize   // large text: time and change go under the name
+        let large = typeSize.isAccessibilitySize   // large text: the time goes under the name
         let layout = large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
                            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
         return HStack(alignment: .firstTextBaseline, spacing: 8) {
@@ -39,19 +39,19 @@ struct TopAppsView<Key: Hashable, Name: View>: View {
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .frame(minWidth: 16, alignment: .trailing)
-            layout {
-                name(entry.key)
-                    .lineLimit(large ? 2 : 1)
-                if !large { Spacer(minLength: 8) }
-                VStack(alignment: large ? .leading : .trailing, spacing: 2) {
+            VStack(alignment: .leading, spacing: 2) {
+                layout {
+                    name(entry.key)
+                        .lineLimit(large ? 2 : 1)
+                    if !large { Spacer(minLength: 8) }
                     Text(UsageFormat.duration(entry.thisWeek))
                         .font(.subheadline.weight(.semibold).monospacedDigit())
-                    comparison(entry)
-                        .font(.caption)
-                        .multilineTextAlignment(large ? .leading : .trailing)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(spokenComparison(entry))
+                        .fixedSize()
                 }
+                comparison(entry)   // own line: beside the name it wraps and outgrows the row
+                    .font(.caption)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(spokenComparison(entry))
             }
         }
         .accessibilityElement(children: .combine)

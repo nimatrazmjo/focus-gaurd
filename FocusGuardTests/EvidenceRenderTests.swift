@@ -197,12 +197,12 @@ final class EvidenceRenderTests: XCTestCase {
             .environment(\.dynamicTypeSize, .accessibility3), feature: "F016")
     }
 
-    private static func appSample(_ key: String, _ day: Int, _ hours: Double) -> (key: String, sample: UsageSample) {
+    static func appSample(_ key: String, _ day: Int, _ hours: Double) -> (key: String, sample: UsageSample) {
         let start = UsageWindowTests.date(UsageWindowTests.calendar(), 2026, 12, day)
         return (key, UsageSample(interval: DateInterval(start: start, duration: 86_400), duration: hours * 3600))
     }
 
-    private static func topFixture(_ samples: [(key: String, sample: UsageSample)]) -> TopUsage<String> {
+    static func topFixture(_ samples: [(key: String, sample: UsageSample)]) -> TopUsage<String> {
         let c = UsageWindowTests.calendar()
         return TopUsage(samples: samples, now: UsageWindowTests.date(c, 2026, 12, 17, 14), calendar: c)
     }

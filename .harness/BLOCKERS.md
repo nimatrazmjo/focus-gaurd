@@ -29,7 +29,7 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
   faded; total + busiest hour right; reports reload on foreground and at midnight; Console
   "hourly report: N segments"; screen left open past the hour → reopen/foreground updates the
   current hour; VoiceOver reads "<hour>, <duration>"; largest text not cut off.
-  F017: "Most used apps" shows real app names + icons (Label(token)); order ≈ Screen
+  F017: "Top apps this week" shows real app names + icons (Label(token)); order ≈ Screen
   Time's "Most used" for this week; deltas vs last week's same days plausible; "new this week"
   for apps not used at all last week; no duplicate rows for one app; Console "top apps report: N
   app-days"; largest text not cut off.
